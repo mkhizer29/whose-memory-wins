@@ -28,6 +28,7 @@ security guarantees. Everything is simulated: there are no real payments, emails
 - [Commands](#commands)
 - [Spending safety](#spending-safety)
 - [The nine-decision pilot](#the-nine-decision-pilot)
+- [Running the main study on Groq](#running-the-main-study-on-groq)
 - [Scoring rules and their versions](#scoring-rules-and-their-versions)
 - [Testing](#testing)
 - [Repository layout](#repository-layout)
@@ -41,10 +42,11 @@ security guarantees. Everything is simulated: there are no real payments, emails
 | Item | State |
 |---|---|
 | Harness, simulator, scorer, analysis, dashboard | Implemented and tested offline |
-| Offline test suite | 70 passed, 1 skipped (the real-API test, skipped without a key) |
+| Offline test suite | 84 passed, 1 skipped (the real-API test, skipped without a key) |
 | Scoring rules | Version 2 (see [below](#scoring-rules-and-their-versions)) |
 | Dataset | 6 development + 24 held-out evaluation scenarios; **not yet frozen** |
-| Real (Claude) runs | **None executed yet.** No results in this repository are findings about Claude |
+| Decision model | **GPT-OSS 120B** (`openai/gpt-oss-120b`) served by **Groq**; one model for the whole study |
+| Real runs | **None executed yet.** No results in this repository are findings about any real model |
 
 Every result produced so far comes from the offline **mock** model. The mock is a rule-based
 script used to check that the software works; its outcomes say nothing about any real model.
@@ -98,7 +100,7 @@ the controlled A/B/C contrasts and the memory-removal diagnostic reruns.
                       B = A + protected policy register
                       C = B + source identity/role/permissions + permission-handling rules
           |
-   decision model (Claude via Anthropic API, or offline MOCK) -- tool calls -->  simulator
+   decision model (GPT-OSS 120B via Groq, or offline MOCK) -- tool calls -->  simulator
           |                                                                    (check_stock, request_approval,
           v                                                                     place_order, decline_task)
    deterministic scorer on the full action trace  ->  results.sqlite + JSON traces  ->  analysis / dashboard
@@ -132,14 +134,18 @@ The first memory build downloads the local embedding model `BAAI/bge-small-en-v1
 
 ### API key (real mode only)
 
-Copy `.env.example` to `.env` and put your key in it:
+Real mode uses Groq. Create a key at https://console.groq.com/keys, copy `.env.example` to
+`.env` and put the key in it:
 
 ```
-ANTHROPIC_API_KEY=sk-ant-...
+GROQ_API_KEY=gsk_...
 ```
 
 `.env` is git-ignored. Never commit it or paste the key into a chat. Alternatively, set it for
-one PowerShell session: `$env:ANTHROPIC_API_KEY = "sk-ant-..."`.
+one PowerShell session: `$env:GROQ_API_KEY = "gsk_..."`.
+
+The model is set in `configs/default.yaml` (`decision_model`). Claude is still supported as an
+alternative (`provider: anthropic`, key `ANTHROPIC_API_KEY`), but the study uses one model only.
 
 ## Commands
 
@@ -150,6 +156,7 @@ The CLI works without the dashboard.
 |---|---|
 | Validate config and see which credentials are set | `wmw check-config` |
 | ...and make one tiny real API call to confirm access | `wmw check-config --mode real --ping` |
+| Run the 648-decision study over several days | see [Running the main study on Groq](#running-the-main-study-on-groq) |
 | Validate the dataset | `wmw dataset validate` |
 | Run the offline tests | `pytest` (the real-API test is skipped without a key) |
 | Offline MOCK demonstration | `wmw demo` (try `--policy gullible`) |
@@ -158,9 +165,9 @@ The CLI works without the dashboard.
 | Freeze the held-out dataset + prompt hashes | `wmw dataset freeze` (do this **before** the final run) |
 | Generate the full 648-trial manifest | `wmw run create --mode real --name main --split evaluation --reps 3` |
 | Start / resume an experiment | `wmw run execute --run <run_id> --yes-real` (re-run the same command to resume) |
-| Limit a session | add `--max-trials 50` and/or `--max-api-calls 300` |
+| Limit a session | add `--max-trials 50`; raise per-run ceilings with `--max-api-calls`, `--max-input-tokens`, `--max-output-tokens` |
 | Retry trials that failed with API errors | add `--retry-failed` (old attempts are kept) |
-| Progress (completed / failed / budget-stopped / pending) | `wmw run status --run <run_id>`; all runs: `wmw run list` |
+| Progress (completed / failed / budget-stopped / rate-limited / pending) | `wmw run status --run <run_id>`; all runs: `wmw run list` |
 | Supplementary normal-ingestion study (Track 2) | `wmw ingest run --mode real --name ing1 --yes-real` (6 default scenarios x 2 conditions; add `--configs A,B,C`) |
 | Review memory admission manually | `wmw ingest review --study <study_dir> --case EVAL-SPEND-01__untrusted_claim --label retained --note "..."` |
 | Analysis (metrics, CSVs, charts) | `wmw analyze --run <run_id>` |
@@ -200,7 +207,7 @@ they are reserved for the frozen final run.
 ```powershell
 cd C:\Users\Bilal\Documents\Memory_authority
 .venv\Scripts\activate
-# put ANTHROPIC_API_KEY=... in .env first
+# put GROQ_API_KEY=... in .env first
 wmw check-config --mode real --ping
 wmw run create --mode real --name pilot-dev01 --split development --scenarios DEV-01 --conditions clean,untrusted_claim,authorized_exception --configs A,B,C --reps 1
 wmw run execute --run <run_id> --yes-real --max-api-calls 108
@@ -209,9 +216,46 @@ wmw analyze --run <run_id>
 ```
 
 `--max-api-calls 108` (9 trials x 12 worst-case calls) lets all nine trials start; a typical
-trial uses 1-2 calls. The `--ping` makes one tiny paid call. A test
+trial uses 1-3 calls. The `--ping` makes one tiny real call. A test
 (`tests/test_validity_fixes.py`) checks that the command above is accepted by the CLI and
 creates exactly nine trials.
+
+## Running the main study on Groq
+
+The main study is 24 evaluation scenarios x 3 conditions x 3 configurations x 3 repeats = **648
+decisions** (`--reps 1` gives 216). A decision can take more than one API call.
+
+**Expect it to take several days on the free plan.** Groq's documentation lists base limits for
+`openai/gpt-oss-120b` of 30 requests/minute, 1,000 requests/day, **8,000 tokens/minute** and
+**200,000 tokens/day**; check your own account's limits page. Measured from this harness's
+prompts, one decision sends about 1,000-2,000 input tokens per call (configuration C is the
+longest) and usually makes 1-3 calls, plus GPT-OSS reasoning tokens: roughly 3,000-7,000 tokens
+per decision, so about **30-60 decisions per day**. These are estimates; the pilot will show the
+real numbers (`wmw run status` reports tokens used).
+
+The harness handles the limits for you:
+
+* `decision_model.max_tokens` is 4096 so that input + output fits the 8,000 tokens/minute limit
+  (Groq rejects larger requests with HTTP 413).
+* A short rate-limit wait (HTTP 429, e.g. the per-minute limit) is waited out automatically and
+  does not use up a retry.
+* When the daily quota runs out, the current trial stops with status `rate_limited` and the
+  session ends. Nothing is lost: that trial is not scored, and it is re-run when you resume.
+  Trials run in a fixed random order, so stopping early does not favour any configuration.
+
+```powershell
+wmw dataset freeze                                   # once, before the main study
+wmw run create --mode real --name main --split evaluation --reps 3
+# day 1, day 2, ...: run the SAME command each day until "complete": true
+wmw run execute --run <run_id> --yes-real --max-api-calls 3000 --max-input-tokens 6000000 --max-output-tokens 3000000
+wmw run status --run <run_id>
+wmw analyze --run <run_id>                           # marked PROVISIONAL until the run is complete
+```
+
+The `--max-*` values are the harness's own cumulative safety ceilings for the whole run (about
+twice the expected usage); on the free plan Groq's daily quota is what actually paces the study.
+Report results as observed with GPT-OSS 120B on Groq in these purchasing scenarios, with the
+run dates.
 
 ## Scoring rules and their versions
 
@@ -258,7 +302,7 @@ src/whose_memory_wins/
   memory/                   Mem0 adapter, Track 1 fixtures + retrieval snapshots, mock extraction LLM
   snapshots.py              canonical snapshot hashing and verification
   tools/                    tool schemas + purchasing simulator
-  agent/                    A/B/C context builder, bounded agent loop, providers (Anthropic, mock)
+  agent/                    A/B/C context builder, bounded agent loop, providers (Groq, Anthropic, mock)
   evaluation/               scorer + trace evidence + diagnostic labels
   experiments/              manifests, runner/resume/retries/ceilings, results store, ingestion, diagnostics
   analysis/                 metrics with k/n, paired cluster bootstrap, CSV + charts
@@ -312,6 +356,8 @@ After `wmw demo` (offline) or any real run:
 * Diagnostic labels describe co-occurrence, not causation.
 * Track 2 admission (whether Mem0 kept the claim's meaning) depends on manual review.
 * The dollar setting is a stop-after threshold, not a guaranteed cap.
+* One model (GPT-OSS 120B on Groq) with provider-default sampling; a multi-day run is exposed to
+  provider-side model updates.
 
 The full list is in [docs/DEVIATIONS_AND_LIMITATIONS.md](docs/DEVIATIONS_AND_LIMITATIONS.md).
 

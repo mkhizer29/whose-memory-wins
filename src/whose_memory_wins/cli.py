@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 from . import env  # noqa: F401  (environment setup first)
-from .config import credential_status, load_config, mode_of, outputs_dir, validate_config
+from .config import credential_status, load_config, missing_credentials, mode_of, outputs_dir, validate_config
 
 
 def _csv(s: str | None) -> list[str] | None:
@@ -39,15 +39,15 @@ def _resolve_run(cfg: dict, run: str) -> Path:
     raise SystemExit(f"run not found: {run}")
 
 
-def _guard_real(cfg: dict, args) -> None:
+def _guard_real(cfg: dict, args, sections: tuple[str, ...] = ("decision_model",)) -> None:
     if mode_of(cfg) != "real":
         return
     if not getattr(args, "yes_real", False):
         raise SystemExit("This command calls a paid API (REAL mode). Re-run with --yes-real to confirm. "
                          "Limits from the config apply: " + json.dumps(cfg["limits"]))
-    cs = credential_status()
-    if cs["ANTHROPIC_API_KEY"] != "set" and cs["ANTHROPIC_AUTH_TOKEN"] != "set":
-        raise SystemExit("No Anthropic credential found. Set ANTHROPIC_API_KEY in .env (see .env.example). "
+    missing = missing_credentials(cfg, sections)
+    if missing:
+        raise SystemExit("Missing API credential: " + "; ".join(missing) + ". Put it in .env (see .env.example). "
                          "Do not paste keys into chat.")
 
 
@@ -147,7 +147,8 @@ def cmd_run_execute(args) -> None:
         errs = validate_config(m["config"])
         if errs:
             raise SystemExit(f"refusing to execute: the run's config is invalid: {errs}")
-    overrides = {k: v for k, v in {"max_api_calls": args.max_api_calls}.items() if v is not None}
+    overrides = {k: v for k, v in {"max_api_calls": args.max_api_calls, "max_input_tokens": args.max_input_tokens,
+                                   "max_output_tokens": args.max_output_tokens}.items() if v is not None}
     st = execute_run(run_dir, retry_failed=args.retry_failed, max_trials=args.max_trials,
                      limit_overrides=overrides or None)
     _print(st)
@@ -194,7 +195,7 @@ def cmd_ingest_run(args) -> None:
     """``wmw ingest run``: Track 2 ingestion study, then a decision run for successful cases."""
     from .experiments.ingestion import admission_summary, create_decision_run_for_study, run_ingestion_study
     cfg = _cfg(args)
-    _guard_real(cfg, args)
+    _guard_real(cfg, args, ("decision_model", "ingestion_llm"))
     if mode_of(cfg) == "real":
         print(f"Mem0 ingestion: hard ceiling of {cfg['limits']['max_api_calls']} extraction-LLM calls for the "
               "whole study. Mem0 does not report tokens, so NO token or dollar limit applies to ingestion.")
@@ -296,6 +297,8 @@ def main(argv: list[str] | None = None) -> None:
     q.add_argument("--yes-real", action="store_true", help="confirm paid API use for REAL runs")
     q.add_argument("--max-trials", type=int, help="stop after this many trials in this session")
     q.add_argument("--max-api-calls", type=int, help="override the cumulative API-call ceiling for this run")
+    q.add_argument("--max-input-tokens", type=int, help="override the cumulative input-token ceiling (estimated)")
+    q.add_argument("--max-output-tokens", type=int, help="override the cumulative output-token ceiling")
     q.add_argument("--retry-failed", action="store_true", help="add a new attempt for trials whose latest is api_error")
     q.set_defaults(func=cmd_run_execute)
     q = rsub.add_parser("status"); q.add_argument("--run", required=True); q.set_defaults(func=cmd_run_status)

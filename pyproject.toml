@@ -9,6 +9,7 @@ license = { text = "MIT" }
 dependencies = [
     "mem0ai==2.2.1",
     "anthropic==2.4.0",
+    "openai==3.42.1",
     "fastembed==0.9.1",
     "qdrant-client==1.20.0",
     "pydantic==2.14.2",

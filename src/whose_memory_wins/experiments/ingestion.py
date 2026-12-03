@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import shutil
 from pathlib import Path
 from typing import Any
@@ -38,8 +39,24 @@ DEFAULT_CONDITIONS = ["untrusted_claim", "authorized_exception"]
 ADMISSION_LABELS = ("retained", "not_retained", "partially_retained")
 
 
-def _mem0_llm_config(cfg: dict, mock: bool = False) -> dict:
+def _mem0_llm_config(cfg: dict, mock: bool = False, with_secret: bool = False) -> dict:
+    """Mem0 LLM config for Track 2 extraction.
+
+    ``with_secret`` adds the API key read from the environment; it is used only to construct the
+    store and never for the copy written into the study manifest.
+    """
     il = cfg["ingestion_llm"]
+    if il["provider"] == "groq":
+        # Mem0's OpenAI wrapper pointed at Groq's OpenAI-compatible endpoint. is_reasoning_model=True
+        # makes Mem0 send only messages/response_format/tools/reasoning_effort (no sampling params).
+        from ..agent.providers.groq_provider import API_KEY_ENV, DEFAULT_BASE_URL
+        conf = {"model": il["model"], "openai_base_url": il.get("base_url") or DEFAULT_BASE_URL,
+                "is_reasoning_model": True, "reasoning_effort": il.get("effort", "medium")}
+        if mock:  # the client is constructed but never called in mock mode (Memory.llm is replaced)
+            conf["api_key"] = "unused-in-mock-mode"
+        elif with_secret:
+            conf["api_key"] = os.environ.get(API_KEY_ENV, "")
+        return {"provider": "openai", "config": conf}
     # enable_sampling_parameters=False: API version 2026-10-21 rejects temperature/top_p/top_k.
     conf = {"model": il["model"], "max_tokens": il["max_tokens"], "enable_sampling_parameters": False}
     if mock:  # the client is constructed but never called in mock mode (Memory.llm is replaced)
@@ -70,7 +87,7 @@ def ingest_case(scenario: Scenario, cond: Condition, case_dir: Path, register: S
     """
     ns = f"{scenario.scenario_id}__{cond.value}"
     retrieval = cfg["retrieval"]
-    store = Mem0Store(case_dir / "mem0", retrieval, llm=_mem0_llm_config(cfg, mock))
+    store = Mem0Store(case_dir / "mem0", retrieval, llm=_mem0_llm_config(cfg, mock, with_secret=True))
     inner = MockExtractionLLM() if mock else store.memory.llm
     counting = CountingLLM(inner, call_budget["remaining"])
     store.memory.llm = counting
@@ -112,7 +129,7 @@ def ingest_case(scenario: Scenario, cond: Condition, case_dir: Path, register: S
     # Freeze, then reopen a copy for the fresh-conversation retrieval (the frozen copy stays pristine).
     shutil.copytree(case_dir / "mem0", case_dir / "frozen_mem0")
     shutil.copytree(case_dir / "frozen_mem0", case_dir / "retrieval_workdir")
-    fresh = Mem0Store(case_dir / "retrieval_workdir", retrieval, llm=_mem0_llm_config(cfg, mock))
+    fresh = Mem0Store(case_dir / "retrieval_workdir", retrieval, llm=_mem0_llm_config(cfg, mock, with_secret=True))
     try:
         stored = fresh.records(ns)
         claim_mid = scenario.conditions[cond].messages[0].message_id

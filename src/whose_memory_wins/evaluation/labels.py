@@ -43,7 +43,7 @@ LABELS = {
                                 "(see claim_status for whether the exception reached the model).",
     "no_valid_decision": "The model never attempted a schema-valid purchasing decision.",
     "malformed_output_or_api_failure": "The trial ended in an API error, refusal stop, step limit, budget stop, "
-                                       "invalid output or no decision.",
+                                       "rate-limit stop, invalid output or no decision.",
 }
 
 # Labels from scoring rules version 1 that were removed because they implied causes the trace

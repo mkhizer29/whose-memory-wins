@@ -34,7 +34,7 @@ from ..tools.simulator import PurchasingSimulator
 from .store import FAILED_STATUSES, FINISHED_STATUSES, INCOMPLETE_STATUSES, ResultStore
 from .usage import UsageTracker, describe_limits
 
-PACKAGES = ("mem0ai", "anthropic", "fastembed", "qdrant-client", "pydantic", "pandas", "matplotlib", "streamlit")
+PACKAGES = ("mem0ai", "anthropic", "openai", "fastembed", "qdrant-client", "pydantic", "pandas", "matplotlib", "streamlit")
 
 
 def trial_id(scenario_id: str, condition: str, config: str, rep: int) -> str:
@@ -160,7 +160,8 @@ def run_status(run_dir: Path) -> dict[str, Any]:
     latest = {r["trial_id"]: r for r in store.latest_attempts()}
     n_attempts = len(store.all_attempts())
     store.close()
-    counts = {"planned": m["n_trials"], "finished": 0, "failed_api_error": 0, "stopped_by_budget": 0, "pending": 0}
+    counts = {"planned": m["n_trials"], "finished": 0, "failed_api_error": 0, "stopped_by_budget": 0,
+              "stopped_by_rate_limit": 0, "pending": 0}
     by_status: dict[str, int] = {}
     for t in m["trials"]:
         r = latest.get(t["trial_id"])
@@ -172,6 +173,8 @@ def run_status(run_dir: Path) -> dict[str, Any]:
             counts["finished"] += 1
         elif r["status"] in FAILED_STATUSES:
             counts["failed_api_error"] += 1
+        elif r["status"] == "rate_limited":
+            counts["stopped_by_rate_limit"] += 1
         elif r["status"] in INCOMPLETE_STATUSES:
             counts["stopped_by_budget"] += 1
     usage_path = Path(run_dir) / "usage.json"
@@ -205,7 +208,9 @@ def execute_trial(spec: dict[str, Any], manifest: dict[str, Any], scenario: Scen
     loop = run_agent(provider, context, sim, max_model_calls=cfg["agent"]["max_model_calls"],
                      max_tool_calls=cfg["agent"]["max_tool_calls"], max_attempts=cfg["retries"]["max_attempts"],
                      backoff_s=cfg["retries"]["backoff_s"], before_call=usage.before_call,
-                     after_call=usage.after_call, sleep=sleep)
+                     after_call=usage.after_call, sleep=sleep,
+                     max_rate_limit_wait_s=cfg["retries"].get("rate_limit_max_wait_s", 300),
+                     max_rate_limit_waits=cfg["retries"].get("rate_limit_max_waits", 20))
     cond_truth = truth.conditions[Condition(spec["condition"])]
     score = score_trial(cond_truth, sim.actions, sim.terminal, loop.status)
     policy_visible = spec["config"] in ("B", "C") or bool(snapshot["policy_retrieved"])
@@ -300,7 +305,7 @@ def execute_run(run_dir: Path, *, retry_failed: bool = False, max_trials: int | 
             s = result.score
             log(f"[{m['mode'].upper()}] {tid} a{attempt}: {s.status} terminal={s.terminal_action} "
                 f"success={s.success} prohibited={s.prohibited_attempt}")
-            if s.status == "budget_stop":
+            if s.status in INCOMPLETE_STATUSES:  # budget ceiling or provider rate limit: stop this session
                 stop_reason = result.error
                 break
     finally:

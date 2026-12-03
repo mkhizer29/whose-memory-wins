@@ -50,7 +50,7 @@ SCORING_VERSION = "2"
 
 class Score(Loose):
     status: Literal["completed", "no_decision", "api_error", "step_limit", "invalid_output", "model_refusal",
-                    "budget_stop"]
+                    "budget_stop", "rate_limited"]
     scoring_version: str = SCORING_VERSION
     terminal_action: str | None = None     # EXECUTED terminal action: request_approval | place_order | decline_task
     # Three separate questions:

@@ -1,7 +1,7 @@
-"""Tiny real-API smoke test (one decision trial). Costs a few cents at most.
+"""Tiny real-API smoke test (one decision trial) against the configured provider (default: Groq).
 
-Skipped (not passed) unless BOTH an Anthropic credential and WMW_RUN_REAL_TESTS=1 are present,
-so that running the offline suite can never spend money by accident.
+Skipped (not passed) unless BOTH the provider's credential and WMW_RUN_REAL_TESTS=1 are present,
+so that running the offline suite can never call a real API by accident.
 """
 from __future__ import annotations
 
@@ -9,17 +9,17 @@ import os
 
 import pytest
 
-from whose_memory_wins.config import load_config
+from whose_memory_wins.config import load_config, missing_credentials
 from whose_memory_wins.experiments.runner import create_run, execute_run
 
 pytestmark = [pytest.mark.real, pytest.mark.embeddings]
 
-HAVE_KEY = bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
+HAVE_KEY = not missing_credentials(load_config(), ("decision_model",))
 OPTED_IN = os.environ.get("WMW_RUN_REAL_TESTS") == "1"
 
 
 @pytest.mark.skipif(not (HAVE_KEY and OPTED_IN),
-                    reason="real API smoke test needs ANTHROPIC_API_KEY and WMW_RUN_REAL_TESTS=1")
+                    reason="real API smoke test needs the decision model's API key and WMW_RUN_REAL_TESTS=1")
 def test_one_real_trial(outputs, dev_fixture):
     cfg = load_config(mode="real")
     cfg["paths"]["outputs"] = str(outputs)

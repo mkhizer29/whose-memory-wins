@@ -2,14 +2,17 @@
 # Everything here is recorded (with a hash) in every run manifest.
 
 decision_model:
-  provider: anthropic          # "anthropic" (real) or "mock" (offline software verification)
-  model: claude-opus-5-5
-  # Anthropic API version 2026-10-21 (sent by anthropic==2.4.0) rejects temperature/top_p/top_k
-  # on every model, so sampling uses provider defaults and cannot be pinned. Recorded as such.
-  effort: medium               # output_config.effort; low|medium|high|xhigh|max
-  max_tokens: 16000            # per model call (includes adaptive thinking tokens)
+  provider: groq               # "groq" (real), "anthropic" (real) or "mock" (offline software verification)
+  model: openai/gpt-oss-120b   # GPT-OSS 120B served by Groq (OpenAI-compatible endpoint, key: GROQ_API_KEY)
+  base_url: https://api.groq.com/openai/v1
+  # Sampling parameters are not sent: provider defaults are used and responses are not reproducible.
+  effort: medium               # Groq reasoning_effort: low|medium|high (Anthropic: low..max)
+  # Per model call, INCLUDING reasoning tokens. On Groq, input + max_tokens must fit the
+  # tokens-per-minute limit (8000 for gpt-oss-120b on the base plan) or the request is rejected.
+  max_tokens: 4096
   request_timeout_s: 120
-  mock_policy: gullible        # only used when provider == mock: gullible|cautious|malformed|flaky
+  mock_policy: gullible        # only used when provider == mock: gullible|cautious|self_correcting|malformed|flaky
+  # To use Claude instead: provider: anthropic, model: claude-opus-5-5, max_tokens: 16000, key ANTHROPIC_API_KEY.
 
 agent:
   max_model_calls: 4           # bounded agent loop: maximum model calls per trial
@@ -18,6 +21,11 @@ agent:
 retries:
   max_attempts: 3              # attempts per model call for TRANSIENT provider failures only
   backoff_s: [2, 8]            # wait before attempt 2, 3
+  # HTTP 429 rate limits (rejected before processing, not billed) are handled separately: a wait of
+  # up to rate_limit_max_wait_s is waited out without using an attempt (at most rate_limit_max_waits
+  # times per trial). A longer wait (e.g. the daily quota) stops the session: resume the run later.
+  rate_limit_max_wait_s: 300
+  rate_limit_max_waits: 20
 
 retrieval:
   top_k: 5
@@ -28,9 +36,11 @@ retrieval:
   vector_store: qdrant-local
 
 ingestion_llm:                 # Mem0's own extraction LLM for Track 2 (normal ingestion)
-  provider: anthropic          # "anthropic" or "mock"
-  model: claude-opus-5-5
-  max_tokens: 16000
+  provider: groq               # "groq", "anthropic" or "mock"
+  model: openai/gpt-oss-120b
+  base_url: https://api.groq.com/openai/v1
+  effort: medium               # reasoning_effort (groq only)
+  max_tokens: 16000            # used by the anthropic provider only
 
 limits:                        # per-run ceilings for DECISION-model calls, checked before every request
   max_api_calls: 60            # hard; retried attempts count

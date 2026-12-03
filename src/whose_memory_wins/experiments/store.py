@@ -14,7 +14,8 @@ from ..schemas.records import TrialResult
 # Statuses where the model gave an answer (a decision, a non-decision, or a bounded failure).
 FINISHED_STATUSES = ("completed", "no_decision", "invalid_output", "step_limit", "model_refusal")
 FAILED_STATUSES = ("api_error",)
-INCOMPLETE_STATUSES = ("budget_stop",)
+# Session stopped before the trial finished (not scored; re-run on resume).
+INCOMPLETE_STATUSES = ("budget_stop", "rate_limited")
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS attempts (

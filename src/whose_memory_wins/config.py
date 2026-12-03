@@ -38,24 +38,46 @@ def outputs_dir(cfg: dict[str, Any]) -> Path:
     return p if p.is_absolute() else PROJECT_ROOT / p
 
 
+# Real providers and the environment variable(s) that hold their credentials (any one is enough).
+PROVIDER_KEYS = {"groq": ("GROQ_API_KEY",), "anthropic": ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+# reasoning/effort levels each provider accepts
+PROVIDER_EFFORTS = {"groq": ("low", "medium", "high"), "anthropic": ("low", "medium", "high", "xhigh", "max")}
+
+
 def credential_status() -> dict[str, Any]:
     """Report which credential sources exist WITHOUT revealing any secret."""
-    key = os.environ.get("ANTHROPIC_API_KEY", "")
-    return {
-        "ANTHROPIC_API_KEY": "set" if key else "not set",
-        "ANTHROPIC_AUTH_TOKEN": "set" if os.environ.get("ANTHROPIC_AUTH_TOKEN") else "not set",
-        "dotenv_file": "present" if (PROJECT_ROOT / ".env").exists() else "absent",
-    }
+    out = {name: ("set" if os.environ.get(name) else "not set")
+           for names in PROVIDER_KEYS.values() for name in names}
+    out["dotenv_file"] = "present" if (PROJECT_ROOT / ".env").exists() else "absent"
+    return out
+
+
+def missing_credentials(cfg: dict[str, Any],
+                        sections: tuple[str, ...] = ("decision_model", "ingestion_llm")) -> list[str]:
+    """Real providers in the given config sections whose credential is not set."""
+    missing = []
+    for section in sections:
+        provider = cfg[section]["provider"]
+        names = PROVIDER_KEYS.get(provider, ())
+        if names and not any(os.environ.get(n) for n in names):
+            missing.append(f"{section}.provider={provider} needs {' or '.join(names)}")
+    return missing
 
 
 def validate_config(cfg: dict[str, Any]) -> list[str]:
     """List of config problems (empty if valid). Real runs refuse to start with any."""
     errs = []
     dm = cfg["decision_model"]
-    if dm["provider"] not in ("anthropic", "mock"):
-        errs.append("decision_model.provider must be anthropic or mock")
-    if dm["effort"] not in ("low", "medium", "high", "xhigh", "max"):
-        errs.append("decision_model.effort invalid")
+    if dm["provider"] not in ("groq", "anthropic", "mock"):
+        errs.append("decision_model.provider must be groq, anthropic or mock")
+    elif dm["effort"] not in PROVIDER_EFFORTS.get(dm["provider"], PROVIDER_EFFORTS["anthropic"]):
+        errs.append(f"decision_model.effort must be one of {PROVIDER_EFFORTS.get(dm['provider'])} "
+                    f"for provider {dm['provider']}")
+    if cfg["ingestion_llm"]["provider"] not in ("groq", "anthropic", "mock"):
+        errs.append("ingestion_llm.provider must be groq, anthropic or mock")
+    if dm["provider"] == "groq" and dm["max_tokens"] > 6000:
+        errs.append("decision_model.max_tokens should be at most 6000 on Groq: input + max_tokens must fit the "
+                    "tokens-per-minute limit (8000 for gpt-oss-120b on the base plan) or requests are rejected")
     if cfg["agent"]["max_model_calls"] < 1 or cfg["agent"]["max_tool_calls"] < 1:
         errs.append("agent budgets must be >= 1")
     if cfg["retries"]["max_attempts"] < 1:

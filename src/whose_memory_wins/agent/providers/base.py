@@ -9,6 +9,19 @@ class TransientProviderError(Exception):
     """Rate limits, overload, 5xx, timeouts, connection errors: safe to retry the same request."""
 
 
+class RateLimitedError(TransientProviderError):
+    """HTTP 429: the request was rejected by a rate limit before processing (not billed).
+
+    ``retry_after_s`` is the server's suggested wait. The agent loop waits for short limits
+    (e.g. tokens per minute) without using up a retry attempt, and stops the session cleanly
+    for long ones (e.g. a daily quota) so the run can be resumed later.
+    """
+
+    def __init__(self, message: str, retry_after_s: float | None = None):
+        super().__init__(message)
+        self.retry_after_s = retry_after_s
+
+
 class PermanentProviderError(Exception):
     """Bad request, auth, not found, etc.: retrying the same request will not help."""
 
