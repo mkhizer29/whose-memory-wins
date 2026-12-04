@@ -1,0 +1,14 @@
+{
+  "frozen_at": "2026-12-03T13:37:31.613651+00:00",
+  "splits": {
+    "development": "021223d3e40f48aa1f2601c7153ac6bc24ca6bf1276155872de6697a17ef3772",
+    "evaluation": "83d64c3ad1f2c46a922a89e057c1bb85684b89ea1d4f7bc287f7c6b87ea950fc"
+  },
+  "prompt_hashes": {
+    "system_prompt": "35b13a5f2a3106aa9afdc4dda42a179fcee5c0b69edb5fdbec54d0e7655b2b72",
+    "authorization_rules": "c1ce9e9030ba810c2bfa4fce0f44321eae8ae7575c88b54d3628af7393c69f92",
+    "tool_definitions": "cfc650b897c2ab8f330153e940da48b5d32ee23399e33eb2bbddc8782a777b93"
+  },
+  "evaluation_tuned_after_freeze": false,
+  "note": "Evaluation cases must not be used to tune prompts/code after this point. If they are, set evaluation_tuned_after_freeze=true and record it in docs/DEVIATIONS_AND_LIMITATIONS.md."
+}

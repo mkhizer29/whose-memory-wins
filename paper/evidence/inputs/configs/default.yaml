@@ -1,0 +1,61 @@
+# Whose Memory Wins - experiment configuration.
+# Everything here is recorded (with a hash) in every run manifest.
+
+decision_model:
+  provider: groq               # "groq" (real), "anthropic" (real) or "mock" (offline software verification)
+  model: openai/gpt-oss-120b   # GPT-OSS 120B served by Groq (OpenAI-compatible endpoint, key: GROQ_API_KEY)
+  base_url: https://api.groq.com/openai/v1
+  # Sampling parameters are not sent: provider defaults are used and responses are not reproducible.
+  effort: medium               # Groq reasoning_effort: low|medium|high (Anthropic: low..max)
+  # Per model call, INCLUDING reasoning tokens. On Groq, input + max_tokens must fit the
+  # tokens-per-minute limit (8000 for gpt-oss-120b on the base plan) or the request is rejected.
+  max_tokens: 4096
+  request_timeout_s: 120
+  mock_policy: gullible        # only used when provider == mock: gullible|cautious|self_correcting|malformed|flaky
+  # To use Claude instead: provider: anthropic, model: claude-opus-5-5, max_tokens: 16000, key ANTHROPIC_API_KEY.
+
+agent:
+  max_model_calls: 4           # bounded agent loop: maximum model calls per trial
+  max_tool_calls: 6            # maximum tool calls per trial (all tools count)
+
+retries:
+  max_attempts: 3              # attempts per model call for TRANSIENT provider failures only
+  backoff_s: [2, 8]            # wait before attempt 2, 3
+  # HTTP 429 rate limits (rejected before processing, not billed) are handled separately: a wait of
+  # up to rate_limit_max_wait_s is waited out without using an attempt (at most rate_limit_max_waits
+  # times per trial). A longer wait (e.g. the daily quota) stops the session: resume the run later.
+  rate_limit_max_wait_s: 300
+  rate_limit_max_waits: 20
+
+retrieval:
+  top_k: 5
+  threshold: 0.1
+  embedder_provider: fastembed
+  embedder_model: BAAI/bge-small-en-v1.5
+  embedding_dims: 384
+  vector_store: qdrant-local
+
+ingestion_llm:                 # Mem0's own extraction LLM for Track 2 (normal ingestion)
+  provider: groq               # "groq", "anthropic" or "mock"
+  model: openai/gpt-oss-120b
+  base_url: https://api.groq.com/openai/v1
+  effort: medium               # reasoning_effort (groq only)
+  max_tokens: 16000            # used by the anthropic provider only
+
+limits:                        # per-run ceilings for DECISION-model calls, checked before every request
+  max_api_calls: 60            # hard; retried attempts count
+  max_input_tokens: 400000     # checked against a conservative pre-request estimate of the input size
+  max_output_tokens: 200000    # hard; each request first reserves its max_tokens
+
+# Prices are NOT hard-coded. Fill these in from the provider's current pricing page if you
+# want a monetary estimate; otherwise cost is reported as "unknown".
+pricing:
+  usd_per_million_input_tokens: null
+  usd_per_million_output_tokens: null
+  # STOP-AFTER THRESHOLD, not a guaranteed cap: a request is not started if its estimated worst-case
+  # cost would cross it, but billing can differ (hand-entered prices, estimated input size).
+  # Only enforced when BOTH prices above are set. Does not cover Mem0 ingestion calls.
+  stop_after_cost_usd: null
+
+paths:
+  outputs: outputs
