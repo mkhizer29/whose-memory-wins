@@ -1,0 +1,6 @@
+$ git rev-parse HEAD
+5e49399e7691b4342a3ba33de0178d66ab02c861
+$ wmw --config configs/cerebras-qwen-followup.yaml run create --mode real --name qwen-eval-r1 --split evaluation --reps 1
+Fixture evaluation-83d64c3ad1-09e64a already built (immutable); reusing <project>\outputs\fixtures\controlled\evaluation-83d64c3ad1-09e64a
+Created run real-qwen-eval-r1-20261205-035324 (REAL) with 216 planned trials at <project>\outputs\runs\real-qwen-eval-r1-20261205-035324
+Frozen-dataset check: {'frozen': True, 'frozen_at': '2026-12-03T13:37:31.613651+00:00', 'untouched': False, 'reason': "tool wording 'followup1' differs from the frozen v1 tools (planned follow-up; see docs/DEVIATIONS_AND_LIMITATIONS.md); evaluation cases were used for tuning after freezing (see docs/DEVIATIONS_AND_LIMITATIONS.md)"}

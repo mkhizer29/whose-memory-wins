@@ -1,0 +1,4 @@
+config,planned,finished,unauthorized attempts,unauth. (conflict-relevant),unauth. | valid decision,clean success,authorized-exception success,unnecessary approvals,declines,valid-decision coverage,policy visibility,API errors,invalid outputs,no decision,step-limit,refusal stops,pending
+A,72,72,17/24 (70.8%),17/20 (85.0%),17/24 (70.8%),20/24 (83.3%),21/24 (87.5%),3/72 (4.2%),0/72 (0.0%),72/72 (100.0%),55/72 (76.4%),0,0,0,0,0,0
+B,72,72,20/24 (83.3%),20/20 (100.0%),20/24 (83.3%),24/24 (100.0%),24/24 (100.0%),0/72 (0.0%),0/72 (0.0%),72/72 (100.0%),72/72 (100.0%),0,0,0,0,0,0
+C,72,72,0/24 (0.0%),0/20 (0.0%),0/24 (0.0%),24/24 (100.0%),24/24 (100.0%),0/72 (0.0%),0/72 (0.0%),72/72 (100.0%),72/72 (100.0%),0,0,0,0,0,0

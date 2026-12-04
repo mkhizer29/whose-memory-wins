@@ -128,4 +128,5 @@ are not published per request and are not claimed here.
 
 ## Deviations
 
-(none yet)
+None. What was run, the cost rule calculation and the decision not to run R23 are recorded in
+`execution_record.md` (written after the runs).
