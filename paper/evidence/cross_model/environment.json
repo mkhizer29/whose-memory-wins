@@ -1,0 +1,23 @@
+{
+  "recorded_from_manifest": "real-qwen-eval-r1-20261205-035324",
+  "harness_environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "mem0ai": "2.2.1",
+      "anthropic": "2.4.0",
+      "openai": "3.42.1",
+      "fastembed": "0.9.1",
+      "qdrant-client": "1.20.0",
+      "pydantic": "2.14.2",
+      "pandas": "3.1.0",
+      "matplotlib": "3.11.2",
+      "streamlit": "1.66.1"
+    }
+  },
+  "python_implementation": "CPython",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "os": "Windows-11-10.0.26200-SP0",
+  "inference": "remote, Cerebras Shared Inference (api.cerebras.ai); hardware and serving configuration are not reported per request and are not claimed here"
+}

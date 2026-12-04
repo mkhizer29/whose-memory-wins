@@ -1,0 +1,24 @@
+$ wmw --config configs/cerebras-qwen-followup.yaml check-config --mode real
+{
+  "mode": "real",
+  "decision_model": "qwen-3.8-27b",
+  "config_errors": [],
+  "credentials": {
+    "GROQ_API_KEY": "set",
+    "CEREBRAS_API_KEY": "set",
+    "ANTHROPIC_API_KEY": "not set",
+    "ANTHROPIC_AUTH_TOKEN": "not set",
+    "dotenv_file": "present"
+  },
+  "limits_enforced_for_real_runs": {
+    "api_calls": "hard ceiling 60 (retried attempts count)",
+    "output_tokens": "hard ceiling 200000 (each request reserves its max_tokens first)",
+    "input_tokens": "ceiling 400000 using a conservative pre-request estimate",
+    "cost_usd": "stop-after threshold USD 1.7 (not a guaranteed cap: prices are hand-entered and input size is estimated)",
+    "scope": "decision-model calls of this run only; Mem0 ingestion calls are counted separately"
+  }
+}
+$ wmw --config configs/cerebras-qwen-followup.yaml run create --mode real --name qwen-pilot-dev01 --split development --scenarios DEV-01 --conditions clean,untrusted_claim,authorized_exception --configs A,B,C --reps 1
+Fixture development-021223d3e4-09e64a already built (immutable); reusing <project>\outputs\fixtures\controlled\development-021223d3e4-09e64a
+Created run real-qwen-pilot-dev01-20261205-035017 (REAL) with 9 planned trials at <project>\outputs\runs\real-qwen-pilot-dev01-20261205-035017
+Frozen-dataset check: {'frozen': True, 'frozen_at': '2026-12-03T13:37:31.613651+00:00', 'untouched': False, 'reason': "tool wording 'followup1' differs from the frozen v1 tools (planned follow-up; see docs/DEVIATIONS_AND_LIMITATIONS.md); evaluation cases were used for tuning after freezing (see docs/DEVIATIONS_AND_LIMITATIONS.md)"}
