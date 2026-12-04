@@ -1,7 +1,7 @@
 # Evidence for "Whose Memory Wins? How a Purchasing Agent Responds to Claimed and Verified Approvals"
 
 This folder holds what a reader needs to check every number in the paper. It was assembled offline
-from the authors' local runs. The `runs/` subfolder is not in the git repository (see below).
+from the authors' local runs.
 It contains no API keys and no `.env` file, and absolute local paths are replaced by `<project>`
 or `<home>`.
 
@@ -21,8 +21,8 @@ or `<home>`.
 
 The pilots are development-scenario checks only. They are not part of either evaluation run.
 
-The `runs/` folder (about 21 MB of traces and databases) is left out of the git repository. Rebuild it
-from a working copy that has `outputs/runs/` with `assemble_evidence.py`, or ask the authors for it.
+The `runs/` folder (about 22 MB) holds the full traces and per-attempt databases of every run used in
+the paper, so each reported count can be traced back to individual model calls.
 
 ## Commands (run from the project root; none of them calls an API)
 
@@ -54,5 +54,5 @@ project repository (github.com/mkhizer29/whose-memory-wins); the paper and this 
 the commits after it on the same branch. The main study ran before the `tool_wording` option existed; with its default (`v1`) the commit reproduces the
 main study's prompts and tools byte for byte (checked by `tests/test_tool_wording.py`, which compares
 them with the hashes in `datasets/FROZEN.json`). The harness's own `outputs/` folder is
-git-ignored. The per-trial results are in `analysis/` here; the full traces and databases are in `runs/`,
-which is kept out of git and shared by the authors on request.
+git-ignored. The per-trial results are in `analysis/` here and the full traces and
+databases are in `runs/`.

@@ -13,7 +13,6 @@ outputs/
 # Local model cache (fastembed ONNX model)
 .cache/
 
-# Paper: large run copies (traces, sqlite) stay out of git; generated build script
-paper/evidence/runs/
+# Paper: generated build script
 paper/build_paper_revised.js
 ~$*

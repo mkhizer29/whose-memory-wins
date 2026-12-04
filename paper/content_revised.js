@@ -388,9 +388,8 @@ add(H1("9  Conclusion"),
   H1("Data and Code Availability"),
   P("The experiment software and dataset, including the freeze record and both run configurations, are at commit " +
     "`80b8bdd` of the project repository (github.com/mkhizer29/whose-memory-wins, branch `feat/cerebras-gpt-oss`). The same branch holds, in " +
-    "`paper/evidence/`, the per-trial results of both runs and the scripts that check every table and figure offline. The " +
-    "full traces and per-attempt databases (about 21 MB) are not in the repository and are available from the authors " +
-    "on request."),
+    "`paper/evidence/`, the full traces and per-attempt databases of both runs and the three pilots, the per-trial " +
+    "results, and the scripts that check every table and figure offline."),
 );
 
 // References
