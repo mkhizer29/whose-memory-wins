@@ -28,7 +28,9 @@ from __future__ import annotations
 import json
 import os
 import re
-from typing import Any
+import threading
+import time
+from typing import Any, Callable
 
 from .base import (DecisionProvider, PermanentProviderError, ProviderResponse, RateLimitedError,
                    TransientProviderError)
@@ -88,13 +90,47 @@ def retry_after_seconds(exc: Any) -> float | None:
     return None
 
 
+class RequestPacer:
+    """Keeps at least ``interval_s`` seconds between request starts (shared by every provider
+    instance of one class in this process), so a requests-per-minute limit is respected up front
+    instead of being discovered through 429 errors. ``interval_s <= 0`` disables pacing."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._last: float | None = None
+
+    def wait(self, interval_s: float, clock: Callable[[], float] = time.monotonic,
+             sleep: Callable[[float], None] = time.sleep) -> float:
+        """Sleep until the next request may start; return the seconds waited."""
+        if interval_s <= 0:
+            return 0.0
+        with self._lock:
+            now = clock()
+            waited = 0.0
+            if self._last is not None and now - self._last < interval_s:
+                waited = interval_s - (now - self._last)
+                sleep(waited)
+                now = clock()
+            self._last = now
+            return waited
+
+
 class GroqProvider(DecisionProvider):
-    """Decision model via Groq's OpenAI-compatible API (real mode only). See the module docstring."""
+    """Decision model via Groq's OpenAI-compatible API (real mode only). See the module docstring.
+
+    Subclasses (e.g. Cerebras) change the class attributes below to reuse the same translation.
+    """
     mode = "real"
     name = "groq"
+    api_key_env = API_KEY_ENV
+    default_base_url = DEFAULT_BASE_URL
+    # Seconds to wait after a 429 that does not say how long to wait (None: the loop's backoff).
+    default_retry_after_s: float | None = None
+    pacer = RequestPacer()
 
     def __init__(self, model: str, effort: str, max_tokens: int, timeout_s: float,
-                 base_url: str = DEFAULT_BASE_URL, client: Any = None):
+                 base_url: str | None = None, client: Any = None, min_request_interval_s: float = 0.0,
+                 clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
         import openai
 
         self._openai = openai
@@ -103,25 +139,32 @@ class GroqProvider(DecisionProvider):
         self.effort = effort
         self.max_tokens = max_tokens
         self.timeout_s = timeout_s
-        self.base_url = base_url
+        self.base_url = base_url or self.default_base_url
+        self.min_request_interval_s = float(min_request_interval_s or 0.0)
+        self._clock, self._sleep = clock, sleep
         self.sdk_version = openai.__version__
+
+    def extra_params(self) -> dict[str, Any]:
+        """Provider-specific request parameters added to every request."""
+        return {}
 
     def settings(self) -> dict[str, Any]:
         """Settings recorded in the run manifest."""
-        return {"provider": "groq", "model": self.model, "base_url": self.base_url,
+        return {"provider": self.name, "model": self.model, "base_url": self.base_url,
                 "reasoning_effort": self.effort, "max_completion_tokens": self.max_tokens,
                 "temperature": "not sent (provider default sampling; responses are not reproducible)",
                 "tool_choice": "auto", "parallel_tool_calls": "not sent (not supported for GPT-OSS on Groq)",
                 "reasoning_text": "not used for scoring; only its presence and length are logged",
                 "malformed_tool_call": "Groq 400 tool_use_failed -> stop reason invalid_tool_call -> invalid_output",
+                "min_request_interval_s": self.min_request_interval_s,
                 "sdk": f"openai {self.sdk_version}"}
 
     @property
     def client(self):
         if self._client is None:
-            key = os.environ.get(API_KEY_ENV)
+            key = os.environ.get(self.api_key_env)
             if not key:
-                raise PermanentProviderError(f"{API_KEY_ENV} is not set (put it in .env; see .env.example)")
+                raise PermanentProviderError(f"{self.api_key_env} is not set (put it in .env; see .env.example)")
             self._client = self._openai.OpenAI(api_key=key, base_url=self.base_url, max_retries=0,
                                                timeout=self.timeout_s)
         return self._client
@@ -134,10 +177,15 @@ class GroqProvider(DecisionProvider):
         if tools:
             params["tools"] = to_openai_tools(tools)
             params["tool_choice"] = "auto"
+            params.update(self.extra_params())
+        client = self.client  # raises before pacing if the key is missing
+        self.pacer.wait(self.min_request_interval_s, self._clock, self._sleep)
         try:
-            resp = self.client.chat.completions.create(**params)
+            resp = client.chat.completions.create(**params)
         except o.RateLimitError as exc:
-            raise RateLimitedError(f"RateLimitError 429: {exc}", retry_after_s=retry_after_seconds(exc)) from exc
+            wait = retry_after_seconds(exc)
+            raise RateLimitedError(f"RateLimitError 429: {exc}",
+                                   retry_after_s=wait if wait is not None else self.default_retry_after_s) from exc
         except (o.InternalServerError, o.APIConnectionError) as exc:  # APITimeoutError included
             raise TransientProviderError(f"{type(exc).__name__}: {exc}") from exc
         except o.APIStatusError as exc:

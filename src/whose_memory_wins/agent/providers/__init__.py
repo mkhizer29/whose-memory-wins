@@ -10,10 +10,13 @@ def make_provider(cfg: dict) -> DecisionProvider:
     if cfg["provider"] == "anthropic":
         from .anthropic_provider import AnthropicProvider
         return AnthropicProvider(cfg["model"], cfg["effort"], cfg["max_tokens"], cfg["request_timeout_s"])
-    if cfg["provider"] == "groq":
-        from .groq_provider import DEFAULT_BASE_URL, GroqProvider
-        return GroqProvider(cfg["model"], cfg["effort"], cfg["max_tokens"], cfg["request_timeout_s"],
-                            base_url=cfg.get("base_url") or DEFAULT_BASE_URL)
+    if cfg["provider"] in ("groq", "cerebras"):
+        if cfg["provider"] == "groq":
+            from .groq_provider import GroqProvider as cls
+        else:
+            from .cerebras_provider import CerebrasProvider as cls
+        return cls(cfg["model"], cfg["effort"], cfg["max_tokens"], cfg["request_timeout_s"],
+                   base_url=cfg.get("base_url"), min_request_interval_s=cfg.get("min_request_interval_s", 0))
     raise ValueError(f"unknown provider {cfg['provider']!r}")
 
 

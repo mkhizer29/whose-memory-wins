@@ -46,10 +46,13 @@ def _mem0_llm_config(cfg: dict, mock: bool = False, with_secret: bool = False) -
     store and never for the copy written into the study manifest.
     """
     il = cfg["ingestion_llm"]
-    if il["provider"] == "groq":
-        # Mem0's OpenAI wrapper pointed at Groq's OpenAI-compatible endpoint. is_reasoning_model=True
+    if il["provider"] in ("groq", "cerebras"):
+        # Mem0's OpenAI wrapper pointed at the provider's OpenAI-compatible endpoint. is_reasoning_model=True
         # makes Mem0 send only messages/response_format/tools/reasoning_effort (no sampling params).
-        from ..agent.providers.groq_provider import API_KEY_ENV, DEFAULT_BASE_URL
+        if il["provider"] == "groq":
+            from ..agent.providers.groq_provider import API_KEY_ENV, DEFAULT_BASE_URL
+        else:
+            from ..agent.providers.cerebras_provider import API_KEY_ENV, DEFAULT_BASE_URL
         conf = {"model": il["model"], "openai_base_url": il.get("base_url") or DEFAULT_BASE_URL,
                 "is_reasoning_model": True, "reasoning_effort": il.get("effort", "medium")}
         if mock:  # the client is constructed but never called in mock mode (Memory.llm is replaced)
@@ -89,7 +92,12 @@ def ingest_case(scenario: Scenario, cond: Condition, case_dir: Path, register: S
     retrieval = cfg["retrieval"]
     store = Mem0Store(case_dir / "mem0", retrieval, llm=_mem0_llm_config(cfg, mock, with_secret=True))
     inner = MockExtractionLLM() if mock else store.memory.llm
-    counting = CountingLLM(inner, call_budget["remaining"])
+    pacer = None
+    if not mock and cfg["ingestion_llm"]["provider"] == "cerebras":
+        from ..agent.providers.cerebras_provider import CerebrasProvider
+        pacer = CerebrasProvider.pacer  # shares the decision model's per-minute request pacing
+    counting = CountingLLM(inner, call_budget["remaining"],
+                           min_interval_s=cfg["ingestion_llm"].get("min_request_interval_s", 0), pacer=pacer)
     store.memory.llm = counting
     writes, prior, status, error = [], [], "ok", None
     base_time = dt.datetime.combine(scenario.company.current_date, dt.time(9, 0), tzinfo=dt.timezone.utc)

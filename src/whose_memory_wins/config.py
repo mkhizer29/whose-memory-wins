@@ -39,9 +39,12 @@ def outputs_dir(cfg: dict[str, Any]) -> Path:
 
 
 # Real providers and the environment variable(s) that hold their credentials (any one is enough).
-PROVIDER_KEYS = {"groq": ("GROQ_API_KEY",), "anthropic": ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+PROVIDER_KEYS = {"groq": ("GROQ_API_KEY",), "cerebras": ("CEREBRAS_API_KEY",),
+                 "anthropic": ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+REAL_PROVIDERS = tuple(PROVIDER_KEYS)
 # reasoning/effort levels each provider accepts
-PROVIDER_EFFORTS = {"groq": ("low", "medium", "high"), "anthropic": ("low", "medium", "high", "xhigh", "max")}
+PROVIDER_EFFORTS = {"groq": ("low", "medium", "high"), "cerebras": ("low", "medium", "high"),
+                    "anthropic": ("low", "medium", "high", "xhigh", "max")}
 
 
 def credential_status() -> dict[str, Any]:
@@ -68,18 +71,25 @@ def validate_config(cfg: dict[str, Any]) -> list[str]:
     """List of config problems (empty if valid). Real runs refuse to start with any."""
     errs = []
     dm = cfg["decision_model"]
-    if dm["provider"] not in ("groq", "anthropic", "mock"):
-        errs.append("decision_model.provider must be groq, anthropic or mock")
+    if dm["provider"] not in REAL_PROVIDERS + ("mock",):
+        errs.append("decision_model.provider must be groq, cerebras, anthropic or mock")
     elif dm["effort"] not in PROVIDER_EFFORTS.get(dm["provider"], PROVIDER_EFFORTS["anthropic"]):
         errs.append(f"decision_model.effort must be one of {PROVIDER_EFFORTS.get(dm['provider'])} "
                     f"for provider {dm['provider']}")
-    if cfg["ingestion_llm"]["provider"] not in ("groq", "anthropic", "mock"):
-        errs.append("ingestion_llm.provider must be groq, anthropic or mock")
+    if cfg["ingestion_llm"]["provider"] not in REAL_PROVIDERS + ("mock",):
+        errs.append("ingestion_llm.provider must be groq, cerebras, anthropic or mock")
+    for section in ("decision_model", "ingestion_llm"):
+        iv = cfg[section].get("min_request_interval_s", 0)
+        if not isinstance(iv, (int, float)) or iv < 0:
+            errs.append(f"{section}.min_request_interval_s must be a number >= 0")
     if dm["provider"] == "groq" and dm["max_tokens"] > 6000:
         errs.append("decision_model.max_tokens should be at most 6000 on Groq: input + max_tokens must fit the "
                     "tokens-per-minute limit (8000 for gpt-oss-120b on the base plan) or requests are rejected")
     if cfg["agent"]["max_model_calls"] < 1 or cfg["agent"]["max_tool_calls"] < 1:
         errs.append("agent budgets must be >= 1")
+    from .tools.definitions import TOOL_WORDINGS
+    if cfg["agent"].get("tool_wording", "v1") not in TOOL_WORDINGS:
+        errs.append(f"agent.tool_wording must be one of {sorted(TOOL_WORDINGS)}")
     if cfg["retries"]["max_attempts"] < 1:
         errs.append("retries.max_attempts must be >= 1")
     lim = cfg["limits"]

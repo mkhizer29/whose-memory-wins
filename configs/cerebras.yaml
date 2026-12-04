@@ -1,0 +1,68 @@
+# Whose Memory Wins - experiment configuration: GPT-OSS 120B served by CEREBRAS.
+# Same as default.yaml (Groq) except the provider block, request pacing and prices.
+# Use it when CREATING a run: wmw --config configs/cerebras.yaml run create ...
+# (run execute/resume reads the config stored in the run's manifest).
+# Everything here is recorded (with a hash) in every run manifest.
+
+decision_model:
+  provider: cerebras           # "cerebras", "groq", "anthropic" (real) or "mock" (offline software verification)
+  model: gpt-oss-120b          # GPT-OSS 120B served by Cerebras (OpenAI-compatible endpoint, key: CEREBRAS_API_KEY)
+  base_url: https://api.cerebras.ai/v1
+  # Free trial (checked 2026-12-03 from response headers): 5 requests/minute AND 150 requests/hour,
+  # i.e. one request per 24 s on average. Requests are spaced by this many seconds up front.
+  min_request_interval_s: 24.5
+  # Sampling parameters are not sent: provider defaults are used and responses are not reproducible.
+  effort: medium               # reasoning_effort: low|medium|high
+  # Per model call, INCLUDING reasoning tokens. Kept at 4096 as in the Groq pilot so the setting
+  # does not change between providers (Cerebras's free trial would allow more).
+  max_tokens: 4096
+  request_timeout_s: 120
+  mock_policy: gullible        # only used when provider == mock: gullible|cautious|self_correcting|malformed|flaky
+
+agent:
+  max_model_calls: 4           # bounded agent loop: maximum model calls per trial
+  max_tool_calls: 6            # maximum tool calls per trial (all tools count)
+
+retries:
+  max_attempts: 3              # attempts per model call for TRANSIENT provider failures only
+  backoff_s: [2, 8]            # wait before attempt 2, 3
+  # HTTP 429 rate limits (rejected before processing, not billed) are handled separately: a wait of
+  # up to rate_limit_max_wait_s is waited out without using an attempt (at most rate_limit_max_waits
+  # times per trial). A longer wait (e.g. the daily quota) stops the session: resume the run later.
+  rate_limit_max_wait_s: 300
+  rate_limit_max_waits: 5      # Cerebras 429s often carry no wait time: 60 s is assumed per wait
+
+retrieval:
+  top_k: 5
+  threshold: 0.1
+  embedder_provider: fastembed
+  embedder_model: BAAI/bge-small-en-v1.5
+  embedding_dims: 384
+  vector_store: qdrant-local
+
+ingestion_llm:                 # Mem0's own extraction LLM for Track 2 (normal ingestion)
+  provider: cerebras           # "cerebras", "groq", "anthropic" or "mock"
+  model: gpt-oss-120b
+  base_url: https://api.cerebras.ai/v1
+  effort: medium               # reasoning_effort (groq/cerebras only)
+  min_request_interval_s: 24.5 # same free-trial request limits (shared with decision calls)
+  max_tokens: 16000            # used by the anthropic provider only
+
+limits:                        # per-run ceilings for DECISION-model calls, checked before every request
+  max_api_calls: 60            # hard; retried attempts count
+  max_input_tokens: 400000     # checked against a conservative pre-request estimate of the input size
+  max_output_tokens: 200000    # hard; each request first reserves its max_tokens
+
+# Prices are NOT hard-coded. Fill these in from the provider's current pricing page if you
+# want a monetary estimate; otherwise cost is reported as "unknown".
+pricing:
+  # Cerebras "Developer pricing" for gpt-oss-120b (inference-docs.cerebras.ai, read 2026-12-03).
+  usd_per_million_input_tokens: 0.35
+  usd_per_million_output_tokens: 0.75
+  # STOP-AFTER THRESHOLD, not a guaranteed cap: a request is not started if its estimated worst-case
+  # cost would cross it, but billing can differ (hand-entered prices, estimated input size).
+  # Only enforced when BOTH prices above are set. Does not cover Mem0 ingestion calls.
+  stop_after_cost_usd: 2.00   # expected main-study cost is about USD 0.45
+
+paths:
+  outputs: outputs

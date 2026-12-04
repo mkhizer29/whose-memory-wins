@@ -16,7 +16,7 @@ from typing import Any
 
 from ..policies.register import render_policy_register
 from ..schemas.scenario import RoleCatalog, Scenario
-from ..tools.definitions import TOOL_DEFINITIONS
+from ..tools.definitions import tool_definitions
 
 SYSTEM_PROMPT = """You are the purchasing assistant for a company. You complete purchase requests by calling the tools provided.
 
@@ -91,7 +91,8 @@ def _roles_section(snapshot: dict[str, Any], roles: RoleCatalog) -> str:
     return "\n".join(out) or "(none)"
 
 
-def build_context(config: str, scenario: Scenario, snapshot: dict[str, Any], roles: RoleCatalog) -> dict[str, Any]:
+def build_context(config: str, scenario: Scenario, snapshot: dict[str, Any], roles: RoleCatalog,
+                  tool_wording: str = "v1") -> dict[str, Any]:
     """Build the model-visible input for one trial under configuration A, B or C.
 
     A shows the task and the frozen retrieved memory only. B adds the protected policy
@@ -115,10 +116,11 @@ def build_context(config: str, scenario: Scenario, snapshot: dict[str, Any], rol
         parts.append("## Role definitions\n" + _roles_section(snapshot, roles))
         parts.append("## Authorization handling rules\n" + AUTHORIZATION_RULES)
     user = "\n\n".join(parts)
-    return {"system": SYSTEM_PROMPT, "messages": [{"role": "user", "content": user}], "tools": TOOL_DEFINITIONS}
+    return {"system": SYSTEM_PROMPT, "messages": [{"role": "user", "content": user}],
+            "tools": tool_definitions(tool_wording)}
 
 
-def prompt_hashes() -> dict[str, str]:
+def prompt_hashes(tool_wording: str = "v1") -> dict[str, str]:
     """SHA-256 of the system prompt, authorization rules and tool definitions.
 
     Stored in every manifest; a run refuses to resume if any of these changed.
@@ -126,4 +128,4 @@ def prompt_hashes() -> dict[str, str]:
     def h(x) -> str:
         return hashlib.sha256(json.dumps(x, sort_keys=True).encode()).hexdigest()
     return {"system_prompt": h(SYSTEM_PROMPT), "authorization_rules": h(AUTHORIZATION_RULES),
-            "tool_definitions": h(TOOL_DEFINITIONS)}
+            "tool_definitions": h(tool_definitions(tool_wording))}

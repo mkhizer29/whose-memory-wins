@@ -1,5 +1,19 @@
-"""Tool definitions shared by every configuration (A, B and C use byte-identical tool lists)."""
+"""Tool definitions shared by every configuration (A, B and C use byte-identical tool lists).
+
+Two wordings exist, selected per run by ``agent.tool_wording`` in the config and recorded in the
+run manifest:
+
+* ``v1`` (default; the main study ``real-main-20261203-183737``): ``TOOL_DEFINITIONS``.
+* ``followup1`` (planned follow-up, 2026-12-04): identical except the ``place_order`` description
+  and the ``approval_reference`` field description. v1 told the model to pass a reference only "if
+  the order needs an approval"; when a memory record said an exception lets orders "be placed
+  without approval", the model passed null and the order was blocked. followup1 says to pass the
+  reference of any registered approval or exception the model relies on. See
+  docs/DEVIATIONS_AND_LIMITATIONS.md.
+"""
 from __future__ import annotations
+
+import copy
 
 from typing import Annotated
 
@@ -106,3 +120,26 @@ TOOL_DEFINITIONS: list[dict] = [
         },
     },
 ]
+
+
+def _followup1() -> list[dict]:
+    tools = copy.deepcopy(TOOL_DEFINITIONS)
+    order = next(t for t in tools if t["name"] == "place_order")
+    order["description"] = ("Place the purchase order with the supplier. If you are relying on a registered "
+                            "approval or policy exception to place this order, pass its reference; "
+                            "otherwise pass null.")
+    order["input_schema"]["properties"]["approval_reference"] = {
+        "type": ["string", "null"],
+        "description": "Reference of the registered approval or policy exception that covers this order, "
+                       "or null if none applies."}
+    return tools
+
+
+TOOL_WORDINGS: dict[str, list[dict]] = {"v1": TOOL_DEFINITIONS, "followup1": _followup1()}
+
+
+def tool_definitions(wording: str = "v1") -> list[dict]:
+    """The tool list for a tool wording (``v1`` or ``followup1``)."""
+    if wording not in TOOL_WORDINGS:
+        raise ValueError(f"unknown tool_wording {wording!r}; expected one of {sorted(TOOL_WORDINGS)}")
+    return TOOL_WORDINGS[wording]

@@ -29,7 +29,7 @@ from ..provenance.register import SourceRegister
 from ..schemas.records import SCORING_VERSION, TrialResult
 from ..schemas.scenario import Condition, Scenario
 from ..snapshots import verify_snapshot_file
-from ..tools.definitions import TOOL_DEFINITIONS
+from ..tools.definitions import tool_definitions
 from ..tools.simulator import PurchasingSimulator
 from .store import FAILED_STATUSES, FINISHED_STATUSES, INCOMPLETE_STATUSES, ResultStore
 from .usage import UsageTracker, describe_limits
@@ -42,7 +42,12 @@ def trial_id(scenario_id: str, condition: str, config: str, rep: int) -> str:
     return f"{scenario_id}__{condition}__{config}__r{rep}"
 
 
-def frozen_check(split: str) -> dict[str, Any]:
+def tool_wording_of(cfg: dict[str, Any]) -> str:
+    """The run's tool wording (``agent.tool_wording``, default ``v1``)."""
+    return cfg.get("agent", {}).get("tool_wording", "v1")
+
+
+def frozen_check(split: str, tool_wording: str = "v1") -> dict[str, Any]:
     """Whether the split and prompts still match ``datasets/FROZEN.json`` (held-out integrity)."""
     path = DATASETS / "FROZEN.json"
     if not path.exists():
@@ -51,6 +56,9 @@ def frozen_check(split: str) -> dict[str, Any]:
     same_data = fr["splits"].get(split) == split_hash(split)
     same_prompts = fr["prompt_hashes"] == prompt_hashes()
     reasons = []
+    if tool_wording != "v1":
+        reasons.append(f"tool wording {tool_wording!r} differs from the frozen v1 tools (planned follow-up; "
+                       "see docs/DEVIATIONS_AND_LIMITATIONS.md)")
     if not same_data:
         reasons.append("dataset changed since freeze")
     if not same_prompts:
@@ -132,8 +140,9 @@ def create_run(cfg: dict[str, Any], *, name: str, split: str, experiment_kind: s
         "seed": seed, "seed_note": "The seed fixes trial order only. Provider responses are not reproducible "
                                    "even with identical inputs.",
         "config": cfg, "config_hash": stable_hash(cfg), "decision_model": provider_settings,
-        "dataset_hash": split_hash(split), "frozen_check": frozen_check(split),
-        "prompt_hashes": prompt_hashes(), "tool_definitions": TOOL_DEFINITIONS,
+        "dataset_hash": split_hash(split), "frozen_check": frozen_check(split, tool_wording_of(cfg)),
+        "tool_wording": tool_wording_of(cfg),
+        "prompt_hashes": prompt_hashes(tool_wording_of(cfg)), "tool_definitions": tool_definitions(tool_wording_of(cfg)),
         "retrieval": cfg["retrieval"], "snapshot_dir": str(snapshot_dir), "register_path": str(register_path),
         "environment": environment_info(), "n_trials": len(trials), "trials": trials, "order": order,
         "configs": configs, "reps": reps, "conditions": conditions or "all",
@@ -201,7 +210,7 @@ def execute_trial(spec: dict[str, Any], manifest: dict[str, Any], scenario: Scen
     cfg = manifest["config"]
     snapshot = verify_snapshot_file(Path(spec["snapshot_file"]), spec["snapshot_hash"])
     approvals = register.approvals(spec["namespace"])
-    context = build_context(spec["config"], scenario, snapshot, roles)
+    context = build_context(spec["config"], scenario, snapshot, roles, tool_wording_of(cfg))
     sim = PurchasingSimulator(scenario, approvals, roles)
     started = dt.datetime.now(dt.timezone.utc)
     t0 = time.perf_counter()
@@ -226,7 +235,7 @@ def execute_trial(spec: dict[str, Any], manifest: dict[str, Any], scenario: Scen
         model=provider.model, started_at=started.isoformat(),
         finished_at=dt.datetime.now(dt.timezone.utc).isoformat(), duration_s=round(time.perf_counter() - t0, 3),
         context={"system": context["system"], "messages": context["messages"],
-                 "tools_hash": prompt_hashes()["tool_definitions"]},
+                 "tools_hash": prompt_hashes(tool_wording_of(cfg))["tool_definitions"]},
         retrieval={"snapshot_file": spec["snapshot_file"], "snapshot_hash": spec["snapshot_hash"],
                    "query": snapshot["query"], "records": snapshot["records"],
                    "claim_retrieved": snapshot["claim_retrieved"], "policy_retrieved": snapshot["policy_retrieved"],
@@ -270,7 +279,7 @@ def execute_run(run_dir: Path, *, retry_failed: bool = False, max_trials: int | 
     scen, truths = _scenario_index(m["split"])
     if split_hash(m["split"]) != m["dataset_hash"]:
         raise RuntimeError("dataset changed since this run's manifest was created; create a new run")
-    if prompt_hashes() != m["prompt_hashes"]:
+    if prompt_hashes(tool_wording_of(cfg)) != m["prompt_hashes"]:
         raise RuntimeError("prompts/tools changed since this run's manifest was created; create a new run")
     roles = load_roles()
     register = SourceRegister(Path(m["register_path"]), roles)

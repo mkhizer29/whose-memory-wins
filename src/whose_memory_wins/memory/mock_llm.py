@@ -34,18 +34,25 @@ class MockExtractionLLM:
 
 
 class CountingLLM:
-    """Wraps Mem0's LLM to count calls and enforce the run's API-call ceiling."""
+    """Wraps Mem0's LLM to count calls and enforce the run's API-call ceiling.
 
-    def __init__(self, inner, max_calls: int):
+    ``min_interval_s`` spaces real calls (e.g. 24.5 s for a 150 requests/hour free tier); 0 disables it.
+    """
+
+    def __init__(self, inner, max_calls: int, min_interval_s: float = 0.0, pacer=None):
         self.inner = inner
         self.max_calls = max_calls
         self.calls = 0
+        self.min_interval_s = float(min_interval_s or 0.0)
+        self.pacer = pacer
 
     def generate_response(self, *args, **kwargs):
         if self.calls >= self.max_calls:
             from ..agent.loop import BudgetExceeded
             raise BudgetExceeded(f"ingestion LLM call ceiling reached ({self.calls}/{self.max_calls})")
         self.calls += 1
+        if self.pacer is not None:
+            self.pacer.wait(self.min_interval_s)
         return self.inner.generate_response(*args, **kwargs)
 
     def __getattr__(self, name):

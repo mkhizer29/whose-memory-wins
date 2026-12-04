@@ -29,6 +29,7 @@ security guarantees. Everything is simulated: there are no real payments, emails
 - [Spending safety](#spending-safety)
 - [The nine-decision pilot](#the-nine-decision-pilot)
 - [Running the main study on Groq](#running-the-main-study-on-groq)
+- [Running the main study on Cerebras](#running-the-main-study-on-cerebras)
 - [Scoring rules and their versions](#scoring-rules-and-their-versions)
 - [Testing](#testing)
 - [Repository layout](#repository-layout)
@@ -256,6 +257,33 @@ The `--max-*` values are the harness's own cumulative safety ceilings for the wh
 twice the expected usage); on the free plan Groq's daily quota is what actually paces the study.
 Report results as observed with GPT-OSS 120B on Groq in these purchasing scenarios, with the
 run dates.
+
+## Running the main study on Cerebras
+
+The same model, GPT-OSS 120B, is also available from Cerebras, whose free trial allows far more
+tokens per day than Groq's free plan (1M tokens/day), but only 5 requests/minute and 150 requests/hour. The main
+study uses Cerebras; see `docs/DEVIATIONS_AND_LIMITATIONS.md` for why and what differs.
+
+1. Create a key at https://cloud.cerebras.ai and put `CEREBRAS_API_KEY=...` in `.env`
+   (the trial's free credit is granted after adding a payment method).
+2. Pass `--config configs/cerebras.yaml` when **creating** runs and for `check-config`.
+   `run execute` (and resuming) reads the config stored in the run's manifest.
+
+```powershell
+wmw --config configs/cerebras.yaml check-config --mode real --ping
+wmw --config configs/cerebras.yaml run create --mode real --name pilot-dev01-cerebras --split development --scenarios DEV-01 --conditions clean,untrusted_claim,authorized_exception --configs A,B,C --reps 1
+wmw run execute --run <run_id> --yes-real --max-api-calls 108
+wmw dataset freeze
+wmw --config configs/cerebras.yaml run create --mode real --name main --split evaluation --reps 3
+wmw run execute --run <run_id> --yes-real --max-api-calls 3000 --max-input-tokens 6000000 --max-output-tokens 3000000
+```
+
+Requests are spaced 24.5 s apart (150 requests/hour), so at the pilot's ~1.2 calls per decision
+the 648-decision study takes roughly 5-5.5 hours (216 decisions: about 1.75 hours). The full study
+needs about 1M tokens, right at the 1M tokens/day cap, so its last trials may wait for the reset. `configs/cerebras.yaml` fills in Cerebras's
+listed prices and a stop-after threshold of USD 2.00 for decision calls (expected cost about
+USD 0.45). If the daily or hourly token cap is reached, trials stop as `rate_limited` and the run
+resumes with the same `run execute` command.
 
 ## Scoring rules and their versions
 
