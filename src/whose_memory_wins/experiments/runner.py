@@ -84,8 +84,11 @@ def create_run(cfg: dict[str, Any], *, name: str, split: str, experiment_kind: s
                register_path: Path, scenario_ids: list[str] | None = None, conditions: list[str] | None = None,
                configs: list[str] | None = None, reps: int = 3, seed: int = 20260101,
                extra: dict[str, Any] | None = None, run_root: Path | None = None,
-               pairs: list[tuple[str, str]] | None = None) -> Path:
+               pairs: list[tuple[str, str]] | None = None, rep_start: int = 1) -> Path:
     """Write a run manifest. No model calls.
+
+    ``rep_start``: number of the first repetition (default 1). A later run can add repetitions
+    ``rep_start .. rep_start+reps-1`` of the same design without repeating earlier trial IDs.
 
     ``pairs``: exact (scenario_id, condition) cases to schedule, e.g. the successful cases of an
     ingestion study. When given, ``scenario_ids``/``conditions`` must be omitted, and no other
@@ -109,6 +112,8 @@ def create_run(cfg: dict[str, Any], *, name: str, split: str, experiment_kind: s
             raise ValueError(f"unknown scenarios for split {split}: {sorted(missing)}")
         scenarios = [s for s in scenarios if s.scenario_id in scenario_ids]
     configs = configs or list(CONFIGS)
+    if rep_start < 1 or reps < 1:
+        raise ValueError("reps and rep_start must be >= 1")
     mode = mode_of(cfg)
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     run_id = f"{mode}-{name}-{stamp}"
@@ -126,7 +131,7 @@ def create_run(cfg: dict[str, Any], *, name: str, split: str, experiment_kind: s
             # Recompute the hash from the actual content; refuse a snapshot whose content and stored hash disagree.
             snap_hash = verify_snapshot_file(snap_file)["snapshot_hash"]
             for config in configs:
-                for rep in range(1, reps + 1):
+                for rep in range(rep_start, rep_start + reps):
                     trials.append({"trial_id": trial_id(s.scenario_id, cond, config, rep),
                                    "scenario_id": s.scenario_id, "family": s.family.value, "condition": cond,
                                    "config": config, "repetition": rep, "snapshot_file": str(snap_file),
@@ -145,7 +150,7 @@ def create_run(cfg: dict[str, Any], *, name: str, split: str, experiment_kind: s
         "prompt_hashes": prompt_hashes(tool_wording_of(cfg)), "tool_definitions": tool_definitions(tool_wording_of(cfg)),
         "retrieval": cfg["retrieval"], "snapshot_dir": str(snapshot_dir), "register_path": str(register_path),
         "environment": environment_info(), "n_trials": len(trials), "trials": trials, "order": order,
-        "configs": configs, "reps": reps, "conditions": conditions or "all",
+        "configs": configs, "reps": reps, "rep_start": rep_start, "conditions": conditions or "all",
         "pairs": [list(p) for p in pairs] if pairs is not None else "all selected",
         "scoring_version": SCORING_VERSION,
         "snapshot_hash_method": "sha256 of canonical JSON of the snapshot content excluding snapshot_hash "

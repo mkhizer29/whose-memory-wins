@@ -16,7 +16,8 @@ def make_provider(cfg: dict) -> DecisionProvider:
         else:
             from .cerebras_provider import CerebrasProvider as cls
         return cls(cfg["model"], cfg["effort"], cfg["max_tokens"], cfg["request_timeout_s"],
-                   base_url=cfg.get("base_url"), min_request_interval_s=cfg.get("min_request_interval_s", 0))
+                   base_url=cfg.get("base_url"), min_request_interval_s=cfg.get("min_request_interval_s", 0),
+                   reasoning_format=cfg.get("reasoning_format"))
     raise ValueError(f"unknown provider {cfg['provider']!r}")
 
 

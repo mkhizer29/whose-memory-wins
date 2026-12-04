@@ -130,7 +130,8 @@ class GroqProvider(DecisionProvider):
 
     def __init__(self, model: str, effort: str, max_tokens: int, timeout_s: float,
                  base_url: str | None = None, client: Any = None, min_request_interval_s: float = 0.0,
-                 clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep):
+                 clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep,
+                 reasoning_format: str | None = None):
         import openai
 
         self._openai = openai
@@ -141,6 +142,9 @@ class GroqProvider(DecisionProvider):
         self.timeout_s = timeout_s
         self.base_url = base_url or self.default_base_url
         self.min_request_interval_s = float(min_request_interval_s or 0.0)
+        # Optional ``reasoning_format`` (e.g. "parsed"). Not sent when None, so GPT-OSS requests stay
+        # byte-identical to the main study. Groq requires parsed/hidden for Qwen models with tools.
+        self.reasoning_format = reasoning_format
         self._clock, self._sleep = clock, sleep
         self.sdk_version = openai.__version__
 
@@ -157,6 +161,7 @@ class GroqProvider(DecisionProvider):
                 "reasoning_text": "not used for scoring; only its presence and length are logged",
                 "malformed_tool_call": "Groq 400 tool_use_failed -> stop reason invalid_tool_call -> invalid_output",
                 "min_request_interval_s": self.min_request_interval_s,
+                "reasoning_format": self.reasoning_format or "not sent (provider default)",
                 "sdk": f"openai {self.sdk_version}"}
 
     @property
@@ -174,6 +179,8 @@ class GroqProvider(DecisionProvider):
         o = self._openai
         params: dict[str, Any] = {"model": self.model, "messages": to_openai_messages(system, messages),
                                   "max_completion_tokens": self.max_tokens, "reasoning_effort": self.effort}
+        if self.reasoning_format is not None:
+            params["reasoning_format"] = self.reasoning_format
         if tools:
             params["tools"] = to_openai_tools(tools)
             params["tool_choice"] = "auto"
