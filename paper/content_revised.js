@@ -387,10 +387,10 @@ add(H1("9  Conclusion"),
     "the memory system’s own extraction."),
   H1("Data and Code Availability"),
   P("The experiment software and dataset, including the freeze record and both run configurations, are at commit " +
-    "`80b8bdd` of the project repository (github.com/mkhizer29/whose-memory-wins, branch `feat/cerebras-gpt-oss`). At the " +
-    "time of writing this commit has not been pushed, so it is not yet publicly visible. The run manifests, per-trial " +
-    "records, full traces and the scripts that regenerate every table and figure offline are kept in a separate evidence " +
-    "folder, which is available from the authors on request."),
+    "`80b8bdd` of the project repository (github.com/mkhizer29/whose-memory-wins, branch `feat/cerebras-gpt-oss`). The same branch holds, in " +
+    "`paper/evidence/`, the per-trial results of both runs and the scripts that check every table and figure offline. The " +
+    "full traces and per-attempt databases (about 21 MB) are not in the repository and are available from the authors " +
+    "on request."),
 );
 
 // References

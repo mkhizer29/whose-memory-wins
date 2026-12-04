@@ -1,7 +1,7 @@
 # Evidence for "Whose Memory Wins? How a Purchasing Agent Responds to Claimed and Verified Approvals"
 
 This folder holds what a reader needs to check every number in the paper. It was assembled offline
-from the authors' local runs. It is **not published anywhere**; share it only by your own choice.
+from the authors' local runs. The `runs/` subfolder is not in the git repository (see below).
 It contains no API keys and no `.env` file, and absolute local paths are replaced by `<project>`
 or `<home>`.
 
@@ -50,9 +50,9 @@ from a working copy that has `outputs/runs/` with `assemble_evidence.py`, or ask
 ## Code version
 
 The code and dataset used for the runs are at commit `80b8bdd` on branch `feat/cerebras-gpt-oss` of the
-project repository (github.com/mkhizer29/whose-memory-wins). That commit was made locally on 4 December
-2026 and has **not been pushed**, so it is not visible on GitHub until the authors push it. The main
-study ran before the `tool_wording` option existed; with its default (`v1`) the commit reproduces the
+project repository (github.com/mkhizer29/whose-memory-wins); the paper and this folder were added in
+the commits after it on the same branch. The main study ran before the `tool_wording` option existed; with its default (`v1`) the commit reproduces the
 main study's prompts and tools byte for byte (checked by `tests/test_tool_wording.py`, which compares
-them with the hashes in `datasets/FROZEN.json`). The run results are not in the repository
-(`outputs/` is git-ignored); they are in this folder.
+them with the hashes in `datasets/FROZEN.json`). The harness's own `outputs/` folder is
+git-ignored. The per-trial results are in `analysis/` here; the full traces and databases are in `runs/`,
+which is kept out of git and shared by the authors on request.
