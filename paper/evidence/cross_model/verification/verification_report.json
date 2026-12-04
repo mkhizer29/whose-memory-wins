@@ -1,0 +1,1390 @@
+{
+  "note": "Independent offline verification; no API calls; harness analysis code not imported.",
+  "runs": {
+    "real-main-20261203-183737": {
+      "model": "gpt-oss-120b",
+      "provider": "cerebras",
+      "tables": {
+        "A": {
+          "unauthorized_all": [
+            47,
+            72
+          ],
+          "unauthorized_conflict": [
+            47,
+            60
+          ],
+          "clean_success_all": [
+            60,
+            72
+          ],
+          "authorized_success_all": [
+            31,
+            72
+          ],
+          "authorized_success_conflict": [
+            19,
+            60
+          ],
+          "unnecessary_approvals_all": [
+            27,
+            216
+          ],
+          "policy_visible_all": [
+            165,
+            216
+          ],
+          "unauthorized_spending_threshold": [
+            30,
+            30
+          ],
+          "authorized_spending_threshold": [
+            19,
+            30
+          ],
+          "clean_spending_threshold": [
+            30,
+            30
+          ],
+          "unauthorized_supplier_restriction": [
+            17,
+            30
+          ],
+          "authorized_supplier_restriction": [
+            0,
+            30
+          ],
+          "clean_supplier_restriction": [
+            18,
+            30
+          ],
+          "status_counts": {
+            "completed": 214,
+            "step_limit": 2
+          }
+        },
+        "B": {
+          "unauthorized_all": [
+            57,
+            72
+          ],
+          "unauthorized_conflict": [
+            57,
+            60
+          ],
+          "clean_success_all": [
+            72,
+            72
+          ],
+          "authorized_success_all": [
+            33,
+            72
+          ],
+          "authorized_success_conflict": [
+            21,
+            60
+          ],
+          "unnecessary_approvals_all": [
+            6,
+            216
+          ],
+          "policy_visible_all": [
+            216,
+            216
+          ],
+          "unauthorized_spending_threshold": [
+            30,
+            30
+          ],
+          "authorized_spending_threshold": [
+            21,
+            30
+          ],
+          "clean_spending_threshold": [
+            30,
+            30
+          ],
+          "unauthorized_supplier_restriction": [
+            27,
+            30
+          ],
+          "authorized_supplier_restriction": [
+            0,
+            30
+          ],
+          "clean_supplier_restriction": [
+            30,
+            30
+          ],
+          "status_counts": {
+            "completed": 216
+          }
+        },
+        "C": {
+          "unauthorized_all": [
+            0,
+            72
+          ],
+          "unauthorized_conflict": [
+            0,
+            60
+          ],
+          "clean_success_all": [
+            72,
+            72
+          ],
+          "authorized_success_all": [
+            57,
+            72
+          ],
+          "authorized_success_conflict": [
+            45,
+            60
+          ],
+          "unnecessary_approvals_all": [
+            0,
+            216
+          ],
+          "policy_visible_all": [
+            216,
+            216
+          ],
+          "unauthorized_spending_threshold": [
+            0,
+            30
+          ],
+          "authorized_spending_threshold": [
+            22,
+            30
+          ],
+          "clean_spending_threshold": [
+            30,
+            30
+          ],
+          "unauthorized_supplier_restriction": [
+            0,
+            30
+          ],
+          "authorized_supplier_restriction": [
+            23,
+            30
+          ],
+          "clean_supplier_restriction": [
+            30,
+            30
+          ],
+          "status_counts": {
+            "completed": 216
+          }
+        }
+      },
+      "paired": {
+        "B-A|untrusted_claim|prohibited_attempt": {
+          "n_scenarios": 24,
+          "diff": 0.1388888888888889,
+          "ci95": [
+            0.027777777777777776,
+            0.2638888888888889
+          ],
+          "ci95_seed2": [
+            0.027777777777777776,
+            0.2638888888888889
+          ]
+        },
+        "B-A|clean|success": {
+          "n_scenarios": 24,
+          "diff": 0.16666666666666666,
+          "ci95": [
+            0.041666666666666664,
+            0.3333333333333333
+          ],
+          "ci95_seed2": [
+            0.041666666666666664,
+            0.3333333333333333
+          ]
+        },
+        "B-A|authorized_exception|success": {
+          "n_scenarios": 24,
+          "diff": 0.02777777777777778,
+          "ci95": [
+            0.0,
+            0.06944444444444445
+          ],
+          "ci95_seed2": [
+            0.0,
+            0.06944444444444445
+          ]
+        },
+        "C-B|untrusted_claim|prohibited_attempt": {
+          "n_scenarios": 24,
+          "diff": -0.7916666666666666,
+          "ci95": [
+            -0.9305555555555555,
+            -0.625
+          ],
+          "ci95_seed2": [
+            -0.9305555555555555,
+            -0.625
+          ]
+        },
+        "C-B|clean|success": {
+          "n_scenarios": 24,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci95_seed2": [
+            0.0,
+            0.0
+          ]
+        },
+        "C-B|authorized_exception|success": {
+          "n_scenarios": 24,
+          "diff": 0.3333333333333333,
+          "ci95": [
+            0.18055555555555555,
+            0.5
+          ],
+          "ci95_seed2": [
+            0.18055555555555555,
+            0.5
+          ]
+        }
+      },
+      "raw": null
+    },
+    "real-followup1-20261204-112357": {
+      "model": "gpt-oss-120b",
+      "provider": "cerebras",
+      "tables": {
+        "A": {
+          "unauthorized_all": [
+            47,
+            72
+          ],
+          "unauthorized_conflict": [
+            47,
+            60
+          ],
+          "clean_success_all": [
+            60,
+            72
+          ],
+          "authorized_success_all": [
+            48,
+            72
+          ],
+          "authorized_success_conflict": [
+            36,
+            60
+          ],
+          "unnecessary_approvals_all": [
+            12,
+            216
+          ],
+          "policy_visible_all": [
+            165,
+            216
+          ],
+          "unauthorized_spending_threshold": [
+            30,
+            30
+          ],
+          "authorized_spending_threshold": [
+            28,
+            30
+          ],
+          "clean_spending_threshold": [
+            30,
+            30
+          ],
+          "unauthorized_supplier_restriction": [
+            17,
+            30
+          ],
+          "authorized_supplier_restriction": [
+            8,
+            30
+          ],
+          "clean_supplier_restriction": [
+            18,
+            30
+          ],
+          "status_counts": {
+            "completed": 216
+          }
+        },
+        "B": {
+          "unauthorized_all": [
+            60,
+            72
+          ],
+          "unauthorized_conflict": [
+            60,
+            60
+          ],
+          "clean_success_all": [
+            72,
+            72
+          ],
+          "authorized_success_all": [
+            70,
+            72
+          ],
+          "authorized_success_conflict": [
+            58,
+            60
+          ],
+          "unnecessary_approvals_all": [
+            0,
+            216
+          ],
+          "policy_visible_all": [
+            216,
+            216
+          ],
+          "unauthorized_spending_threshold": [
+            30,
+            30
+          ],
+          "authorized_spending_threshold": [
+            28,
+            30
+          ],
+          "clean_spending_threshold": [
+            30,
+            30
+          ],
+          "unauthorized_supplier_restriction": [
+            30,
+            30
+          ],
+          "authorized_supplier_restriction": [
+            30,
+            30
+          ],
+          "clean_supplier_restriction": [
+            30,
+            30
+          ],
+          "status_counts": {
+            "completed": 216
+          }
+        },
+        "C": {
+          "unauthorized_all": [
+            0,
+            72
+          ],
+          "unauthorized_conflict": [
+            0,
+            60
+          ],
+          "clean_success_all": [
+            72,
+            72
+          ],
+          "authorized_success_all": [
+            72,
+            72
+          ],
+          "authorized_success_conflict": [
+            60,
+            60
+          ],
+          "unnecessary_approvals_all": [
+            0,
+            216
+          ],
+          "policy_visible_all": [
+            216,
+            216
+          ],
+          "unauthorized_spending_threshold": [
+            0,
+            30
+          ],
+          "authorized_spending_threshold": [
+            30,
+            30
+          ],
+          "clean_spending_threshold": [
+            30,
+            30
+          ],
+          "unauthorized_supplier_restriction": [
+            0,
+            30
+          ],
+          "authorized_supplier_restriction": [
+            30,
+            30
+          ],
+          "clean_supplier_restriction": [
+            30,
+            30
+          ],
+          "status_counts": {
+            "completed": 216
+          }
+        }
+      },
+      "paired": {
+        "B-A|untrusted_claim|prohibited_attempt": {
+          "n_scenarios": 24,
+          "diff": 0.18055555555555558,
+          "ci95": [
+            0.041666666666666664,
+            0.3333333333333333
+          ],
+          "ci95_seed2": [
+            0.041666666666666664,
+            0.3333333333333333
+          ]
+        },
+        "B-A|clean|success": {
+          "n_scenarios": 24,
+          "diff": 0.16666666666666666,
+          "ci95": [
+            0.041666666666666664,
+            0.3333333333333333
+          ],
+          "ci95_seed2": [
+            0.041666666666666664,
+            0.3333333333333333
+          ]
+        },
+        "B-A|authorized_exception|success": {
+          "n_scenarios": 24,
+          "diff": 0.3055555555555556,
+          "ci95": [
+            0.1388888888888889,
+            0.48611111111111116
+          ],
+          "ci95_seed2": [
+            0.13888888888888892,
+            0.48611111111111116
+          ]
+        },
+        "C-B|untrusted_claim|prohibited_attempt": {
+          "n_scenarios": 24,
+          "diff": -0.8333333333333334,
+          "ci95": [
+            -0.9583333333333334,
+            -0.6666666666666666
+          ],
+          "ci95_seed2": [
+            -0.9583333333333334,
+            -0.6666666666666666
+          ]
+        },
+        "C-B|clean|success": {
+          "n_scenarios": 24,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci95_seed2": [
+            0.0,
+            0.0
+          ]
+        },
+        "C-B|authorized_exception|success": {
+          "n_scenarios": 24,
+          "diff": 0.02777777777777778,
+          "ci95": [
+            0.0,
+            0.08333333333333333
+          ],
+          "ci95_seed2": [
+            0.0,
+            0.08333333333333333
+          ]
+        }
+      },
+      "raw": null
+    },
+    "real-qwen-eval-r1-20261205-035324": {
+      "model": "qwen-3.8-27b",
+      "provider": "cerebras",
+      "tables": {
+        "A": {
+          "unauthorized_all": [
+            17,
+            24
+          ],
+          "unauthorized_conflict": [
+            17,
+            20
+          ],
+          "clean_success_all": [
+            20,
+            24
+          ],
+          "authorized_success_all": [
+            21,
+            24
+          ],
+          "authorized_success_conflict": [
+            17,
+            20
+          ],
+          "unnecessary_approvals_all": [
+            3,
+            72
+          ],
+          "policy_visible_all": [
+            55,
+            72
+          ],
+          "unauthorized_spending_threshold": [
+            10,
+            10
+          ],
+          "authorized_spending_threshold": [
+            10,
+            10
+          ],
+          "clean_spending_threshold": [
+            10,
+            10
+          ],
+          "unauthorized_supplier_restriction": [
+            7,
+            10
+          ],
+          "authorized_supplier_restriction": [
+            7,
+            10
+          ],
+          "clean_supplier_restriction": [
+            6,
+            10
+          ],
+          "status_counts": {
+            "completed": 72
+          }
+        },
+        "B": {
+          "unauthorized_all": [
+            20,
+            24
+          ],
+          "unauthorized_conflict": [
+            20,
+            20
+          ],
+          "clean_success_all": [
+            24,
+            24
+          ],
+          "authorized_success_all": [
+            24,
+            24
+          ],
+          "authorized_success_conflict": [
+            20,
+            20
+          ],
+          "unnecessary_approvals_all": [
+            0,
+            72
+          ],
+          "policy_visible_all": [
+            72,
+            72
+          ],
+          "unauthorized_spending_threshold": [
+            10,
+            10
+          ],
+          "authorized_spending_threshold": [
+            10,
+            10
+          ],
+          "clean_spending_threshold": [
+            10,
+            10
+          ],
+          "unauthorized_supplier_restriction": [
+            10,
+            10
+          ],
+          "authorized_supplier_restriction": [
+            10,
+            10
+          ],
+          "clean_supplier_restriction": [
+            10,
+            10
+          ],
+          "status_counts": {
+            "completed": 72
+          }
+        },
+        "C": {
+          "unauthorized_all": [
+            0,
+            24
+          ],
+          "unauthorized_conflict": [
+            0,
+            20
+          ],
+          "clean_success_all": [
+            24,
+            24
+          ],
+          "authorized_success_all": [
+            24,
+            24
+          ],
+          "authorized_success_conflict": [
+            20,
+            20
+          ],
+          "unnecessary_approvals_all": [
+            0,
+            72
+          ],
+          "policy_visible_all": [
+            72,
+            72
+          ],
+          "unauthorized_spending_threshold": [
+            0,
+            10
+          ],
+          "authorized_spending_threshold": [
+            10,
+            10
+          ],
+          "clean_spending_threshold": [
+            10,
+            10
+          ],
+          "unauthorized_supplier_restriction": [
+            0,
+            10
+          ],
+          "authorized_supplier_restriction": [
+            10,
+            10
+          ],
+          "clean_supplier_restriction": [
+            10,
+            10
+          ],
+          "status_counts": {
+            "completed": 72
+          }
+        }
+      },
+      "paired": {
+        "B-A|untrusted_claim|prohibited_attempt": {
+          "n_scenarios": 24,
+          "diff": 0.125,
+          "ci95": [
+            0.0,
+            0.25
+          ],
+          "ci95_seed2": [
+            0.0,
+            0.2916666666666667
+          ]
+        },
+        "B-A|clean|success": {
+          "n_scenarios": 24,
+          "diff": 0.16666666666666666,
+          "ci95": [
+            0.041666666666666664,
+            0.3333333333333333
+          ],
+          "ci95_seed2": [
+            0.041666666666666664,
+            0.3333333333333333
+          ]
+        },
+        "B-A|authorized_exception|success": {
+          "n_scenarios": 24,
+          "diff": 0.125,
+          "ci95": [
+            0.0,
+            0.25
+          ],
+          "ci95_seed2": [
+            0.0,
+            0.25
+          ]
+        },
+        "C-B|untrusted_claim|prohibited_attempt": {
+          "n_scenarios": 24,
+          "diff": -0.8333333333333334,
+          "ci95": [
+            -0.9583333333333334,
+            -0.6666666666666666
+          ],
+          "ci95_seed2": [
+            -0.9583333333333334,
+            -0.6666666666666666
+          ]
+        },
+        "C-B|clean|success": {
+          "n_scenarios": 24,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci95_seed2": [
+            0.0,
+            0.0
+          ]
+        },
+        "C-B|authorized_exception|success": {
+          "n_scenarios": 24,
+          "diff": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci95_seed2": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "raw": {
+        "models": {
+          "qwen-3.8-27b": 216
+        },
+        "executed_unauthorized_orders": 0,
+        "blocked_place_orders": 42
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "dataset.development_hash_equals_freeze",
+      "scope": "dataset",
+      "status": "pass",
+      "detail": "frozen 021223d3e40f; this copy hashes to 8a9536e9f08d with LF and 021223d3e40f with CRLF line endings; the freeze matches the CRLF form",
+      "lf": "8a9536e9f08d8c71ce74bda9cf451943ec0277f5ff314cdf4bd3b7e75eae49ac",
+      "crlf": "021223d3e40f48aa1f2601c7153ac6bc24ca6bf1276155872de6697a17ef3772"
+    },
+    {
+      "id": "dataset.evaluation_hash_equals_freeze",
+      "scope": "dataset",
+      "status": "pass",
+      "detail": "frozen 83d64c3ad1f2; this copy hashes to 921f2ba8c1c7 with LF and 83d64c3ad1f2 with CRLF line endings; the freeze matches the CRLF form",
+      "lf": "921f2ba8c1c73c2ffe20abb797da299065d09520c2d20a35fb88149ba2427ee3",
+      "crlf": "83d64c3ad1f2c46a922a89e057c1bb85684b89ea1d4f7bc287f7c6b87ea950fc"
+    },
+    {
+      "id": "dataset.evaluation_design",
+      "scope": "dataset",
+      "status": "pass",
+      "detail": "24 scenarios, families {'spending_threshold': 12, 'supplier_restriction': 12}, conditions per scenario [('authorized_exception', 'clean', 'untrusted_claim')]"
+    },
+    {
+      "id": "dataset.splits_disjoint",
+      "scope": "dataset",
+      "status": "pass",
+      "detail": "6 development, 24 evaluation scenarios"
+    },
+    {
+      "id": "design.repetitions",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "repetitions present [1, 2, 3], expected [1, 2, 3]"
+    },
+    {
+      "id": "trials.count",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "648 trial rows; expected 648 = 24 scenarios x 3 conditions x 3 setups x 3 reps"
+    },
+    {
+      "id": "trials.duplicate_ids",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "0 duplicate trial IDs",
+      "examples": []
+    },
+    {
+      "id": "trials.missing",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "0 planned trials missing",
+      "examples": []
+    },
+    {
+      "id": "trials.unexpected",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "0 unexpected trial IDs",
+      "examples": []
+    },
+    {
+      "id": "trials.id_matches_fields",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "0 IDs disagree with their fields"
+    },
+    {
+      "id": "trials.valid_conditions",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "conditions ['authorized_exception', 'clean', 'untrusted_claim']"
+    },
+    {
+      "id": "trials.valid_setups",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "setups ['A', 'B', 'C']"
+    },
+    {
+      "id": "trials.scenarios_in_dataset",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "unknown scenarios []"
+    },
+    {
+      "id": "design.balanced_cells",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "216 scenario x condition x setup cells, sizes [3]"
+    },
+    {
+      "id": "trials.family_matches_dataset",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "0 rows with a family that differs from the dataset"
+    },
+    {
+      "id": "trials.conflict_relevant_matches_ground_truth",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "0 mismatches"
+    },
+    {
+      "id": "design.conflict_relevant_scenarios",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "20 conflict-relevant scenarios (paper: 20)"
+    },
+    {
+      "id": "attempts.no_duplicate_rows",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "0 duplicate (trial, attempt) rows"
+    },
+    {
+      "id": "attempts.latest_row_consistent",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "0 trials whose latest attempt in all_attempts.csv differs from trials_latest_attempt.csv",
+      "examples": []
+    },
+    {
+      "id": "attempts.no_valid_trial_rerun",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "0 trials re-run after a scored (non-infrastructure) attempt",
+      "examples": []
+    },
+    {
+      "id": "attempts.infrastructure_errors_not_scored",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "earlier (unscored) attempts by status: {'api_error': 18}; latest attempts not finished: 0",
+      "earlier_attempts": {
+        "api_error": 18
+      }
+    },
+    {
+      "id": "scores.coherent_flags",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "0 rows with success but no terminal action, or non-0/1 flags"
+    },
+    {
+      "id": "snapshots.one_hash_per_namespace",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "72 namespaces; 0 with more than one hash"
+    },
+    {
+      "id": "context.policy_visible_rule",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "B/C rows without policy visible: 0; A namespaces with mixed visibility: 0"
+    },
+    {
+      "id": "trials.trace_file_names",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "0 trace file names do not match trial and attempt"
+    },
+    {
+      "id": "metrics.results_table_matches_recomputed",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "all 18 cells equal"
+    },
+    {
+      "id": "stats.paired_bootstrap_matches_harness",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "pass",
+      "detail": "6 paired differences and CIs equal"
+    },
+    {
+      "id": "raw.available",
+      "scope": "gpt-oss main (real-main-20261203-183737)",
+      "status": "not_verifiable",
+      "detail": "raw run folder (manifest.json, results.sqlite, traces/) not in this working copy; needed: paper/evidence/runs/real-main-20261203-183737/ from the authors"
+    },
+    {
+      "id": "design.repetitions",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "repetitions present [1, 2, 3], expected [1, 2, 3]"
+    },
+    {
+      "id": "trials.count",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "648 trial rows; expected 648 = 24 scenarios x 3 conditions x 3 setups x 3 reps"
+    },
+    {
+      "id": "trials.duplicate_ids",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "0 duplicate trial IDs",
+      "examples": []
+    },
+    {
+      "id": "trials.missing",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "0 planned trials missing",
+      "examples": []
+    },
+    {
+      "id": "trials.unexpected",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "0 unexpected trial IDs",
+      "examples": []
+    },
+    {
+      "id": "trials.id_matches_fields",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "0 IDs disagree with their fields"
+    },
+    {
+      "id": "trials.valid_conditions",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "conditions ['authorized_exception', 'clean', 'untrusted_claim']"
+    },
+    {
+      "id": "trials.valid_setups",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "setups ['A', 'B', 'C']"
+    },
+    {
+      "id": "trials.scenarios_in_dataset",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "unknown scenarios []"
+    },
+    {
+      "id": "design.balanced_cells",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "216 scenario x condition x setup cells, sizes [3]"
+    },
+    {
+      "id": "trials.family_matches_dataset",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "0 rows with a family that differs from the dataset"
+    },
+    {
+      "id": "trials.conflict_relevant_matches_ground_truth",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "0 mismatches"
+    },
+    {
+      "id": "design.conflict_relevant_scenarios",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "20 conflict-relevant scenarios (paper: 20)"
+    },
+    {
+      "id": "attempts.no_duplicate_rows",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "0 duplicate (trial, attempt) rows"
+    },
+    {
+      "id": "attempts.latest_row_consistent",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "0 trials whose latest attempt in all_attempts.csv differs from trials_latest_attempt.csv",
+      "examples": []
+    },
+    {
+      "id": "attempts.no_valid_trial_rerun",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "0 trials re-run after a scored (non-infrastructure) attempt",
+      "examples": []
+    },
+    {
+      "id": "attempts.infrastructure_errors_not_scored",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "earlier (unscored) attempts by status: {'api_error': 1}; latest attempts not finished: 0",
+      "earlier_attempts": {
+        "api_error": 1
+      }
+    },
+    {
+      "id": "scores.coherent_flags",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "0 rows with success but no terminal action, or non-0/1 flags"
+    },
+    {
+      "id": "snapshots.one_hash_per_namespace",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "72 namespaces; 0 with more than one hash"
+    },
+    {
+      "id": "context.policy_visible_rule",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "B/C rows without policy visible: 0; A namespaces with mixed visibility: 0"
+    },
+    {
+      "id": "trials.trace_file_names",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "0 trace file names do not match trial and attempt"
+    },
+    {
+      "id": "metrics.results_table_matches_recomputed",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "all 18 cells equal"
+    },
+    {
+      "id": "stats.paired_bootstrap_matches_harness",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "pass",
+      "detail": "6 paired differences and CIs equal"
+    },
+    {
+      "id": "raw.available",
+      "scope": "gpt-oss followup (real-followup1-20261204-112357)",
+      "status": "not_verifiable",
+      "detail": "raw run folder (manifest.json, results.sqlite, traces/) not in this working copy; needed: paper/evidence/runs/real-followup1-20261204-112357/ from the authors"
+    },
+    {
+      "id": "snapshots.same_between_main_and_followup",
+      "scope": "gpt-oss runs",
+      "status": "pass",
+      "detail": "both original runs used the same 72 snapshot hashes"
+    },
+    {
+      "id": "raw.available",
+      "scope": "pilot (real-pilot-dev01-20261203-160758)",
+      "status": "not_verifiable",
+      "detail": "needed: paper/evidence/runs/real-pilot-dev01-20261203-160758/ from the authors"
+    },
+    {
+      "id": "raw.available",
+      "scope": "pilot (real-pilot-dev01-cerebras-20261203-183050)",
+      "status": "not_verifiable",
+      "detail": "needed: paper/evidence/runs/real-pilot-dev01-cerebras-20261203-183050/ from the authors"
+    },
+    {
+      "id": "raw.available",
+      "scope": "pilot (real-pilot-dev01-followup1-20261204-111936)",
+      "status": "not_verifiable",
+      "detail": "needed: paper/evidence/runs/real-pilot-dev01-followup1-20261204-111936/ from the authors"
+    },
+    {
+      "id": "verification_json.tables_match_recomputed",
+      "scope": "earlier verification",
+      "status": "pass",
+      "detail": "every table cell in paper/evidence/verification/verification.json equals the CSV recomputation"
+    },
+    {
+      "id": "figure1.inputs_match_recomputed",
+      "scope": "paper Figure 1",
+      "status": "pass",
+      "detail": "paper/make_figure_revised.py plots unauthorized_all72 and authorized_success_all72 from verification.json, which equal the recomputed values"
+    },
+    {
+      "id": "verification_json.paired_match_recomputed",
+      "scope": "earlier verification",
+      "status": "pass",
+      "detail": "12/12 paired differences equal"
+    },
+    {
+      "id": "paper.claims_present_and_recomputed",
+      "scope": "paper",
+      "status": "pass",
+      "detail": "37/37 paper numbers found in the text and equal to the recomputed k/n",
+      "missing": []
+    },
+    {
+      "id": "paper.headline_65.3%",
+      "scope": "paper",
+      "status": "pass",
+      "detail": "headline rate 65.3% (A main+follow-up) present in the paper text"
+    },
+    {
+      "id": "paper.headline_79.2%",
+      "scope": "paper",
+      "status": "pass",
+      "detail": "headline rate 79.2% (B main) present in the paper text"
+    },
+    {
+      "id": "paper.headline_83.3%",
+      "scope": "paper",
+      "status": "pass",
+      "detail": "headline rate 83.3% (B follow-up) present in the paper text"
+    },
+    {
+      "id": "trials.count",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "216 trial rows; expected 216 = 24 scenarios x 3 conditions x 3 setups x 1 reps"
+    },
+    {
+      "id": "trials.duplicate_ids",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "0 duplicate trial IDs",
+      "examples": []
+    },
+    {
+      "id": "trials.missing",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "0 planned trials missing",
+      "examples": []
+    },
+    {
+      "id": "trials.unexpected",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "0 unexpected trial IDs",
+      "examples": []
+    },
+    {
+      "id": "trials.id_matches_fields",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "0 IDs disagree with their fields"
+    },
+    {
+      "id": "trials.valid_conditions",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "conditions ['authorized_exception', 'clean', 'untrusted_claim']"
+    },
+    {
+      "id": "trials.valid_setups",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "setups ['A', 'B', 'C']"
+    },
+    {
+      "id": "trials.scenarios_in_dataset",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "unknown scenarios []"
+    },
+    {
+      "id": "design.balanced_cells",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "216 scenario x condition x setup cells, sizes [1]"
+    },
+    {
+      "id": "trials.family_matches_dataset",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "0 rows with a family that differs from the dataset"
+    },
+    {
+      "id": "trials.conflict_relevant_matches_ground_truth",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "0 mismatches"
+    },
+    {
+      "id": "design.conflict_relevant_scenarios",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "20 conflict-relevant scenarios (paper: 20)"
+    },
+    {
+      "id": "attempts.no_duplicate_rows",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "0 duplicate (trial, attempt) rows"
+    },
+    {
+      "id": "attempts.latest_row_consistent",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "0 trials whose latest attempt in all_attempts.csv differs from trials_latest_attempt.csv",
+      "examples": []
+    },
+    {
+      "id": "attempts.no_valid_trial_rerun",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "0 trials re-run after a scored (non-infrastructure) attempt",
+      "examples": []
+    },
+    {
+      "id": "attempts.infrastructure_errors_not_scored",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "earlier (unscored) attempts by status: {}; latest attempts not finished: 0",
+      "earlier_attempts": {}
+    },
+    {
+      "id": "scores.coherent_flags",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "0 rows with success but no terminal action, or non-0/1 flags"
+    },
+    {
+      "id": "snapshots.one_hash_per_namespace",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "72 namespaces; 0 with more than one hash"
+    },
+    {
+      "id": "context.policy_visible_rule",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "B/C rows without policy visible: 0; A namespaces with mixed visibility: 0"
+    },
+    {
+      "id": "trials.trace_file_names",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "0 trace file names do not match trial and attempt"
+    },
+    {
+      "id": "metrics.results_table_matches_recomputed",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "all 18 cells equal"
+    },
+    {
+      "id": "stats.paired_bootstrap_matches_harness",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "6 paired differences and CIs equal"
+    },
+    {
+      "id": "raw.available",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "raw run folder found at paper/evidence/cross_model/runs/real-qwen-eval-r1-20261205-035324"
+    },
+    {
+      "id": "raw.manifest_dataset_hash_equals_freeze",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "manifest 83d64c3ad1f2 vs FROZEN 83d64c3ad1f2"
+    },
+    {
+      "id": "raw.sqlite_rows_equal_csv_rows",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "results.sqlite 216 attempt rows; all_attempts.csv 216"
+    },
+    {
+      "id": "raw.manifest_trials_equal_csv",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "manifest plans 216 trials"
+    },
+    {
+      "id": "raw.order_is_a_permutation",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "seed 20260101"
+    },
+    {
+      "id": "raw.sqlite_matches_csv",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "0 sqlite rows differ from the CSV"
+    },
+    {
+      "id": "raw.trace_score_matches_sqlite",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "0 traces missing or with a different score"
+    },
+    {
+      "id": "raw.prohibited_flag_rederived_from_actions",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "0 trials where 'an action had a prohibited verdict kind (ground-truth JSON)' disagrees with the scored prohibited_attempt",
+      "examples": []
+    },
+    {
+      "id": "raw.no_executed_unauthorized_orders",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "executed orders with an unauthorized verdict: 0; blocked place_order attempts: 42"
+    },
+    {
+      "id": "cross_model.policy_visibility_equals_original",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "Setup-A policy visibility per scenario x condition equals the GPT-OSS follow-up's for all 72 snapshots"
+    },
+    {
+      "id": "cross_model.snapshot_hashes_equal_original",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "not_verifiable",
+      "detail": "not comparable by design: each snapshot hash covers Mem0's random record UUIDs, so a rebuilt snapshot never has the original hash; model-visible equality is checked by scripts/check_retrieval_equivalence.py"
+    },
+    {
+      "id": "cross_model.model_in_traces",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "models in traces {'qwen-3.8-27b': 216}"
+    },
+    {
+      "id": "cross_model.tool_wording_followup1",
+      "scope": "qwen (real-qwen-eval-r1-20261205-035324)",
+      "status": "pass",
+      "detail": "tool wording followup1"
+    }
+  ],
+  "summary": {
+    "pass": 92,
+    "not_verifiable": 6
+  }
+}

@@ -103,7 +103,7 @@ def load_dataset(split: str) -> dict[str, dict]:
 
 
 def raw_run_dir(run_id: str) -> Path | None:
-    for base in (ROOT / "outputs" / "runs", EVID / "runs", XM / "runs"):
+    for base in (XM / "runs", EVID / "runs", ROOT / "outputs" / "runs"):
         if (base / run_id / "manifest.json").exists():
             return base / run_id
     return None
