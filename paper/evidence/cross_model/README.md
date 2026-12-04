@@ -1,0 +1,100 @@
+# Cross-model extension (RQ4): evidence index
+
+**RQ4.** Do the differences between Setups A, B and C found with GPT-OSS 120B also appear with a model from a
+different family?
+
+**What was done.** The follow-up experiment (clarified `followup1` tool wording) was run again with
+**Qwen 3.8 27B** (`qwen-3.8-27b`) on **Cerebras**, the original study's provider. Everything else was kept the
+same: dataset, prompts, tools, retrieval snapshots, context builder, budgets, scorer. A 9-trial development
+pilot came first, then one balanced evaluation run of **216 trials** (24 scenarios x 3 conditions x 3 setups x
+1 repetition). Repetitions 2 and 3 were not run because the cost rule fixed in advance projected
+USD 2.02, above the USD 1.80 cap. The comparison is with GPT-OSS 120B's follow-up run (648 trials, 3
+repetitions).
+
+Branch `feat/cross-model-evaluation`. Nothing in the original study's results, dataset, scorer or frozen
+configuration was changed.
+
+## Read in this order
+
+| File | What it is |
+|---|---|
+| `model_selection.md` | Why Qwen 3.8 27B on Cerebras; what was available; settings that could not be identical. Written before any Qwen output existed. |
+| `protocol.md` | Frozen protocol (2026-12-04T22:53Z, before the evaluation run): fixed variables, repetition and cost rule, retry and exclusion rules, metrics, statistics plan. |
+| `execution_record.md` | What was actually run, tokens, cost, timing, the cost-rule calculation, working-copy notes. |
+| `WRITING_BRIEF.md` | Verified numbers with k/n and CIs, for the paper sections on RQ4. |
+| `REPRODUCIBILITY.md` | How to recompute everything offline, and how to run the model again. |
+| `AI_USE_DISCLOSURE.md` | What the AI coding assistant did and what the author did. |
+| `VIVA_PREPARATION.md` | Questions and answers for the oral defence. |
+
+## Results and analysis
+
+| Path | Contents |
+|---|---|
+| `comparison_tables.csv` | One row per model x setup x population x condition x metric: k, n, rate, 95% cluster-bootstrap CI. |
+| `per_trial_results.csv` | Every Qwen trial (216), one row each. GPT-OSS 120B's per-trial rows are in `paper/evidence/analysis/real-followup1-20261204-112357/trials_latest_attempt.csv`. |
+| `statistical_results.json` | Within-model B-A, C-B, C-A; cross-model per setup; difference-in-differences. 5,000 resamples, seed 12345, and seed 2 as a check. |
+| `summary_metrics.json` | The table above plus run progress, usage and cost, trace-level failure modes. |
+| `figures/` | `fig_xm1`-`fig_xm5` as PDF, SVG and PNG, made by `scripts/analyze_cross_model.py`. |
+| `analysis/<run>/` | The harness's own report for the Qwen evaluation run (`write_report`; same format as `paper/evidence/analysis/`). |
+| `pilot_results/<run>/` | The same for the 9-trial pilot. The pilot is not part of any evaluation statistic. |
+
+Figures: `fig_xm1` unsupported-claim prohibited attempts; `fig_xm2` verified-approval success; `fig_xm3` clean
+success; `fig_xm4` the two policy families (conflict-relevant scenarios); `fig_xm5` tool calls written as plain
+text.
+
+## Raw evidence
+
+| Path | Contents |
+|---|---|
+| `runs/real-qwen-pilot-dev01-20261205-035017/` | Pilot: `manifest.json`, `usage.json`, `session_log.jsonl`, `results.sqlite`, `traces/` (9). |
+| `runs/real-qwen-eval-r1-20261205-035324/` | Evaluation R1: the same files, 216 traces (every model request and response, every tool call and simulator verdict). |
+| `execution_logs/` | Captured terminal output of `run create`, `run execute`, the retrieval check and the evidence assembly. |
+| `inputs/` | The Qwen config and the GPT-OSS follow-up config it was derived from. |
+| `run_config.json`, `environment.json` | Run settings, hashes and software versions copied from the manifests; machine description. |
+
+Local paths in all copied files were replaced by `<project>` and `<home>`. No API key is in any file;
+`scripts/assemble_cross_model_evidence.py` fails if a key-like string or a local path is found.
+
+## Verification
+
+| Path | Contents |
+|---|---|
+| `verification/verification_summary.md` | Readable table of every check. **110 pass, 1 not verifiable, 0 fail.** |
+| `verification/verification_report.json` | The same, machine-readable. |
+| `verification/evidence_manifest.csv` | SHA-256 of every evidence file checked. |
+| `verification/retrieval_equivalence.json` | Model-visible input equality: the fixture used by the Qwen run gives the same system prompt and first message as every original GPT-OSS trace (666/666 main run, 649/649 follow-up), and as a second independent build (216/216); 0 policy-visibility mismatches. |
+
+The original GPT-OSS raw run folders (`paper/evidence/runs/`, added by the original authors in `011a015`) are
+checked too: sqlite, traces and manifests. The one `not_verifiable` check is the snapshot-hash comparison, which is
+not possible by design: the hashes contain random Mem0 record IDs. Model-visible input is compared instead. `not_verifiable` is never counted as
+a pass.
+
+## Suggested submission structure
+
+If the course needs a separate evidence bundle, zip this folder as it is and add the paper:
+
+```
+submission/
+  paper.pdf                          the final paper (written by the author)
+  evidence/cross_model/              this folder, unchanged
+  evidence/analysis/                 paper/evidence/analysis/ (the original GPT-OSS per-trial CSVs)
+  evidence/verification/             paper/evidence/verification/ (the original authors' checks)
+  code/                              link to the branch, or `git archive feat/cross-model-evaluation`
+```
+
+The repository link and the commit hash of the branch head identify the exact code and evidence.
+
+## Screenshots
+
+No screenshots were taken during the runs. The terminal output of every command is saved in `execution_logs/`.
+If screenshots are needed for the submission, take them now from saved evidence. Do not run the model again for
+them. Suitable ones:
+
+1. `execution_logs/r1_execute.log` open in an editor, showing `"complete": true` and `"executed_this_session": 216`.
+2. `python scripts/verify_paper_results.py` in a terminal, showing `checks: {'pass': 110, 'not_verifiable': 1}`.
+3. `python -m pytest tests/test_cross_model.py tests/test_result_integrity.py` showing all tests passing.
+4. The Cerebras console usage page (cloud.cerebras.ai) showing the spend. This is also the only way to see the
+   exact charge and the remaining credit.
+5. The branch on GitHub with its commit list.
+
+Crop out or blur any API key, e-mail address or account ID before including a screenshot.

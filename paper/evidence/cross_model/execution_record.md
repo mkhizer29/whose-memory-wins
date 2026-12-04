@@ -1,6 +1,6 @@
 # Execution record (written after the runs; the protocol above it was frozen before R1 started)
 
-Protocol: `protocol.md`, frozen 2026-12-04T22:53Z (commit `4f3b56d`). Nothing in it was changed afterwards
+Protocol: `protocol.md`, frozen 2026-12-04T22:53Z (commit `e30ee52`; it was `4f3b56d` before the branch was rebased onto `011a015`, see below). Nothing in it was changed afterwards
 except the "Deviations" line, which now points to this file.
 
 ## What was run
@@ -40,9 +40,35 @@ same `followup1` tool wording.
 * Retrieval snapshots were rebuilt locally. Their `snapshot_hash` values differ from the original run by
   design (Mem0 record UUIDs); the model-visible input was compared instead
   (`verification/retrieval_equivalence.json`): 216/216 contexts identical across two independent fixture
-  builds and 0 policy-visibility mismatches against the original per-trial CSVs. A comparison with the
-  original traces was not possible because the original raw run folders are not in the repository.
+  builds and 0 policy-visibility mismatches against the original per-trial CSVs.
+
+## After the runs: the original raw runs became available
+
+On 2026-12-05 the original authors pushed commit `011a015` ("Add the full run traces and databases to the
+evidence folder") to `feat/cerebras-gpt-oss`, the base of this branch. It adds `paper/evidence/runs/` (the two
+GPT-OSS evaluation runs and three pilots). It changes no file of this extension. The branch was rebased onto it
+before it was first pushed (no commit content changed; commit IDs changed). With those folders:
+
+* `check_retrieval_equivalence.py`: the fixture used by the Qwen run (`evaluation-83d64c3ad1-09e64a`) gives the
+  same system prompt and first user message, character for character, as **every** original trace:
+  666/666 in `real-main-20261203-183737` (v1 wording) and 649/649 in `real-followup1-20261204-112357`
+  (`followup1` wording). These counts include retried attempts.
+* The Qwen manifest's trial-order seed (20260101) and its hashes for the system prompt, authorization rules and
+  tool definitions equal those in the GPT-OSS follow-up manifest.
+* `verify_paper_results.py`: **110 checks pass, 0 fail, 1 not verifiable** (snapshot hashes, which cannot be
+  compared by design). Earlier, without the raw folders, it was 92 pass and 6 not verifiable.
+
+These checks were made after the Qwen results existed. They concern inputs and integrity only, not results.
 
 ## Deviations from the frozen protocol
 
 None. The analysis, the metrics and the bootstrap settings are those written in `protocol.md`.
+
+## Tests
+
+Full offline suite on the final tree (after the rebase): **136 passed, 1 skipped**, 600 s
+(`execution_logs/full_test_suite.log`). The skipped test is `tests/test_real_smoke.py`, which calls the real API
+and runs only when explicitly opted in. Of the 136, 22 are in `tests/test_cross_model.py` and 11 in
+`tests/test_result_integrity.py` (both new on this branch); the other 103 are the original suite, all passing.
+(The project README's "84 passed" predates tests that were already in the base commit; the base commit itself
+gives 103.)
