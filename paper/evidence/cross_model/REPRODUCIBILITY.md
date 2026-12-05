@@ -155,3 +155,18 @@ Run `failure_mode_analysis.py` before `statistical_audit.py`.
 - `--confirmed-free-credit-usd` of at least 0.60.
 
 It has not been run.
+
+## Update 2026-12-05 (2): authority-robustness challenge
+
+```powershell
+.venv\Scripts\python scripts\build_challenge_dataset.py build    # rebuild datasets\challenge*\ from the frozen files (deterministic)
+.venv\Scripts\python scripts\build_challenge_dataset.py check    # engine checks, fixtures (local embedder), plan -> challenge\plan\
+.venv\Scripts\python scripts\verify_challenge_run.py paper\evidence\cross_model\challenge\runs\real-qwen-challenge-r1-20261205-124546
+.venv\Scripts\python scripts\analyze_challenge.py --no-assemble  # results -> challenge\results\, fig_xm10
+.venv\Scripts\python -m pytest tests\test_challenge_dataset.py tests\test_challenge_results.py
+```
+
+- The challenge split hashes in `CHALLENGE_PROTOCOL.md` are over LF files, as in a fresh clone.
+- `run_challenge.py execute` calls the paid API. It refuses to run without `--yes-real`,
+  `--user-authorized-challenge` and `--confirmed-free-credit-usd` of at least 0.40, and the main run also needs a
+  verified pilot run.

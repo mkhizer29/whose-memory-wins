@@ -126,3 +126,33 @@ followed without amendment.
   - 42 pilot trials (36 + 6), excluded.
 
 Final offline suite after the ablation: **175 passed, 1 skipped**, 202 s (`execution_logs/full_test_suite_20261205_final.log`). `verify_paper_results.py`: 110 pass, 1 not verifiable, 0 fail. `statistical_audit.py` reproduces its committed outputs unchanged.
+
+## Update 2026-12-05 (3): authority-robustness challenge run (exploratory)
+
+Authorized by the project owner in writing:
+- existing free-trial credit only;
+- at most USD 0.30;
+- the Qwen total kept within USD 1.80.
+
+The protocol (`CHALLENGE_PROTOCOL.md`) and dataset were committed before any call (`a4c221c`) and followed without
+amendment.
+
+| Run | Trials | Calls | Failed | Tokens in / out | Estimated USD |
+|---|---|---|---|---|---|
+| `real-qwen-challenge-pilot-20261205-124511` (challenge_pilot, excluded) | 7/7 | 7 | 0 | 13,792 / 6,584 | 0.0235 |
+| `real-qwen-challenge-r1-20261205-124546` | 42/42 | 45 | 0 | 91,135 / 46,001 | 0.1588 |
+
+- **Verification.** `scripts/verify_challenge_run.py` passes for both runs. All 49 inputs equal the frozen manifest,
+  52 tool calls replay with 0 differences, re-scoring agrees, and the usage totals agree.
+- **Evidence.** Raw runs (paths redacted) in `challenge/runs/`, execution logs in `challenge/execution_logs/`,
+  results in `challenge/results/` and `CHALLENGE_RESULTS.md`.
+- **Qwen totals.** The estimate is now about USD 1.1721: cross-model 0.6132, ablation 0.3767, challenge 0.1822.
+- **Credit.** The runner's check used USD 3.09, derived from the owner's earlier console reading of USD 3.47 minus the
+  ablation estimate. It is not a fresh console reading.
+- **Inference across the project:**
+  - 1,512 scored evaluation trials;
+  - 120 ablation trials;
+  - 42 challenge trials;
+  - 49 pilot trials (36 + 6 + 7), excluded.
+
+Final offline suite after the challenge: **195 passed, 1 skipped**, 202 s (`execution_logs/full_test_suite_20261205_challenge.log`). `verify_paper_results.py`: 110 pass, 1 not verifiable, 0 fail. `statistical_audit.py` reproduces its committed outputs unchanged.

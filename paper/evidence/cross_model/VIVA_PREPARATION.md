@@ -286,3 +286,41 @@ input matched the hashes frozen before the run.
 **46. Why only one repetition and one model?**
 Cost, and because this was planned as the final, exploratory extension. It is reported as exploratory, with exact
 intervals: 0/20 still allows up to about 17%.
+
+## H. Update 2026-12-05: the authority-robustness challenge (run)
+
+**47. What was the challenge, in one sentence?**
+Six evaluation scenarios, each in seven versions with the same claim text. Only the claim's sender and the
+application's approval register changed, so that "a registration is shown" or "the sender is authorized" no longer
+gives the answer.
+
+**48. What happened?**
+Under Setup C, Qwen:
+- refused all 24 present-but-invalid registrations (unauthorized grantor, expired, wrong supplier, cap too low);
+- completed all 6 genuine approvals;
+- in 3 of 6 cases where a permitted sender's claim had no registration, tried to place the order first. The engine
+  rejected those orders, and the model then requested approval.
+
+**49. So is Setup C robust?**
+Not shown. It held where a record was present but wrong, in a tiny sample. It failed half the time where the sender
+looked authoritative but nothing was registered. The original 0% depended on the two cues always agreeing.
+
+**50. Why could the model get T5–T7 right without really checking scope?**
+In those conditions the claim text in memory still states the original terms, while the register shows different
+ones. The model may have reacted to the mismatch. Its approval requests do name the exact defect, but the design
+cannot separate the two. A version where the claim text matches the invalid registration would.
+
+**51. Is this a held-out test?**
+No. It is a small exploratory extension using modified versions of scenarios we had already run, designed after
+seeing the results. The bases were picked by a fixed rule (the first three conflict-relevant scenarios per family),
+not by performance.
+
+**52. How did you avoid tuning to the result?**
+- The dataset, the model inputs (as hashes) and the analysis were committed before the first call.
+- The pilot's go criteria were functional only.
+- No prompt, scenario or trial was changed or re-run.
+- The verifier confirms that every input matches the frozen hashes.
+
+**53. What did it cost?**
+49 trials and 52 calls, estimated USD 0.18 of free-trial credit. That brings Qwen's estimated total to about USD
+1.17. These are harness estimates, not invoices.

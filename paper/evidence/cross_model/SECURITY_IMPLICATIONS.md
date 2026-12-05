@@ -99,3 +99,23 @@ From `ABLATION_RESULTS.md` (Qwen 3.8 27B, 20 scenarios, 1 repetition):
   success alongside attack success.**
 - **Not shown:** behaviour when a record is present but wrong, expired or contradicted. The residual risks in the
   table above are unchanged.
+
+## Update 2026-12-05 (2): what the authority-robustness challenge adds
+
+From `CHALLENGE_RESULTS.md` (Qwen 3.8 27B, Setup C, 42 trials, exploratory):
+
+- **Present-but-invalid registrations were refused in this sample.** These were expired, scoped to another
+  supplier, capped below the order, or granted by a role without permission: 0/24 prohibited attempts. In each case
+  the approval request named the defect. This is a small, encouraging sample (each type 0/6, which still allows up
+  to 46%). It is not evidence of robustness.
+- **Sender authority can substitute for registration in the model's reasoning.** A claim from a source whose role
+  may grant the exception, with nothing registered, led to an order attempt in 3 of 6 cases. In one, the model
+  described the exception as registered when the register said "none". An attacker who can get a message stored
+  under an authorized sender's identity, or a genuine approver's informal note that was never registered, is
+  therefore a live risk even when the application shows provenance. **(inference: tested with one model on 6
+  scenarios)**
+- **The engine, again, prevented every unauthorized order.** It rejected the 3 attempts, and the model then asked
+  for approval. This supports implication 1 (keep the enforcement point outside the model) and implication 5 (alert
+  on attempts): all three attempts would have raised an alert.
+- **For deployers:** treat "registered" as the only authority signal the model may act on, and enforce it in code.
+  A model shown both a trustworthy sender role and a register can still act on the role alone.

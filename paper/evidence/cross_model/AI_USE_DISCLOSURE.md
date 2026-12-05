@@ -137,3 +137,35 @@ What it did not do:
 - run challenge cases, other models or Mem0 extraction;
 - edit the paper or the root README;
 - merge into `main`.
+
+## Update 2026-12-05 (4): the authority-robustness challenge run
+
+The author asked for one final challenge experiment in writing. The terms were:
+- existing Cerebras free-trial credit only;
+- at most USD 0.30;
+- the Qwen total kept within USD 1.80;
+- the dataset and protocol frozen before any call.
+
+What the assistant did:
+
+- **Design and build.** It designed the seven conditions and the base-selection rule. It wrote
+  `scripts/build_challenge_dataset.py`, which builds the separate `datasets/challenge*` splits from the frozen files
+  and checks every case with the existing policy engine. It also wrote the run, verification and analysis scripts
+  and the offline tests. It added three condition labels and two split labels to the schema (additive only).
+- **Freeze.** It wrote `CHALLENGE_PROTOCOL.md` and committed it with the dataset before any call (`a4c221c`).
+- **Credit.** The runner's credit check used USD 3.09. That figure was derived from the author's earlier console
+  reading of USD 3.47 minus the ablation estimate; it is not a fresh reading.
+- **Runs.** It ran the 7-trial pilot and checked the functional go criteria. It then ran the 42-trial evaluation:
+  52 API calls, estimated USD 0.1822, with 0 failures.
+- **Afterwards.** It verified both runs, analysed them, read the traces behind the reported statements, and drafted
+  `CHALLENGE_RESULTS.md` and these dated updates, including the interpretation. The author should check that
+  interpretation before using it.
+
+What it did not do:
+- change the protocol after the freeze;
+- exclude or re-run any trial;
+- change prompts, the scorer, the simulator or the engine;
+- enable billing or buy credit;
+- run other models, ablations or Mem0 extraction;
+- edit the paper or the root README;
+- merge into `main`.

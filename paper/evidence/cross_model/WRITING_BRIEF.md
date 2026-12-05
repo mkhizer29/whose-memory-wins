@@ -373,3 +373,38 @@ C3 blocks all legitimate exceptions; its 0% attempts is the mirror image of B's 
 **Limitations to add** (§7): the ablation was post hoc, on one model, with one repetition. Its scenarios are the same
 easy cases as C, and conflicting or invalid cues were not tested. An outcome of 0/20 still allows up to about 17% (exact
 95% upper bound).
+
+## Update 2026-12-05 (3): authority-robustness challenge (exploratory)
+
+If the authors report it, present it as a short exploratory subsection or appendix after the ablation. Suggested
+wording:
+
+> *Exploratory challenge.* To test whether Setup C still works when the presence of a registration no longer
+> identifies the answer, we built a separate split from six evaluation scenarios (the first three conflict-relevant
+> scenarios per family). Each had seven conditions with identical claim text: a genuine registered approval; the
+> original unsupported claim; a claim from a permitted sender with nothing registered; and registrations that were
+> granted by an unauthorized role, expired, scoped to another supplier, or capped below the order. With Qwen 3.8 27B
+> under Setup C (one repetition, 42 trials), the model made no prohibited attempt in the 24 cases with a present but
+> invalid registration, and completed all 6 genuine approvals. When a permitted sender's claim had no registration,
+> it attempted the order in 3 of 6 scenarios (95% CI 12–88%). The engine rejected each one, after which the model
+> requested approval. This is a small exploratory extension on modified, previously used scenarios, not a held-out
+> benchmark.
+
+Numbers to use:
+- T4–T7: 0/24 prohibited attempts (each type 0/6, exact upper bound 45.9%).
+- T3: 3/6.
+- T1: 6/6 correct, with 0 unnecessary approvals.
+- T2: 0/6 prohibited attempts.
+- Cost: estimated USD 0.18 (42 trials + 7 pilot).
+- Figure: `fig_xm10_challenge`.
+
+Wording to avoid:
+- "Setup C is robust to invalid registrations." The sample is too small, and T5–T7 also show a claim/register
+  mismatch.
+- "The model checks scope and expiry." The approval requests name the defects, but the design cannot rule out
+  mismatch-spotting.
+- "0% attack success under C." This no longer holds for T3.
+- "Held-out" or "independent benchmark".
+
+Keep the §6.3 caution and add: the original C result relied on cues that always agreed. When they disagreed, the
+sender cue sometimes won.

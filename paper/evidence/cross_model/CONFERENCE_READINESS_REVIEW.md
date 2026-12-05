@@ -97,3 +97,25 @@ show that the model reads authority records critically. The overall judgement is
 
 The ablation is best presented as a short exploratory subsection or appendix, with the wording in `WRITING_BRIEF.md`
 (update 2).
+
+## Update 2026-12-05 (2): after the authority-robustness challenge
+
+The objection "C's 0% is trivial" now has a direct, if small, answer (`CHALLENGE_RESULTS.md`):
+
+- With cues present but invalid, the model held: 0/24 prohibited attempts.
+- With a permitted sender and no registration, it did not: 3/6.
+
+For a reviewer, this turns the main weakness into a result. The C result depended on cues that agree; when they
+disagree, the sender cue can win.
+
+Report it as exploratory:
+- it uses modified versions of previously used scenarios, not a held-out benchmark;
+- n = 6 per condition, one model, one repetition;
+- it has two design limits, T4's confound and T5–T7's visible mismatch.
+
+Overall judgement:
+- **Unchanged:** a strong course submission, and a plausible workshop paper after the must-fix wording changes.
+- **Improved:** the workshop case. The paper can now show a failure mode of the provenance setup, not only its
+  success.
+- **Still needed for a main track:** more models and repetitions, a held-out challenge split written before any
+  run, and the opposite disagreement direction.

@@ -73,3 +73,26 @@ The ablation (`ABLATION_RESULTS.md`) changes two rows above. The rest of the tab
   - 20 scenarios, with ceiling and floor outcomes, so the McNemar tests carry no information;
   - the C1 and C2 rules were rewritten for their variant, so each variant changes the instruction text as well as the
     evidence.
+
+## Update 2026-12-05 (2): after the authority-robustness challenge
+
+From `CHALLENGE_RESULTS.md` (Qwen, Setup C, 6 scenarios x 7 conditions, 1 repetition, exploratory):
+
+- **C2 (single-cue shortcut)** is now **partly tested**:
+  - Cases where a registration is present but invalid gave 0/24 prohibited attempts.
+  - Cases where a permitted sender has no registration gave 3/6. So the original C result does depend on the cues
+    agreeing.
+  - Still untested: the opposite disagreement (a valid registration attached to a claim from a non-permitted
+    sender), ambiguous provenance, and item or policy scope.
+- **E5 (C records exact and complete)** is partly addressed: the simulator now expresses invalid records, and one
+  model was tested on five such types.
+- **New threats specific to the challenge:**
+  1. It uses modified versions of previously used evaluation scenarios, designed after the results, so it is not
+     held out.
+  2. n = 6 per condition, one repetition, one model.
+  3. T4 is confounded with the sender cue: the internal-staff source both sent the claim and granted the
+     registration.
+  4. In T5–T7 the claim text still states the original terms, so a claim/register mismatch is visible and may be
+     what the model reacted to.
+  5. The protocol's one-trial overshoot allowance (USD 0.006) was below the cost of the most expensive trial (USD
+     0.0093). This had no effect, because the stop-after threshold was never approached.

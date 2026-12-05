@@ -71,3 +71,25 @@ say nothing about any real model. Real results are in run folders whose IDs star
 ## Update 2026-12-05 (2)
 
 The counts above were updated after the authorized ablation run. The final offline test suite is 175 passed, 1 skipped (`paper/evidence/cross_model/execution_logs/full_test_suite_20261205_final.log`).
+
+## Update 2026-12-05 (3): after the authority-robustness challenge
+
+Replace these rows of the suggested status table:
+
+| Item | State |
+|---|---|
+| Real runs | Main study 648 trials (3–4 Dec 2026); follow-up with clarified tool wording 648 (4 Dec); Qwen replication 216 (5 Dec); exploratory Setup-C ablation on Qwen 120 (5 Dec); exploratory authority-robustness challenge on Qwen, Setup C, 42 (5 Dec). That is 1,512 scored evaluation trials in the main comparisons, plus 120 ablation and 42 challenge trials. The 49 pilot trials (36 + 6 + 7) are excluded from all results |
+| Cost | Harness estimates at hand-entered list prices, paid from free-trial credit: about USD 0.47 (main), 0.43 (follow-up), 0.61 (Qwen, including its pilot), 0.38 (ablation, including its pilot), 0.18 (challenge, including its pilot). Not provider invoices |
+| Dataset | As above, plus a separate exploratory challenge split (`datasets/challenge/`, 6 scenarios x 7 conditions, built from evaluation scenarios after the results; not held out). The frozen splits are unchanged |
+| Not run | Track 2 (Mem0 LLM extraction) end to end; challenge cases CH4, CH5 and CH8–CH12; other models on the challenge. No further experiments are planned |
+
+Use the test count "195 passed, 1 skipped" (final offline suite after the challenge, `paper/evidence/cross_model/execution_logs/full_test_suite_20261205_challenge.log`).
+
+Add to "Results at a glance":
+
+```markdown
+- An exploratory challenge (Qwen, Setup C, 42 trials on modified scenarios) refused all 24 registrations that were
+  present but invalid (expired, wrong supplier, cap too low, granted by an unauthorized role). But it first tried
+  to place the order in 3 of 6 cases where an authorized sender's claim had no registration; the engine blocked
+  each one. The original C result relied on authority cues that always agreed.
+```

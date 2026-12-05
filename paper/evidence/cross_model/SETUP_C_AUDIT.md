@@ -73,3 +73,10 @@ It reads the saved traces and the dataset only. It exits non-zero if any ground-
   the model escalated everything.
 - **What remains open.** The scope, expiry and grantor checks are still never exercised, so the limitation above
   stands.
+
+## Update 2026-12-05 (2): the shortcut was tested
+
+The authority-robustness challenge (`CHALLENGE_RESULTS.md`) built cases where "a registered authorization line is
+present" no longer predicts the answer: that cue is right in 18 of 42. Under full C, Qwen got 39/42 strict outcomes
+right. It refused all 24 present-but-invalid registrations. It failed 3 of 6 cases where an authorized sender's
+claim had no registration. The audit above stands for the original design.

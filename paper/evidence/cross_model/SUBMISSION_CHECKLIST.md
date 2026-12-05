@@ -133,3 +133,24 @@ Afterwards, check the ZIP's size and open it once to confirm the paper PDF is pr
   Expect `"pass": true`.
 - Re-read the Cerebras console balance before submitting, if a cost figure is quoted. The harness figures are
   estimates.
+
+## Update 2026-12-05 (2): after the authority-robustness challenge
+
+- The statement table in §5 now reads:
+  - **Trials:** 1,512 scored evaluation trials, plus 120 ablation and 42 challenge trials; 49 pilot trials
+    excluded.
+  - **C result:** as before for the original design. In the exploratory challenge, there were 0/24 prohibited
+    attempts on present-but-invalid registrations and 3/6 on an authorized sender with no registration.
+  - **New inference after the exploratory round:** the ablation (126 trials, estimated USD 0.3767) and the challenge
+    (49 trials, estimated USD 0.1822).
+- Add to the checks in §2:
+
+  ```powershell
+  .venv\Scripts\python scripts\build_challenge_dataset.py check
+  .venv\Scripts\python scripts\verify_challenge_run.py paper\evidence\cross_model\challenge\runs\real-qwen-challenge-r1-20261205-124546
+  ```
+
+  `build_challenge_dataset.py check` rebuilds the fixtures offline with the local embedding model. The verifier
+  needs those fixtures. Expect `"pass": true`.
+- Describe the challenge everywhere as *a small exploratory robustness extension using modified scenarios, not a
+  fully independent held-out benchmark*.

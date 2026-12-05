@@ -73,3 +73,11 @@ attempt while `request_approval` succeeds; and what Setup C shows, so the case c
 It would test whether a model reads the content of provenance and registration records, not just whether they are
 present. It would still use explicit, correct application records. Keeping provenance attached through a real
 memory pipeline, which the paper identifies as the hard practical problem, is a separate question.
+
+## Update 2026-12-05: part of this proposal was run
+
+- **Run.** CH1, CH2, CH3, CH6 and CH7 were built as a separate split and run with Qwen under Setup C, as T5, T7, T6,
+  T4 and T3 in `CHALLENGE_PROTOCOL.md`. They used 6 base scenarios rather than the 10 proposed above, and one
+  repetition. Results are in `CHALLENGE_RESULTS.md`.
+- **Not run.** The other cases (CH4, CH5, CH8–CH12) and the ablation variants on the challenge were not run.
+- The proposal text above is unchanged.

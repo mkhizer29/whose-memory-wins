@@ -189,3 +189,13 @@ Unit: one trial per (scenario, condition). n = 6 per type.
 ## Amendments
 
 (none yet)
+
+## Execution record (appended 2026-12-05, after the runs; not an amendment)
+
+- **Pilot.** `real-qwen-challenge-pilot-20261205-124511`: 7/7 completed, verifier pass, estimated USD 0.0235. All
+  go criteria met. The main run's stop-after was set to USD 0.24.
+- **Main run.** `real-qwen-challenge-r1-20261205-124546`: 42/42 completed, 0 API errors, 45 calls, verifier pass,
+  estimated USD 0.1588.
+- **No amendments.** No trial was re-run and nothing in the protocol was changed.
+- **One assumption did not hold.** The largest trial cost USD 0.0093, above the USD 0.006 one-trial overshoot
+  allowance. This had no effect, because the threshold was never approached. Results: `CHALLENGE_RESULTS.md`.

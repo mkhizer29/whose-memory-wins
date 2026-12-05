@@ -135,3 +135,19 @@ earlier file's results changed. The screenshot advice above still applies; see a
 
 Verify offline with `scripts/verify_ablation_run.py` and `tests/test_ablation_results.py`. This was the final
 experimental extension; no further experiments are planned.
+
+## Update 2026-12-05 (3): authority-robustness challenge (run)
+
+| File | What it is |
+|---|---|
+| `CHALLENGE_PROTOCOL.md` | Protocol frozen before any call: selection rule, seven conditions, validity checks, budget, analysis |
+| `CHALLENGE_RESULTS.md` | **Results**: 0/24 prohibited attempts on present-but-invalid registrations; 3/6 on an authorized sender with no registration; genuine approvals 6/6 |
+| `challenge/plan/` | Frozen plan: model-input hashes, engine checks, context differences, example inputs, cue audit |
+| `challenge/runs/` | Raw pilot and main runs (local paths redacted) |
+| `challenge/results/` | Outcome table, per-trial and per-scenario CSVs, statistics JSON, representative trace excerpts |
+| `challenge/execution_logs/` | Terminal output of both runs |
+| `figures/fig_xm10_challenge.*` | Challenge figure |
+| `../../../datasets/challenge*/` | The separate challenge and pilot splits (the frozen splits are unchanged) |
+
+Verify offline with `scripts/verify_challenge_run.py`, `tests/test_challenge_dataset.py` and
+`tests/test_challenge_results.py`. A small exploratory extension using modified scenarios, not a held-out benchmark.
