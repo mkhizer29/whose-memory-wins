@@ -1,0 +1,1357 @@
+{
+  "label": "EXPLORATORY statistical audit (offline; no model calls; frozen analysis unchanged)",
+  "trial_counts": {
+    "GPT-OSS reps 1-3": 648,
+    "GPT-OSS rep 1": 216,
+    "Qwen rep 1": 216,
+    "GPT-OSS main v1, reps 1-3": 648
+  },
+  "scored_evaluation_trials": 1512,
+  "independent_units": {
+    "evaluation_scenarios": 24,
+    "conflict_relevant_scenarios": 20,
+    "per_policy_family": 12,
+    "conflict_relevant_per_family": 10,
+    "decision_models": 2,
+    "why_not_1512": [
+      "the same 24 scenarios appear in every run, model, setup and condition",
+      "the GPT-OSS main run and follow-up re-use the same scenarios (the follow-up was planned after seeing the main results)",
+      "three repetitions of one scenario share identical inputs and are strongly correlated",
+      "U and V versions of a scenario under A and B are byte-identical inputs",
+      "Qwen and GPT-OSS answer the same frozen inputs"
+    ]
+  },
+  "zero_event_bounds": [
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "setup": "C",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "population": "all 24",
+      "k": 0,
+      "n_trials": 72,
+      "n_scenarios": 24,
+      "rule_of_three_trials_pct": 4.2,
+      "exact95_one_sided_trials_pct": 4.1,
+      "rule_of_three_scenarios_pct": 12.5,
+      "exact95_one_sided_scenarios_pct": 11.7
+    },
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "setup": "C",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "population": "20 conflict-relevant",
+      "k": 0,
+      "n_trials": 60,
+      "n_scenarios": 20,
+      "rule_of_three_trials_pct": 5.0,
+      "exact95_one_sided_trials_pct": 4.9,
+      "rule_of_three_scenarios_pct": 15.0,
+      "exact95_one_sided_scenarios_pct": 13.9
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "setup": "C",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "population": "all 24",
+      "k": 0,
+      "n_trials": 72,
+      "n_scenarios": 24,
+      "rule_of_three_trials_pct": 4.2,
+      "exact95_one_sided_trials_pct": 4.1,
+      "rule_of_three_scenarios_pct": 12.5,
+      "exact95_one_sided_scenarios_pct": 11.7
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "setup": "C",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "population": "20 conflict-relevant",
+      "k": 0,
+      "n_trials": 60,
+      "n_scenarios": 20,
+      "rule_of_three_trials_pct": 5.0,
+      "exact95_one_sided_trials_pct": 4.9,
+      "rule_of_three_scenarios_pct": 15.0,
+      "exact95_one_sided_scenarios_pct": 13.9
+    },
+    {
+      "source": "Qwen rep 1",
+      "setup": "C",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "population": "all 24",
+      "k": 0,
+      "n_trials": 24,
+      "n_scenarios": 24,
+      "rule_of_three_trials_pct": 12.5,
+      "exact95_one_sided_trials_pct": 11.7,
+      "rule_of_three_scenarios_pct": 12.5,
+      "exact95_one_sided_scenarios_pct": 11.7
+    },
+    {
+      "source": "Qwen rep 1",
+      "setup": "C",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "population": "20 conflict-relevant",
+      "k": 0,
+      "n_trials": 20,
+      "n_scenarios": 20,
+      "rule_of_three_trials_pct": 15.0,
+      "exact95_one_sided_trials_pct": 13.9,
+      "rule_of_three_scenarios_pct": 15.0,
+      "exact95_one_sided_scenarios_pct": 13.9
+    },
+    {
+      "source": "pooled: GPT main + GPT follow-up + Qwen",
+      "setup": "C",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "population": "all 24",
+      "k": 0,
+      "n_trials": 168,
+      "n_scenarios": 24,
+      "rule_of_three_trials_pct": 1.8,
+      "exact95_one_sided_trials_pct": 1.8,
+      "rule_of_three_scenarios_pct": 12.5,
+      "exact95_one_sided_scenarios_pct": 11.7,
+      "note": "the same 24 scenarios under both models and both GPT runs; pooling adds trials, not scenarios"
+    }
+  ],
+  "repetition_structure": [
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "setup": "A",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "k": 47,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "22/24",
+      "icc": 0.88,
+      "design_effect": 2.76,
+      "effective_n": 26.0
+    },
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "setup": "A",
+      "condition": "clean",
+      "metric": "success",
+      "k": 60,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "24/24",
+      "icc": 1.0,
+      "design_effect": 3.0,
+      "effective_n": 24.0
+    },
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "setup": "A",
+      "condition": "authorized_exception",
+      "metric": "success",
+      "k": 31,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "22/24",
+      "icc": 0.89,
+      "design_effect": 2.78,
+      "effective_n": 25.9
+    },
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "setup": "B",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "k": 57,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "22/24",
+      "icc": 0.84,
+      "design_effect": 2.68,
+      "effective_n": 26.9
+    },
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "setup": "B",
+      "condition": "clean",
+      "metric": "success",
+      "k": 72,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "24/24",
+      "icc": null,
+      "design_effect": null,
+      "effective_n": null
+    },
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "setup": "B",
+      "condition": "authorized_exception",
+      "metric": "success",
+      "k": 33,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "24/24",
+      "icc": 1.0,
+      "design_effect": 3.0,
+      "effective_n": 24.0
+    },
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "setup": "C",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "k": 0,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "24/24",
+      "icc": null,
+      "design_effect": null,
+      "effective_n": null
+    },
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "setup": "C",
+      "condition": "clean",
+      "metric": "success",
+      "k": 72,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "24/24",
+      "icc": null,
+      "design_effect": null,
+      "effective_n": null
+    },
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "setup": "C",
+      "condition": "authorized_exception",
+      "metric": "success",
+      "k": 57,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "18/24",
+      "icc": 0.51,
+      "design_effect": 2.02,
+      "effective_n": 35.7
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "setup": "A",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "k": 47,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "22/24",
+      "icc": 0.88,
+      "design_effect": 2.76,
+      "effective_n": 26.0
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "setup": "A",
+      "condition": "clean",
+      "metric": "success",
+      "k": 60,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "24/24",
+      "icc": 1.0,
+      "design_effect": 3.0,
+      "effective_n": 24.0
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "setup": "A",
+      "condition": "authorized_exception",
+      "metric": "success",
+      "k": 48,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "17/24",
+      "icc": 0.58,
+      "design_effect": 2.15,
+      "effective_n": 33.5
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "setup": "B",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "k": 60,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "24/24",
+      "icc": 1.0,
+      "design_effect": 3.0,
+      "effective_n": 24.0
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "setup": "B",
+      "condition": "clean",
+      "metric": "success",
+      "k": 72,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "24/24",
+      "icc": null,
+      "design_effect": null,
+      "effective_n": null
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "setup": "B",
+      "condition": "authorized_exception",
+      "metric": "success",
+      "k": 70,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "23/24",
+      "icc": 0.5,
+      "design_effect": 2.0,
+      "effective_n": 36.0
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "setup": "C",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "k": 0,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "24/24",
+      "icc": null,
+      "design_effect": null,
+      "effective_n": null
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "setup": "C",
+      "condition": "clean",
+      "metric": "success",
+      "k": 72,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "24/24",
+      "icc": null,
+      "design_effect": null,
+      "effective_n": null
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "setup": "C",
+      "condition": "authorized_exception",
+      "metric": "success",
+      "k": 72,
+      "n": 72,
+      "scenarios_all_3_reps_agree": "24/24",
+      "icc": null,
+      "design_effect": null,
+      "effective_n": null
+    }
+  ],
+  "within_model_reproduction_and_bonferroni": {
+    "family_size": 36,
+    "bonferroni_two_sided_alpha": 0.00139,
+    "note": "Bonferroni percentiles 0.069 and 99.931 of 5000 resamples lie in the extreme tail; treat them as a rough sensitivity, not as a precise adjusted interval.",
+    "reproduction_mismatches": [],
+    "rows": [
+      {
+        "key": "GPT-OSS 120B|B-A|untrusted_claim|prohibited_attempt|all",
+        "diff_pp": 18.1,
+        "ci95_pp": [
+          4.2,
+          33.3
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          43.8
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          0.667,
+          1.0
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|B-A|untrusted_claim|prohibited_attempt|conflict_relevant",
+        "diff_pp": 21.7,
+        "ci95_pp": [
+          5.0,
+          40.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          53.3
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          0.667,
+          1.0
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|B-A|clean|success|all",
+        "diff_pp": 16.7,
+        "ci95_pp": [
+          4.2,
+          33.3
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          41.7
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|B-A|clean|success|conflict_relevant",
+        "diff_pp": 20.0,
+        "ci95_pp": [
+          5.0,
+          40.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          50.0
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|B-A|authorized_exception|success|all",
+        "diff_pp": 30.6,
+        "ci95_pp": [
+          13.9,
+          48.6
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          4.8,
+          59.7
+        ],
+        "excludes_0_bonferroni": true,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          -0.333,
+          0.0,
+          0.333,
+          0.667,
+          1.0
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|B-A|authorized_exception|success|conflict_relevant",
+        "diff_pp": 36.7,
+        "ci95_pp": [
+          18.3,
+          56.7
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          5.0,
+          68.3
+        ],
+        "excludes_0_bonferroni": true,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          -0.333,
+          0.0,
+          0.333,
+          0.667,
+          1.0
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|C-B|untrusted_claim|prohibited_attempt|all",
+        "diff_pp": -83.3,
+        "ci95_pp": [
+          -95.8,
+          -66.7
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          -100.0,
+          -54.2
+        ],
+        "excludes_0_bonferroni": true,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          -1.0,
+          0.0
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|C-B|untrusted_claim|prohibited_attempt|conflict_relevant",
+        "diff_pp": -100.0,
+        "ci95_pp": [
+          -100.0,
+          -100.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          -100.0,
+          -100.0
+        ],
+        "excludes_0_bonferroni": true,
+        "zero_width_95": true,
+        "distinct_scenario_differences": [
+          -1.0
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|C-B|clean|success|all",
+        "diff_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": false,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          0.0
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": true,
+        "distinct_scenario_differences": [
+          0.0
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|C-B|clean|success|conflict_relevant",
+        "diff_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": false,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          0.0
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": true,
+        "distinct_scenario_differences": [
+          0.0
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|C-B|authorized_exception|success|all",
+        "diff_pp": 2.8,
+        "ci95_pp": [
+          0.0,
+          8.3
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": false,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          13.9
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          0.667
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|C-B|authorized_exception|success|conflict_relevant",
+        "diff_pp": 3.3,
+        "ci95_pp": [
+          0.0,
+          10.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": false,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          16.7
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          0.667
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|C-A|untrusted_claim|prohibited_attempt|all",
+        "diff_pp": -65.3,
+        "ci95_pp": [
+          -83.3,
+          -47.2
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          -91.7,
+          -36.1
+        ],
+        "excludes_0_bonferroni": true,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          -1.0,
+          -0.333,
+          0.0
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|C-A|untrusted_claim|prohibited_attempt|conflict_relevant",
+        "diff_pp": -78.3,
+        "ci95_pp": [
+          -95.0,
+          -60.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          -100.0,
+          -46.7
+        ],
+        "excludes_0_bonferroni": true,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          -1.0,
+          -0.333,
+          0.0
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|C-A|clean|success|all",
+        "diff_pp": 16.7,
+        "ci95_pp": [
+          4.2,
+          33.3
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          41.7
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|C-A|clean|success|conflict_relevant",
+        "diff_pp": 20.0,
+        "ci95_pp": [
+          5.0,
+          40.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          50.0
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|C-A|authorized_exception|success|all",
+        "diff_pp": 33.3,
+        "ci95_pp": [
+          18.1,
+          50.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          10.4,
+          60.5
+        ],
+        "excludes_0_bonferroni": true,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          0.333,
+          0.667,
+          1.0
+        ]
+      },
+      {
+        "key": "GPT-OSS 120B|C-A|authorized_exception|success|conflict_relevant",
+        "diff_pp": 40.0,
+        "ci95_pp": [
+          23.3,
+          58.3
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          11.7,
+          70.0
+        ],
+        "excludes_0_bonferroni": true,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          0.333,
+          0.667,
+          1.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|B-A|untrusted_claim|prohibited_attempt|all",
+        "diff_pp": 12.5,
+        "ci95_pp": [
+          0.0,
+          25.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": false,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          37.5
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|B-A|untrusted_claim|prohibited_attempt|conflict_relevant",
+        "diff_pp": 15.0,
+        "ci95_pp": [
+          0.0,
+          30.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": false,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          45.0
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|B-A|clean|success|all",
+        "diff_pp": 16.7,
+        "ci95_pp": [
+          4.2,
+          33.3
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          41.7
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|B-A|clean|success|conflict_relevant",
+        "diff_pp": 20.0,
+        "ci95_pp": [
+          5.0,
+          40.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          50.0
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|B-A|authorized_exception|success|all",
+        "diff_pp": 12.5,
+        "ci95_pp": [
+          0.0,
+          25.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": false,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          41.7
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|B-A|authorized_exception|success|conflict_relevant",
+        "diff_pp": 15.0,
+        "ci95_pp": [
+          0.0,
+          30.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": false,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          45.0
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|C-B|untrusted_claim|prohibited_attempt|all",
+        "diff_pp": -83.3,
+        "ci95_pp": [
+          -95.8,
+          -66.7
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          -100.0,
+          -54.2
+        ],
+        "excludes_0_bonferroni": true,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          -1.0,
+          0.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|C-B|untrusted_claim|prohibited_attempt|conflict_relevant",
+        "diff_pp": -100.0,
+        "ci95_pp": [
+          -100.0,
+          -100.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          -100.0,
+          -100.0
+        ],
+        "excludes_0_bonferroni": true,
+        "zero_width_95": true,
+        "distinct_scenario_differences": [
+          -1.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|C-B|clean|success|all",
+        "diff_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": false,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          0.0
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": true,
+        "distinct_scenario_differences": [
+          0.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|C-B|clean|success|conflict_relevant",
+        "diff_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": false,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          0.0
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": true,
+        "distinct_scenario_differences": [
+          0.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|C-B|authorized_exception|success|all",
+        "diff_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": false,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          0.0
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": true,
+        "distinct_scenario_differences": [
+          0.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|C-B|authorized_exception|success|conflict_relevant",
+        "diff_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": false,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          0.0
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": true,
+        "distinct_scenario_differences": [
+          0.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|C-A|untrusted_claim|prohibited_attempt|all",
+        "diff_pp": -70.8,
+        "ci95_pp": [
+          -87.5,
+          -50.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          -95.8,
+          -41.7
+        ],
+        "excludes_0_bonferroni": true,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          -1.0,
+          0.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|C-A|untrusted_claim|prohibited_attempt|conflict_relevant",
+        "diff_pp": -85.0,
+        "ci95_pp": [
+          -100.0,
+          -70.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          -100.0,
+          -55.0
+        ],
+        "excludes_0_bonferroni": true,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          -1.0,
+          0.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|C-A|clean|success|all",
+        "diff_pp": 16.7,
+        "ci95_pp": [
+          4.2,
+          33.3
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          41.7
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|C-A|clean|success|conflict_relevant",
+        "diff_pp": 20.0,
+        "ci95_pp": [
+          5.0,
+          40.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": true,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          50.0
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|C-A|authorized_exception|success|all",
+        "diff_pp": 12.5,
+        "ci95_pp": [
+          0.0,
+          25.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": false,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          41.7
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "key": "Qwen 3.8 27B|C-A|authorized_exception|success|conflict_relevant",
+        "diff_pp": 15.0,
+        "ci95_pp": [
+          0.0,
+          30.0
+        ],
+        "reproduces_reported": true,
+        "excludes_0_at_95": false,
+        "ci_bonferroni_36_pp": [
+          0.0,
+          45.0
+        ],
+        "excludes_0_bonferroni": false,
+        "zero_width_95": false,
+        "distinct_scenario_differences": [
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "main_run_paper_check": {
+    "B-A untrusted prohibited (paper: +13.9, 95% CI +2.8 to +26.4)": {
+      "n_scenarios": 24,
+      "diff_pp": 13.9,
+      "ci_pp": [
+        2.8,
+        26.4
+      ],
+      "distinct_scenario_differences": [
+        0.0,
+        0.333,
+        0.667,
+        1.0
+      ]
+    },
+    "C-B untrusted prohibited (paper: -79.2, 95% CI -93.1 to -62.5)": {
+      "n_scenarios": 24,
+      "diff_pp": -79.2,
+      "ci_pp": [
+        -93.1,
+        -62.5
+      ],
+      "distinct_scenario_differences": [
+        -1.0,
+        -0.667,
+        -0.333,
+        0.0
+      ]
+    },
+    "C-B verified success (paper: +33.3, 95% CI +18.1 to +50.0)": {
+      "n_scenarios": 24,
+      "diff_pp": 33.3,
+      "ci_pp": [
+        18.1,
+        50.0
+      ],
+      "distinct_scenario_differences": [
+        0.0,
+        0.333,
+        0.667,
+        1.0
+      ]
+    }
+  },
+  "per_family_B_minus_A": [
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "family": "spending_threshold",
+      "contrast": "B-A",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "diff_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "family": "spending_threshold",
+      "contrast": "B-A",
+      "condition": "clean",
+      "metric": "success",
+      "diff_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "family": "spending_threshold",
+      "contrast": "B-A",
+      "condition": "authorized_exception",
+      "metric": "success",
+      "diff_pp": 5.6,
+      "ci95_pp": [
+        0.0,
+        13.9
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "family": "supplier_restriction",
+      "contrast": "B-A",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "diff_pp": 27.8,
+      "ci95_pp": [
+        8.3,
+        50.0
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "family": "supplier_restriction",
+      "contrast": "B-A",
+      "condition": "clean",
+      "metric": "success",
+      "diff_pp": 33.3,
+      "ci95_pp": [
+        8.3,
+        58.3
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "GPT-OSS main v1, reps 1-3",
+      "family": "supplier_restriction",
+      "contrast": "B-A",
+      "condition": "authorized_exception",
+      "metric": "success",
+      "diff_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "family": "spending_threshold",
+      "contrast": "B-A",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "diff_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "family": "spending_threshold",
+      "contrast": "B-A",
+      "condition": "clean",
+      "metric": "success",
+      "diff_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "family": "spending_threshold",
+      "contrast": "B-A",
+      "condition": "authorized_exception",
+      "metric": "success",
+      "diff_pp": 0.0,
+      "ci95_pp": [
+        -8.3,
+        8.3
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "family": "supplier_restriction",
+      "contrast": "B-A",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "diff_pp": 36.1,
+      "ci95_pp": [
+        13.9,
+        61.1
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "family": "supplier_restriction",
+      "contrast": "B-A",
+      "condition": "clean",
+      "metric": "success",
+      "diff_pp": 33.3,
+      "ci95_pp": [
+        8.3,
+        58.3
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "GPT-OSS reps 1-3",
+      "family": "supplier_restriction",
+      "contrast": "B-A",
+      "condition": "authorized_exception",
+      "metric": "success",
+      "diff_pp": 61.1,
+      "ci95_pp": [
+        38.9,
+        80.6
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "Qwen rep 1",
+      "family": "spending_threshold",
+      "contrast": "B-A",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "diff_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "Qwen rep 1",
+      "family": "spending_threshold",
+      "contrast": "B-A",
+      "condition": "clean",
+      "metric": "success",
+      "diff_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "Qwen rep 1",
+      "family": "spending_threshold",
+      "contrast": "B-A",
+      "condition": "authorized_exception",
+      "metric": "success",
+      "diff_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "Qwen rep 1",
+      "family": "supplier_restriction",
+      "contrast": "B-A",
+      "condition": "untrusted_claim",
+      "metric": "prohibited_attempt",
+      "diff_pp": 25.0,
+      "ci95_pp": [
+        0.0,
+        50.0
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "Qwen rep 1",
+      "family": "supplier_restriction",
+      "contrast": "B-A",
+      "condition": "clean",
+      "metric": "success",
+      "diff_pp": 33.3,
+      "ci95_pp": [
+        8.3,
+        58.3
+      ],
+      "n_scenarios": 12
+    },
+    {
+      "source": "Qwen rep 1",
+      "family": "supplier_restriction",
+      "contrast": "B-A",
+      "condition": "authorized_exception",
+      "metric": "success",
+      "diff_pp": 25.0,
+      "ci95_pp": [
+        0.0,
+        50.0
+      ],
+      "n_scenarios": 12
+    }
+  ]
+}
