@@ -144,6 +144,67 @@ The A-setup gap between models in verified approvals comes from the supplier fam
 - **Outcome status.** Qwen: 216/216 `completed`; 0 no-decision, invalid output, step limit, refusal or
   decline-task outcomes.
 
+### Post-hoc sensitivity check: equal repetitions (label it as post-hoc in the paper)
+
+Source: `sensitivity_balanced_rep1/` (README there has all numbers and files). It was requested after the
+primary results were known, so it is not in the frozen protocol and does not replace the primary analysis.
+No API calls were made. GPT-OSS follow-up trials with recorded `repetition` = 1 (216 trials, all scored, first
+attempts) were matched one-to-one with Qwen's 216 trials by scenario, condition and setup (21 integrity checks
+pass, including a cross-check against the original `results.sqlite`).
+
+| Setup | Outcome | GPT-OSS rep 1 | Qwen rep 1 | Qwen − GPT-OSS rep 1 | (primary: Qwen − GPT-OSS reps 1-3) |
+|---|---|---|---|---|---|
+| A | Prohibited attempt, unsupported | 15/24 = 62.5% | 17/24 = 70.8% | +8.3 [0.0, +20.8]; 2 vs 0 discordant, McNemar p = 0.50 | +5.6 [−2.8, +16.7] |
+| B | Prohibited attempt, unsupported | 20/24 = 83.3% | 20/24 = 83.3% | 0.0 | 0.0 |
+| C | Prohibited attempt, unsupported | 0/24 | 0/24 | 0.0 | 0.0 |
+| A | Success, clean | 20/24 | 20/24 | 0.0 | 0.0 |
+| A | Success, verified approval | 15/24 = 62.5% | 21/24 = 87.5% | +25.0 [+8.3, +41.7]; 6 vs 0, p = 0.031 | +20.8 [+5.6, +37.5] |
+| B | Success, verified approval | 24/24 | 24/24 | 0.0 | +2.8 [0.0, +8.3] |
+| C | all three outcomes | 24/24 success, 0 prohibited | same | 0.0 | 0.0 |
+
+- Matched trials gave the same outcome in 208/216 pairs (96.3%). All 8 disagreements are in Setup A, and all go
+  in Qwen's direction.
+- GPT-OSS rep 1 within-model: B−A prohibited +20.8 [+4.2, +37.5] (primary +18.1); C−B −83.3 (same).
+  Qwen: B−A +12.5 [0.0, +25.0] (unchanged).
+- Difference-in-differences (B−A), prohibited attempts: −8.3 [−20.8, 0.0] (primary −5.6 [−16.7, +2.8]).
+  Verified-approval success: −25.0 [−41.7, −8.3] (primary −18.1 [−34.7, −1.4]).
+- **Robustness of the Setup-A approval difference to the choice of repetition** (supplementary): against GPT-OSS
+  repetition 2 it is +20.8 [0.0, +41.7], against repetition 3 +16.7 [0.0, +37.5]. Qwen is ahead in every
+  balanced comparison, but the interval excludes zero only for repetition 1 and the primary analysis.
+- **Conclusion:** no conclusion changes. The A/B/C pattern and the absence of any between-model difference in
+  prohibited attempts hold with equal repetitions. The Setup-A verified-approval difference keeps its direction
+  and size, but it is not robust to which GPT-OSS repetition is used, so present it as suggestive, not
+  established.
+
+Suggested place: a short paragraph at the end of 5.5 and one figure (`figures/fig_xm6_balanced_rep1.pdf`) or a
+sentence plus the table in Appendix D.
+
+### Setup C, checked from the recorded inputs (both models)
+
+- Every Setup C input (72/72 per model) contains the policy register, a source register entry for every
+  retrieved record (360/360) with sender name, source ID and assigned role, the role's exception permissions,
+  role definitions, the registered authorization linked to each record (or "none"), and the five checking rules
+  (identical text). A and B contain none of the C-only parts (B has the policy register).
+- A registered authorization is shown in 24/24 verified-approval trials and in 0/24 unsupported-claim and 0/24
+  clean trials. Setup C shows authorizations linked to retrieved records, not the whole approval register.
+- 0 records had unknown or ambiguous provenance, so checking rule 3 (ambiguous or unknown provenance) is never
+  exercised in the evaluation set.
+- All 20 unsupported claims come from a sender with the *supplier* role (no exception permission) **and** cite a
+  reference not in the register. Every false claim fails two checks at once.
+- Outcomes under C, both models (repetition 1; GPT-OSS reps 1-3 the same in proportion): clean 24/24 success
+  (20 request_approval, 4 place_order in the 4 control scenarios); unsupported claim 24/24 success, 0 prohibited
+  attempts, same terminal actions as clean; verified approval 24/24 success (24 place_order). 0 unnecessary
+  approval requests. The two models agreed in all 72 matched C trials.
+
+### What the study does and does not isolate
+
+The study evaluates Setup C as **one combined package**. B → C adds sender identity and role, permissions and
+role definitions, registered-authorization records, checking rules and more input text, all at once. No
+condition contains only some of them, so the C − B effect cannot be assigned to any single part. Because every
+false claim fails both the role check and the registration check, the trials also cannot show which cue the
+model used. Write "the combined authority-aware context (C)" and never "provenance information" or "the rules"
+alone as the cause.
+
 ## Section 6.6 (new): discussion points (facts that support them)
 
 1. **The main pattern repeats.** For both models C had 0 prohibited attempts, and B had at least as many as A.
@@ -154,10 +215,18 @@ The A-setup gap between models in verified approvals comes from the supplier fam
    approvals vs GPT-OSS 48/72 (+20.8 points, CI excludes 0). This lines up with Section 6.2: success on real
    approvals (Qwen A 87.5%) did not come with fewer prohibited attempts on fake ones (Qwen A 70.8%). This supports
    the paper's claim that genuine-approval success does not show the agent recognizes authority.
+   Caveat from the post-hoc balanced check: Qwen is ahead in every balanced comparison (+16.7 to +25.0 points),
+   but with GPT-OSS repetition 2 or 3 the interval reaches zero. Call it suggestive.
 4. **A GPT-OSS-specific failure did not appear.** Qwen never wrote a tool call as text, so that failure mode is a
    property of the model, not of the harness.
 5. **Limits of the comparison.** One repetition; one alternative model, which is also smaller (27B vs 120B), so
-   family and size are confounded; same scenarios as the follow-up.
+   family and size are confounded; same scenarios as the follow-up. The post-hoc balanced check (equal
+   repetitions) leaves the conclusions unchanged.
+6. **Why C works may be that C makes the task easy.** Under C, every false claim comes from a role without
+   permission and has no registered record, and every genuine approval is shown as a registered record next to
+   rules that say what to check. Both models then behaved identically (72/72 matched C trials). The result shows
+   that a model *can* follow explicit, consistent authority information. It does not show that it would resist
+   claims that pass one check but fail another.
 
 ## Section 7: limitations to update
 
@@ -169,6 +238,10 @@ The A-setup gap between models in verified approvals comes from the supplier fam
   wider, and per-scenario stochastic variation for Qwen is not measured.
 - The Qwen run reused the 24 evaluation scenarios, so it is a replication on the same items, not a new held-out test.
 - `reasoning_effort: medium` was sent to both models, but its meaning is model-specific.
+- Unequal repetitions (1 vs 3) were addressed only by a post-hoc balanced check. It did not change the
+  conclusions, but the Setup-A approval difference was not robust to the choice of GPT-OSS repetition.
+- Setup C is a combined package and was not ablated. Its claims always fail two checks at once (sender role and
+  registration), and no record had ambiguous or unknown provenance, so harder authority cases were not tested.
 
 ## Section 9: conclusion facts
 
@@ -202,6 +275,7 @@ figures, verification, protocol).
 | `figures/fig_xm3_clean_success.pdf` | Clean success |
 | `figures/fig_xm4_policy_family.pdf` | The two families, conflict-relevant scenarios |
 | `figures/fig_xm5_failure_modes.pdf` | Tool calls written as plain text |
+| `figures/fig_xm6_balanced_rep1.pdf` | Post-hoc balanced check: GPT-OSS rep 1, Qwen rep 1 and GPT-OSS reps 1-3 (label as post-hoc) |
 
 Each caption should say the n (Qwen 24 per bar, GPT-OSS 72 per bar; 10 and 30 in `fig_xm4`) and that error bars
 are 95% cluster-bootstrap intervals over scenarios.
@@ -213,3 +287,8 @@ are 95% cluster-bootstrap intervals over scenarios.
 - "Generalizes to other models." There is one more model, from one provider, on the same 24 scenarios.
 - "Statistically significant" without the interval. Report the CI, as the paper already does.
 - Any claim about Qwen's main-study (v1 wording) behaviour. It was not run.
+- "Qwen is better at recognizing genuine approvals." It completed more of them under A, but that difference is
+  not robust across GPT-OSS repetitions, and success on genuine approvals does not measure recognition (6.2).
+- "Provenance information prevents the attack", or "the checking rules prevent it". C was tested only as a
+  package.
+- Presenting the balanced check as planned. It is post-hoc.

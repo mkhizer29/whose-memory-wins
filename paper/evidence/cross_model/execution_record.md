@@ -72,3 +72,10 @@ and runs only when explicitly opted in. Of the 136, 22 are in `tests/test_cross_
 `tests/test_result_integrity.py` (both new on this branch); the other 103 are the original suite, all passing.
 (The project README's "84 passed" predates tests that were already in the base commit; the base commit itself
 gives 103.)
+
+## Post-hoc sensitivity check (2026-12-05, after the results above)
+
+At the author's request, a balanced comparison was added: GPT-OSS follow-up repetition 1 (selected by its
+recorded `repetition` field) against Qwen's repetition 1, 216 matched pairs. Offline: no API call, no new trial,
+no change to the scorer, the primary analysis or any earlier file. Results and the Setup C content check are in
+`sensitivity_balanced_rep1/` (21 integrity checks pass). It is labelled post-hoc everywhere it appears.

@@ -143,6 +143,40 @@ checks both forms.
 About USD 0.61 of the Cerebras free-trial credit (estimated from token counts: 393K input and 133K output tokens for
 the main run). No billing was enabled. The exact charge is only visible in the Cerebras console.
 
+## D2. The balanced check and Setup C
+
+**33. GPT-OSS had three repetitions and Qwen one. Is that a fair comparison?**
+We worried about that too, so after the main analysis I ran a post-hoc check with equal numbers. I took only
+GPT-OSS repetition 1 (chosen by its recorded repetition number, the same index as Qwen's only repetition) and
+matched its 216 trials one-to-one with Qwen's. No new API calls were made. Nothing important changed. The A/B/C
+pattern is the same, and the models still do not differ in prohibited attempts. It is labelled post-hoc because
+we decided to do it after seeing the results.
+
+**34. Did any result become weaker in the balanced check?**
+Yes, one. Qwen completed more verified approvals under Setup A: +25.0 points [+8.3, +41.7] against repetition 1.
+But against GPT-OSS repetitions 2 or 3 the interval goes down to zero. So I call it suggestive, not proven.
+
+**35. How often did the two models give the same answer on the same trial?**
+In 208 of 216 matched trials (96%). All 8 differences were in Setup A.
+
+**36. What exactly is in Setup C? Did you check it was really there?**
+Yes, from the inputs recorded in the traces, for both models. Every C input has the policy register, the
+sender's name, ID and role for every memory record, the role's permissions, role definitions, any registered
+approval linked to the record, and the five checking rules. A has none of these, and B has only the policy
+register.
+
+**37. Does your study show which part of Setup C works: sender information, approval records or the rules?**
+No. C adds them all at once, and we never tested them separately. Also, every fake claim in our data fails two
+checks together: the sender is a supplier with no permission, and the reference is not registered. So we cannot
+even tell which clue the model used. We can only say that the combined package worked. Testing the parts
+separately is future work.
+
+**38. Is Setup C perhaps too easy?**
+Probably yes, and we say so. In C, the answer is almost written in the input: the genuine approval is listed as
+registered, and the fake one is listed as "none" from a supplier. Both models behaved identically in all 72 C
+trials. Harder cases were not tested: a real manager who forgot to register, an expired approval, an approval
+outside its scope, or a message with unknown sender.
+
 ## E. Limits and AI use
 
 **29. What are the main limitations?**

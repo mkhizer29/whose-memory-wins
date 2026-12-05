@@ -58,6 +58,7 @@ py -3.12 -m venv .venv
 ```powershell
 .venv\Scripts\python scripts\analyze_cross_model.py          # tables, statistics, figures -> paper\evidence\cross_model\
 .venv\Scripts\python scripts\verify_paper_results.py         # independent checks -> paper\evidence\cross_model\verification\
+.venv\Scripts\python scripts\sensitivity_balanced_rep1.py    # post-hoc balanced check -> paper\evidence\cross_model\sensitivity_balanced_rep1\
 .venv\Scripts\python -m pytest tests\test_result_integrity.py
 ```
 

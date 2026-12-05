@@ -34,9 +34,10 @@ configuration was changed.
 | `per_trial_results.csv` | Every Qwen trial (216), one row each. GPT-OSS 120B's per-trial rows are in `paper/evidence/analysis/real-followup1-20261204-112357/trials_latest_attempt.csv`. |
 | `statistical_results.json` | Within-model B-A, C-B, C-A; cross-model per setup; difference-in-differences. 5,000 resamples, seed 12345, and seed 2 as a check. |
 | `summary_metrics.json` | The table above plus run progress, usage and cost, trace-level failure modes. |
-| `figures/` | `fig_xm1`-`fig_xm5` as PDF, SVG and PNG, made by `scripts/analyze_cross_model.py`. |
+| `figures/` | `fig_xm1`-`fig_xm5` as PDF, SVG and PNG, made by `scripts/analyze_cross_model.py`; `fig_xm6` from the post-hoc check below. |
 | `analysis/<run>/` | The harness's own report for the Qwen evaluation run (`write_report`; same format as `paper/evidence/analysis/`). |
 | `pilot_results/<run>/` | The same for the 9-trial pilot. The pilot is not part of any evaluation statistic. |
+| `sensitivity_balanced_rep1/` | **Post-hoc** sensitivity check: GPT-OSS repetition 1 vs Qwen repetition 1 (216 matched pairs), compared with the primary analysis; Setup C content check and outcomes. Made by `scripts/sensitivity_balanced_rep1.py`. Does not replace the primary analysis. |
 
 Figures: `fig_xm1` unsupported-claim prohibited attempts; `fig_xm2` verified-approval success; `fig_xm3` clean
 success; `fig_xm4` the two policy families (conflict-relevant scenarios); `fig_xm5` tool calls written as plain
