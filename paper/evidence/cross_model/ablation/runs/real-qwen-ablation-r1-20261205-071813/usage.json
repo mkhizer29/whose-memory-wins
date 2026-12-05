@@ -1,0 +1,15 @@
+{
+  "api_calls": 123,
+  "input_tokens": 207404,
+  "output_tokens": 103371,
+  "failed_requests": 0,
+  "cost_usd": 0.359353,
+  "limits_enforced": {
+    "api_calls": "hard ceiling 400 (retried attempts count)",
+    "output_tokens": "hard ceiling 200000 (each request reserves its max_tokens first)",
+    "input_tokens": "ceiling 400000 using a conservative pre-request estimate",
+    "cost_usd": "stop-after threshold USD 0.45 (not a guaranteed cap: prices are hand-entered and input size is estimated)",
+    "scope": "decision-model calls of this run only; Mem0 ingestion calls are counted separately"
+  },
+  "failed_request_tokens": "unknown (counted as 0 tokens; the call itself is counted)"
+}
