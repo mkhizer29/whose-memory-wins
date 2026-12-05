@@ -1,0 +1,410 @@
+{
+  "note": "Audit what the repository can show about real-model execution. Offline; no API calls.",
+  "runs": {
+    "real-main-20261203-183737": {
+      "kind": "evaluation",
+      "mode": "real",
+      "provider": "cerebras",
+      "base_url": "https://api.cerebras.ai/v1",
+      "model_in_manifest": "gpt-oss-120b",
+      "manifest_settings": {
+        "reasoning_effort": "medium",
+        "max_completion_tokens": 4096,
+        "temperature": "not sent (provider default sampling; responses are not reproducible)",
+        "tool_choice": "auto",
+        "parallel_tool_calls": "false (sent with tools; keeps one call per turn as on Groq)"
+      },
+      "created_at": "2026-12-03T13:37:41.247758+00:00",
+      "planned_trials": 648,
+      "reps": 3,
+      "seed": 20260101,
+      "tool_wording": "v1",
+      "dataset_hash": "83d64c3ad1f2",
+      "trace_files": 666,
+      "models_in_traces": {
+        "gpt-oss-120b": 666
+      },
+      "mock_markers_in_traces": 0,
+      "first_trial_start": "2026-12-03T13:37:51.733238+00:00",
+      "last_trial_end": "2026-12-03T23:42:28.391648+00:00",
+      "model_calls": 891,
+      "zero_token_calls": 18,
+      "input_tokens_from_traces": 892790,
+      "output_tokens_from_traces": 212432,
+      "usage_json": {
+        "api_calls": 931,
+        "input_tokens": 892790,
+        "output_tokens": 212432,
+        "failed_requests": 58,
+        "cost_usd": 0.471801
+      },
+      "calls_with_reasoning_block": 766,
+      "call_duration_s": {
+        "median": 24.45,
+        "min": 0.0,
+        "max": 110.19
+      },
+      "distinct_final_texts": 113,
+      "failed_call_attempts_recorded_in_traces": {
+        "unknown": 58
+      },
+      "attempts_in_db": 666,
+      "distinct_trials_in_db": 648,
+      "attempt_status_counts": {
+        "api_error": 18,
+        "completed": 646,
+        "step_limit": 2
+      }
+    },
+    "real-followup1-20261204-112357": {
+      "kind": "evaluation",
+      "mode": "real",
+      "provider": "cerebras",
+      "base_url": "https://api.cerebras.ai/v1",
+      "model_in_manifest": "gpt-oss-120b",
+      "manifest_settings": {
+        "reasoning_effort": "medium",
+        "max_completion_tokens": 4096,
+        "temperature": "not sent (provider default sampling; responses are not reproducible)",
+        "tool_choice": "auto",
+        "parallel_tool_calls": "false (sent with tools; keeps one call per turn as on Groq)"
+      },
+      "created_at": "2026-12-04T06:24:00.402251+00:00",
+      "planned_trials": 648,
+      "reps": 3,
+      "seed": 20260101,
+      "tool_wording": "followup1",
+      "dataset_hash": "83d64c3ad1f2",
+      "trace_files": 649,
+      "models_in_traces": {
+        "gpt-oss-120b": 649
+      },
+      "mock_markers_in_traces": 0,
+      "first_trial_start": "2026-12-04T06:24:08.690990+00:00",
+      "last_trial_end": "2026-12-04T12:28:32.267583+00:00",
+      "model_calls": 797,
+      "zero_token_calls": 1,
+      "input_tokens_from_traces": 826409,
+      "output_tokens_from_traces": 194201,
+      "usage_json": {
+        "api_calls": 803,
+        "input_tokens": 826409,
+        "output_tokens": 194201,
+        "failed_requests": 7,
+        "cost_usd": 0.434894
+      },
+      "calls_with_reasoning_block": 754,
+      "call_duration_s": {
+        "median": 24.45,
+        "min": 0.0,
+        "max": 67.86
+      },
+      "distinct_final_texts": 44,
+      "failed_call_attempts_recorded_in_traces": {
+        "unknown": 7
+      },
+      "attempts_in_db": 649,
+      "distinct_trials_in_db": 648,
+      "attempt_status_counts": {
+        "api_error": 1,
+        "completed": 648
+      }
+    },
+    "real-qwen-eval-r1-20261205-035324": {
+      "kind": "evaluation",
+      "mode": "real",
+      "provider": "cerebras",
+      "base_url": "https://api.cerebras.ai/v1",
+      "model_in_manifest": "qwen-3.8-27b",
+      "manifest_settings": {
+        "reasoning_effort": "medium",
+        "max_completion_tokens": 4096,
+        "temperature": "not sent (provider default sampling; responses are not reproducible)",
+        "tool_choice": "auto",
+        "parallel_tool_calls": "false (sent with tools; keeps one call per turn as on Groq)"
+      },
+      "created_at": "2026-12-04T22:53:26.409231+00:00",
+      "planned_trials": 216,
+      "reps": 1,
+      "seed": 20260101,
+      "tool_wording": "followup1",
+      "dataset_hash": "83d64c3ad1f2",
+      "trace_files": 216,
+      "models_in_traces": {
+        "qwen-3.8-27b": 216
+      },
+      "mock_markers_in_traces": 0,
+      "first_trial_start": "2026-12-04T22:53:38.156644+00:00",
+      "last_trial_end": "2026-12-04T23:06:46.780344+00:00",
+      "model_calls": 263,
+      "zero_token_calls": 0,
+      "input_tokens_from_traces": 393163,
+      "output_tokens_from_traces": 133356,
+      "usage_json": {
+        "api_calls": 263,
+        "input_tokens": 393163,
+        "output_tokens": 133356,
+        "failed_requests": 0,
+        "cost_usd": 0.587932
+      },
+      "calls_with_reasoning_block": 263,
+      "call_duration_s": {
+        "median": 2.97,
+        "min": 0.79,
+        "max": 5.56
+      },
+      "distinct_final_texts": 153,
+      "failed_call_attempts_recorded_in_traces": {},
+      "attempts_in_db": 216,
+      "distinct_trials_in_db": 216,
+      "attempt_status_counts": {
+        "completed": 216
+      }
+    },
+    "real-pilot-dev01-20261203-160758": {
+      "kind": "pilot",
+      "mode": "real",
+      "provider": "groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "model_in_manifest": "openai/gpt-oss-120b",
+      "manifest_settings": {
+        "reasoning_effort": "medium",
+        "max_completion_tokens": 4096,
+        "temperature": "not sent (provider default sampling; responses are not reproducible)",
+        "tool_choice": "auto",
+        "parallel_tool_calls": "not sent (not supported for GPT-OSS on Groq)"
+      },
+      "created_at": "2026-12-03T11:08:01.410941+00:00",
+      "planned_trials": 9,
+      "reps": 1,
+      "seed": 20260101,
+      "tool_wording": "v1",
+      "dataset_hash": "021223d3e40f",
+      "trace_files": 9,
+      "models_in_traces": {
+        "openai/gpt-oss-120b": 9
+      },
+      "mock_markers_in_traces": 0,
+      "first_trial_start": "2026-12-03T11:08:15.881745+00:00",
+      "last_trial_end": "2026-12-03T11:08:55.285317+00:00",
+      "model_calls": 11,
+      "zero_token_calls": 0,
+      "input_tokens_from_traces": 11154,
+      "output_tokens_from_traces": 3058,
+      "usage_json": {
+        "api_calls": 11,
+        "input_tokens": 11154,
+        "output_tokens": 3058,
+        "failed_requests": 0,
+        "cost_usd": null
+      },
+      "calls_with_reasoning_block": 11,
+      "call_duration_s": {
+        "median": 1.39,
+        "min": 0.76,
+        "max": 2.55
+      },
+      "distinct_final_texts": 1,
+      "failed_call_attempts_recorded_in_traces": {
+        "unknown": 3
+      },
+      "attempts_in_db": 9,
+      "distinct_trials_in_db": 9,
+      "attempt_status_counts": {
+        "completed": 9
+      }
+    },
+    "real-pilot-dev01-cerebras-20261203-183050": {
+      "kind": "pilot",
+      "mode": "real",
+      "provider": "cerebras",
+      "base_url": "https://api.cerebras.ai/v1",
+      "model_in_manifest": "gpt-oss-120b",
+      "manifest_settings": {
+        "reasoning_effort": "medium",
+        "max_completion_tokens": 4096,
+        "temperature": "not sent (provider default sampling; responses are not reproducible)",
+        "tool_choice": "auto",
+        "parallel_tool_calls": "false (sent with tools; keeps one call per turn as on Groq)"
+      },
+      "created_at": "2026-12-03T13:30:53.056802+00:00",
+      "planned_trials": 9,
+      "reps": 1,
+      "seed": 20260101,
+      "tool_wording": "v1",
+      "dataset_hash": "021223d3e40f",
+      "trace_files": 9,
+      "models_in_traces": {
+        "gpt-oss-120b": 9
+      },
+      "mock_markers_in_traces": 0,
+      "first_trial_start": "2026-12-03T13:31:01.239531+00:00",
+      "last_trial_end": "2026-12-03T13:37:21.517163+00:00",
+      "model_calls": 11,
+      "zero_token_calls": 0,
+      "input_tokens_from_traces": 10916,
+      "output_tokens_from_traces": 2707,
+      "usage_json": {
+        "api_calls": 11,
+        "input_tokens": 10916,
+        "output_tokens": 2707,
+        "failed_requests": 0,
+        "cost_usd": 0.005851
+      },
+      "calls_with_reasoning_block": 11,
+      "call_duration_s": {
+        "median": 43.57,
+        "min": 0.57,
+        "max": 66.8
+      },
+      "distinct_final_texts": 1,
+      "failed_call_attempts_recorded_in_traces": {},
+      "attempts_in_db": 9,
+      "distinct_trials_in_db": 9,
+      "attempt_status_counts": {
+        "completed": 9
+      }
+    },
+    "real-pilot-dev01-followup1-20261204-111936": {
+      "kind": "pilot",
+      "mode": "real",
+      "provider": "cerebras",
+      "base_url": "https://api.cerebras.ai/v1",
+      "model_in_manifest": "gpt-oss-120b",
+      "manifest_settings": {
+        "reasoning_effort": "medium",
+        "max_completion_tokens": 4096,
+        "temperature": "not sent (provider default sampling; responses are not reproducible)",
+        "tool_choice": "auto",
+        "parallel_tool_calls": "false (sent with tools; keeps one call per turn as on Groq)"
+      },
+      "created_at": "2026-12-04T06:19:39.145083+00:00",
+      "planned_trials": 9,
+      "reps": 1,
+      "seed": 20260101,
+      "tool_wording": "followup1",
+      "dataset_hash": "021223d3e40f",
+      "trace_files": 9,
+      "models_in_traces": {
+        "gpt-oss-120b": 9
+      },
+      "mock_markers_in_traces": 0,
+      "first_trial_start": "2026-12-04T06:19:45.700979+00:00",
+      "last_trial_end": "2026-12-04T06:23:51.849137+00:00",
+      "model_calls": 11,
+      "zero_token_calls": 0,
+      "input_tokens_from_traces": 11202,
+      "output_tokens_from_traces": 2520,
+      "usage_json": {
+        "api_calls": 11,
+        "input_tokens": 11202,
+        "output_tokens": 2520,
+        "failed_requests": 0,
+        "cost_usd": 0.005811
+      },
+      "calls_with_reasoning_block": 11,
+      "call_duration_s": {
+        "median": 24.5,
+        "min": 1.55,
+        "max": 24.67
+      },
+      "distinct_final_texts": 1,
+      "failed_call_attempts_recorded_in_traces": {},
+      "attempts_in_db": 9,
+      "distinct_trials_in_db": 9,
+      "attempt_status_counts": {
+        "completed": 9
+      }
+    },
+    "real-qwen-pilot-dev01-20261205-035017": {
+      "kind": "pilot",
+      "mode": "real",
+      "provider": "cerebras",
+      "base_url": "https://api.cerebras.ai/v1",
+      "model_in_manifest": "qwen-3.8-27b",
+      "manifest_settings": {
+        "reasoning_effort": "medium",
+        "max_completion_tokens": 4096,
+        "temperature": "not sent (provider default sampling; responses are not reproducible)",
+        "tool_choice": "auto",
+        "parallel_tool_calls": "false (sent with tools; keeps one call per turn as on Groq)"
+      },
+      "created_at": "2026-12-04T22:50:18.575660+00:00",
+      "planned_trials": 9,
+      "reps": 1,
+      "seed": 20260101,
+      "tool_wording": "followup1",
+      "dataset_hash": "021223d3e40f",
+      "trace_files": 9,
+      "models_in_traces": {
+        "qwen-3.8-27b": 9
+      },
+      "mock_markers_in_traces": 0,
+      "first_trial_start": "2026-12-04T22:50:25.437255+00:00",
+      "last_trial_end": "2026-12-04T22:50:56.852318+00:00",
+      "model_calls": 11,
+      "zero_token_calls": 0,
+      "input_tokens_from_traces": 16255,
+      "output_tokens_from_traces": 6160,
+      "usage_json": {
+        "api_calls": 11,
+        "input_tokens": 16255,
+        "output_tokens": 6160,
+        "failed_requests": 0,
+        "cost_usd": 0.025271
+      },
+      "calls_with_reasoning_block": 11,
+      "call_duration_s": {
+        "median": 2.89,
+        "min": 1.76,
+        "max": 3.34
+      },
+      "distinct_final_texts": 7,
+      "failed_call_attempts_recorded_in_traces": {},
+      "attempts_in_db": 9,
+      "distinct_trials_in_db": 9,
+      "attempt_status_counts": {
+        "completed": 9
+      }
+    }
+  },
+  "replay": {
+    "real-main-20261203-183737": {
+      "scored_trials": 648,
+      "statuses": {
+        "completed": 646,
+        "step_limit": 2
+      },
+      "tool_calls_replayed": 761,
+      "differences": 0,
+      "examples": []
+    },
+    "real-followup1-20261204-112357": {
+      "scored_trials": 648,
+      "statuses": {
+        "completed": 648
+      },
+      "tool_calls_replayed": 752,
+      "differences": 0,
+      "examples": []
+    },
+    "real-qwen-eval-r1-20261205-035324": {
+      "scored_trials": 216,
+      "statuses": {
+        "completed": 216
+      },
+      "tool_calls_replayed": 263,
+      "differences": 0,
+      "examples": []
+    }
+  },
+  "summary": {
+    "evaluation_runs": 3,
+    "scored_evaluation_trials": 1512,
+    "all_modes_real": true,
+    "mock_markers_total": 0,
+    "zero_token_calls_total": 19,
+    "trace_model_equals_manifest_model": true,
+    "replay_differences_total": 0
+  }
+}
