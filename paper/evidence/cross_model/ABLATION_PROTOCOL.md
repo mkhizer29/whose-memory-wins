@@ -79,3 +79,14 @@ deployments, or adversarial provenance.
 ## Amendments
 
 (none)
+
+## Execution record (2026-12-05; appended after the run, protocol text above unchanged)
+
+The protocol was followed with **no amendments**.
+
+- **Authorization.** The project owner authorized the run on 2026-12-05, conditional on at least USD 0.60 of free-trial
+  credit. They reported a console balance of USD 3.47.
+- **Pilot.** `real-qwen-ablation-pilot-20261205-071653`: 6/6 completed, estimated USD 0.0174. The go criterion was met.
+- **Main.** `real-qwen-ablation-r1-20261205-071813`: 120/120 completed, 123 calls, 0 failed, estimated USD 0.3594.
+- **Checks.** All 126 model inputs equal the frozen plan's hashes.
+- **Results.** In `ABLATION_RESULTS.md`, analysed as fixed above.

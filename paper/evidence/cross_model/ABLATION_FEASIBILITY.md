@@ -71,3 +71,19 @@ Prerequisites: the `.env` with the Cerebras key, and the dataset in the CRLF for
 
 Rate limits: the Qwen run finished 216 trials in about 14 minutes with no failed requests, so 126 trials should
 take about 10 minutes. The runner respects provider rate limits and never rotates keys or accounts.
+
+## Update 2026-12-05: actual consumption (the estimates above are kept as written)
+
+The run was authorized and executed (`ABLATION_RESULTS.md`).
+
+| | Planned (point) | Actual (harness estimate) |
+|---|---|---|
+| Pilot, 6 trials | USD 0.0164 | USD 0.0174 (6 calls; 9,927 input / 5,068 output tokens) |
+| Main, 120 trials | USD 0.3282 | USD 0.3594 (123 calls; 207,404 input / 103,371 output tokens) |
+| Total | USD 0.3446 (0.5169 with margin) | **USD 0.3767** (129 calls, 0 failed) |
+
+- **Limits.** No stop-after threshold or call ceiling was reached, and there were no rate-limit stops.
+- **Cost status.** Costs are estimates at hand-entered prices, not provider invoices. The remaining balance should be
+  read in the Cerebras console. Before the run it was USD 3.47 as reported by the owner; if the estimates hold, it
+  should now be about USD 3.09.
+- **Spending.** No billing was enabled and no credit was purchased.

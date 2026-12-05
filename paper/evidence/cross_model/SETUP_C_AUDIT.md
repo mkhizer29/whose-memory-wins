@@ -61,3 +61,15 @@ exercised. The offline ablation (`ABLATION_FEASIBILITY.md`) and the challenge ca
 ```
 
 It reads the saved traces and the dataset only. It exits non-zero if any ground-truth term is found.
+
+## Update 2026-12-05: the ablation was run
+
+`ABLATION_RESULTS.md` reports Qwen 3.8 27B on the 20 conflict-relevant scenarios, at one repetition.
+
+- **Single cues.** Either cue alone — sender role (C1) or approval register (C2) — reproduced C exactly: 0/20
+  prohibited attempts and 20/20 verified approvals. This confirms the shortcut described above is **redundant**: each
+  cue alone decides every case in this dataset.
+- **Rules only (C3).** The rules without evidence gave 0/20 prohibited attempts and 0/20 verified approvals, because
+  the model escalated everything.
+- **What remains open.** The scope, expiry and grantor checks are still never exercised, so the limitation above
+  stands.
