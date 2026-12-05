@@ -57,3 +57,19 @@ limitations section, or are stronger than it states.
 | R1 | Scorer or simulator bugs. | Ground truth is hand-written and cross-checked by `oracle_terminal`. The replay reproduces every verdict. The full test suite passes (counts in `REPRODUCIBILITY.md`). |
 | R2 | Analysis scripts written with AI assistance. | Disclosed in `AI_USE_DISCLOSURE.md`. All reported numbers are recomputed from raw traces and checked by tests (for example, `test_statistical_audit.py` reproduces all 36 intervals). |
 | R3 | Costs are harness estimates from hand-entered prices, not provider invoices. | Disclosed in the paper (§4.8) and the execution record. |
+
+## Update 2026-12-05: after the Setup-C ablation
+
+The ablation (`ABLATION_RESULTS.md`) changes two rows above. The rest of the table stands.
+
+- **C3 (components not separable)** is **partly addressed.** Each cue alone reproduced C, and the rules alone did not
+  (0/20 verified approvals). So C's result does not need the cues combined. It still cannot say which cue the model
+  uses when both are present.
+- **C2 (single-cue shortcut)** is **confirmed and not resolved.** The shortcut is redundant: either cue alone decides
+  every case. Cues that are present but invalid, or that conflict, remain untested.
+- **New threats specific to the ablation:**
+  - it was planned after the results;
+  - one model and one repetition, so no run-to-run variation was measured;
+  - 20 scenarios, with ceiling and floor outcomes, so the McNemar tests carry no information;
+  - the C1 and C2 rules were rewritten for their variant, so each variant changes the instruction text as well as the
+    evidence.

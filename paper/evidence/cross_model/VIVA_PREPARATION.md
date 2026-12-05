@@ -255,3 +255,34 @@ references by reading public pages. It made no model API calls and spent nothing
 - `scripts/audit_setup_c.py`;
 - `scripts/statistical_audit.py`;
 - `src/whose_memory_wins/agent/ablation.py`.
+
+## G. Update 2026-12-05: the Setup-C ablation (run)
+
+**41. What did the ablation find?**
+On the 20 conflict-relevant scenarios with Qwen:
+- the sender's role alone (C1) or the approval register alone (C2) reproduced C exactly: 0/20 prohibited attempts and
+  20/20 verified approvals;
+- the rules alone (C3) gave 0/20 prohibited attempts but also 0/20 verified approvals, because the model asked for
+  approval every time.
+
+**42. So which component matters?**
+In these scenarios each record is sufficient on its own, and the rules without a record are not. I cannot say which
+record the model used in full C, because both are always present and always agree in this dataset.
+
+**43. Does the ablation fix the shortcut criticism?**
+No. It shows the shortcut is redundant: either cue alone decides every case. Whether the model reads the content of a
+record (scope, expiry, who granted it) would need cases where a record is present but invalid. We did not run those.
+
+**44. Why is C3 interesting if it is "safe"?**
+Because it is safe the useless way. Its inputs for the real and the fake approval are identical, like B's, so it can
+get at most one of each pair right. B always acted; C3 never did. On attack metrics alone C3 looks as good as C, which
+is exactly why we always report legitimate-task success next to attack success.
+
+**45. How much did it cost, and was it authorized?**
+The project owner authorized it in writing after reading USD 3.47 in the Cerebras console. It cost 126 trials and 129
+calls with 0 failures, estimated USD 0.3767 (harness estimate, not an invoice). A 6-trial pilot came first, and every
+input matched the hashes frozen before the run.
+
+**46. Why only one repetition and one model?**
+Cost, and because this was planned as the final, exploratory extension. It is reported as exploratory, with exact
+intervals: 0/20 still allows up to about 17%.

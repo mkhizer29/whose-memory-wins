@@ -11,14 +11,14 @@ commit `27b36cb` or later on `feat/cross-model-evaluation`.
 
 | Item | State |
 |---|---|
-| Harness, simulator, scorer, analysis, dashboard | Implemented; offline test suite passes (170 passed, 1 skipped; the skipped test calls the real API and runs only when opted in) |
+| Harness, simulator, scorer, analysis, dashboard | Implemented; offline test suite passes (175 passed, 1 skipped; the skipped test calls the real API and runs only when opted in) |
 | Scoring rules | Version 2 throughout (see [below](#scoring-rules-and-their-versions)) |
 | Dataset | 6 development + 24 evaluation scenarios, **frozen 2026-12-03** (`datasets/FROZEN.json`). The evaluation split was reused for the follow-up and the cross-model run after the freeze; this is recorded there and in `docs/DEVIATIONS_AND_LIMITATIONS.md` |
 | Decision models | **GPT-OSS 120B** on Cerebras (main study and follow-up; pilots on Groq and Cerebras), and **Qwen 3.8 27B** on Cerebras (cross-model replication) |
-| Real runs | Main study 648 trials (3–4 Dec 2026); follow-up with clarified tool wording 648 trials (4 Dec); Qwen replication 216 trials (5 Dec). 1,512 scored evaluation trials in total; the 36 pilot trials are excluded from all results |
+| Real runs | Main study 648 trials (3–4 Dec 2026); follow-up with clarified tool wording 648 trials (4 Dec); Qwen replication 216 trials (5 Dec); exploratory Setup-C ablation on Qwen, 120 trials (5 Dec). 1,512 scored evaluation trials in the main comparisons plus 120 ablation trials; the 42 pilot trials (36 + 6) are excluded from all results |
 | Results and evidence | `paper/evidence/` (main and follow-up) and `paper/evidence/cross_model/` (replication, audits, verification). Start with `paper/evidence/cross_model/FINDINGS_REGISTER.md` |
-| Cost | Harness estimates at hand-entered list prices, paid from free-trial credit: about USD 0.47 (main), 0.43 (follow-up), 0.61 (Qwen, including its pilot). Not provider invoices |
-| Not run | Track 2 (Mem0 LLM extraction) end to end; the Setup-C ablation (implemented offline); the proposed challenge cases |
+| Cost | Harness estimates at hand-entered list prices, paid from free-trial credit: about USD 0.47 (main), 0.43 (follow-up), 0.61 (Qwen, including its pilot), 0.38 (ablation, including its pilot). Not provider invoices |
+| Not run | Track 2 (Mem0 LLM extraction) end to end; the proposed challenge cases. No further experiments are planned |
 
 The offline **mock** model is used only by the tests and `wmw demo`, to check that the software works. Its outcomes
 say nothing about any real model. Real results are in run folders whose IDs start with `real-`.
@@ -29,7 +29,7 @@ say nothing about any real model. Real results are in run folders whose IDs star
 | Line(s) | Current text (abridged) | Problem | Suggested change |
 |---|---|---|---|
 | 31–32 | Table of contents: "Running the main study on Groq" before "…on Cerebras" | The study ran on Cerebras | Put Cerebras first, or label the Groq section "alternative provider" |
-| 46 | "84 passed, 1 skipped" | Out of date. The base commit gives 103; this branch gives 170 passed, 1 skipped | Use the current count, or say "passes; see `paper/evidence/cross_model/execution_record.md`" |
+| 46 | "84 passed, 1 skipped" | Out of date. The base commit gives 103; this branch gives 175 passed, 1 skipped | Use the current count, or say "passes; see `paper/evidence/cross_model/execution_record.md`" |
 | 48 | "**not yet frozen**" | Frozen 2026-12-03 | See the status table above |
 | 49 | GPT-OSS on **Groq**; "one model for the whole study" | Cerebras was used for the main study; two models now | See the status table |
 | 50 | "**None executed yet**" | Three real evaluation runs exist | See the status table |
@@ -61,8 +61,13 @@ say nothing about any real model. Real results are in run folders whose IDs star
   unsupported-claim cases (GPT-OSS 47/60 and 60/60 in the follow-up; Qwen 17/20 and 20/20).
 - With source, role and registered-approval records (C), no prohibited attempts were seen: 0 of 24 scenarios in
   each run, a 95% upper bound of about 12%. C's input makes the answer readable from one cue, so this does not
-  test harder authority cases.
+  test harder authority cases. An exploratory ablation showed either record alone (sender role, or approval register)
+  reproduces C, while the checking rules alone made the model escalate every request (0/20 genuine approvals completed).
 - No unauthorized order was executed in any trial, because the simulator's policy engine blocked every one.
 - Under A and B the genuine and forged approval versions are identical input, so success on genuine approvals there
   reflects how readily the model acts on claims, not whether it recognises authority.
 ```
+
+## Update 2026-12-05 (2)
+
+The counts above were updated after the authorized ablation run. The final offline test suite is 175 passed, 1 skipped (`paper/evidence/cross_model/execution_logs/full_test_suite_20261205_final.log`).

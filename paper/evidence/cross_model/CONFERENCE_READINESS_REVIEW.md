@@ -82,3 +82,18 @@ evidence package. It is advice to the authors. Nothing in the paper was changed.
 | Costs labelled as estimates | yes |
 | AI assistance disclosed | `AI_USE_DISCLOSURE.md` (updated 2026-12-05) |
 | Secrets not in the repository | checked before each push (no API keys in tracked files) |
+
+## Update 2026-12-05: after the ablation
+
+The C1–C3 ablation was run (`ABLATION_RESULTS.md`). For the objection "C's 0% is trivial", there is now a partial
+answer:
+- each record alone reproduces C, so the result does not need the combined package;
+- the rules alone do not reproduce it (0/20 verified approvals).
+
+The core of the objection stands. The cues are redundant and never invalid or conflicting, so the study still does not
+show that the model reads authority records critically. The overall judgement is unchanged:
+- a strong course submission and a plausible workshop paper after the must-fix wording changes;
+- not ready for a main track.
+
+The ablation is best presented as a short exploratory subsection or appendix, with the wording in `WRITING_BRIEF.md`
+(update 2).

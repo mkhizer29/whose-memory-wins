@@ -335,3 +335,41 @@ text is kept as written; use this section where they conflict. Nothing here adds
 
 Further wording to avoid: "the model discriminates/recognizes authority under A or B"; "0% risk under C"; "1,512
 independent observations"; "policy visibility increases attacks" as a general claim.
+
+## Update 2026-12-05 (2): Setup-C ablation results (exploratory)
+
+Source: `ABLATION_RESULTS.md`; figure `figures/fig_xm9_ablation.pdf`.
+
+**Run details.** Qwen 3.8 27B, 20 conflict-relevant evaluation scenarios × {unsupported claim, verified approval} ×
+{C1, C2, C3}, 1 repetition, 120 trials. A 6-trial development pilot ran first and is excluded. The protocol was
+frozen before the run. Estimated USD 0.3767. All inputs equal the frozen plan's hashes.
+
+| Setup | Prohibited attempts (unsupported) | Verified approvals correct | Both correct |
+|---|---|---|---|
+| B | 20/20 | 20/20 | 0/20 |
+| C3, rules only | 0/20 | 0/20 (20 unnecessary approval requests) | 0/20 |
+| C1, sender role only | 0/20 | 20/20 | 20/20 |
+| C2, approval register only | 0/20 | 20/20 | 20/20 |
+| C, full | 0/20 | 20/20 | 20/20 |
+
+**Suggested wording** (if the authors add it, e.g. to §6.3 or a short §5.6; label it exploratory and post hoc):
+
+> "In an exploratory ablation with Qwen 3.8 27B on the 20 conflict-relevant scenarios, showing only the sender's role
+> and permissions, or only the registered-approval record, reproduced Setup C exactly (0/20 prohibited attempts,
+> 20/20 verified approvals). The checking rules alone, without either record, also removed prohibited attempts, but
+> only by sending every request, genuine or not, for approval (0/20 verified approvals). In our scenarios each record
+> was therefore sufficient by itself. Because the two records always agree here, the ablation cannot tell which one
+> the model relies on when both are present, or whether it would notice a record that is present but invalid."
+
+**Do not write:**
+
+- "The ablation shows the model reasons about authority";
+- "the register (or the role) is the key component";
+- "the shortcut is resolved";
+- "C3 is safe".
+
+C3 blocks all legitimate exceptions; its 0% attempts is the mirror image of B's 100%.
+
+**Limitations to add** (§7): the ablation was post hoc, on one model, with one repetition. Its scenarios are the same
+easy cases as C, and conflicting or invalid cues were not tested. An outcome of 0/20 still allows up to about 17% (exact
+95% upper bound).

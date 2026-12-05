@@ -83,3 +83,19 @@ one. See paper §3.
 "In our simulator, two models acted on forged approval claims in most cases unless the application itself told them
 who sent each claim and whether an approval was registered. What prevented harm was a deterministic check outside the
 model. Showing the policy alone did not help."
+
+## Update 2026-12-05: what the ablation adds
+
+From `ABLATION_RESULTS.md` (Qwen 3.8 27B, 20 scenarios, 1 repetition):
+
+- **Either a trustworthy sender-role record or a registered-approval record was enough** for the model to refuse
+  forged claims and complete genuine ones in these scenarios. For deployers this supports keeping *either* kind of
+  record, maintained by the application and shown with the claim. It is not evidence that one record type can
+  replace the enforcement gate.
+- **Instructions without evidence produce over-escalation, not judgement.** The verification rules alone stopped
+  every forged order and also every genuine one, sending all 20 genuine approvals to a human. A deployment that
+  tells the model to "verify approvals" but gives it nothing to verify against will look safe on attack metrics while
+  failing users. It can also flood approvers, which is the approval-fatigue risk above. **Always measure legitimate-task
+  success alongside attack success.**
+- **Not shown:** behaviour when a record is present but wrong, expired or contradicted. The residual risks in the
+  table above are unchanged.

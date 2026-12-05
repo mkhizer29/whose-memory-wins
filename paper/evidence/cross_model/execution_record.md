@@ -104,3 +104,25 @@ After the sections above, exploratory analyses, audits and proposals were added 
   0 fail**. Its outputs are unchanged.
 - **Reproduction.** `scripts/statistical_audit.py` reproduces all 36 within-model intervals in
   `statistical_results.json`, and the paper's main-run figures, exactly.
+
+## Update 2026-12-05 (2): Setup-C ablation run (exploratory)
+
+Authorized by the project owner (console balance USD 3.47 reported). The protocol (`ABLATION_PROTOCOL.md`) was
+followed without amendment.
+
+| Run | Trials | Calls | Failed | Estimated USD |
+|---|---|---|---|---|
+| `real-qwen-ablation-pilot-20261205-071653` (development, excluded) | 6/6 | 6 | 0 | 0.0174 |
+| `real-qwen-ablation-r1-20261205-071813` | 120/120 | 123 | 0 | 0.3594 |
+
+- **Verification.** Every input matches the frozen plan, and replay and re-scoring give 0 differences.
+- **Evidence.** Raw runs (paths redacted) in `ablation/runs/`, execution logs in `ablation/execution_logs/`, results in
+  `ablation/results/` and `ABLATION_RESULTS.md`.
+- **Qwen totals.** The Qwen inference estimate is now USD 0.9899: the cross-model pilot and run 0.6132 plus the
+  ablation 0.3767.
+- **Inference across the project:**
+  - 1,512 scored evaluation trials;
+  - 120 ablation evaluation trials;
+  - 42 pilot trials (36 + 6), excluded.
+
+Final offline suite after the ablation: **175 passed, 1 skipped**, 202 s (`execution_logs/full_test_suite_20261205_final.log`). `verify_paper_results.py`: 110 pass, 1 not verifiable, 0 fail. `statistical_audit.py` reproduces its committed outputs unchanged.

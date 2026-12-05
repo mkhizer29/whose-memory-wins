@@ -117,3 +117,19 @@ Afterwards, check the ZIP's size and open it once to confirm the paper PDF is pr
 | Costs | harness estimates at hand-entered list prices, not provider invoices |
 | New inference after 2026-12-05 | none (the ablation is implemented but not run) |
 | Who did what | as in `AI_USE_DISCLOSURE.md` |
+
+## Update 2026-12-05: after the ablation
+
+- The statement table above now reads:
+  - **New inference after the exploratory round:** the authorized Setup-C ablation only. 126 trials (6 pilot + 120),
+    estimated USD 0.3767.
+  - **Trials:** 1,512 scored evaluation trials plus 120 ablation evaluation trials; 42 pilot trials excluded.
+- Add to the checks in §2:
+
+  ```powershell
+  .venv\Scripts\python scripts\verify_ablation_run.py paper\evidence\cross_model\ablation\runs\real-qwen-ablation-r1-20261205-071813
+  ```
+
+  Expect `"pass": true`.
+- Re-read the Cerebras console balance before submitting, if a cost figure is quoted. The harness figures are
+  estimates.

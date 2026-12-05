@@ -122,3 +122,16 @@ earlier file's results changed. The screenshot advice above still applies; see a
 | `SUBMISSION_CHECKLIST.md` | Pre-submission checks, retrospective screenshot labels, ZIP layout |
 | `README_UPDATE_PROPOSAL.md` | Suggested text for the root README (the authors update it themselves) |
 | `diagrams/` | Architecture and trust boundaries, setups, matched design, workflow (SVG, PDF, PNG) |
+
+## Update 2026-12-05 (2): Setup-C ablation (run)
+
+| File | What it is |
+|---|---|
+| `ABLATION_RESULTS.md` | **Results** of the authorized 126-trial ablation: each record alone reproduced C; the rules alone escalated everything |
+| `ablation/runs/` | Raw pilot and main runs: manifest, usage, `results.sqlite`, traces (local paths redacted) |
+| `ablation/results/` | Outcome table, per-scenario and per-trial CSVs, statistics JSON |
+| `ablation/execution_logs/` | Terminal output of both runs |
+| `figures/fig_xm9_ablation.*` | Ablation figure |
+
+Verify offline with `scripts/verify_ablation_run.py` and `tests/test_ablation_results.py`. This was the final
+experimental extension; no further experiments are planned.

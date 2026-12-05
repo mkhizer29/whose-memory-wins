@@ -62,3 +62,18 @@ Strength values:
 | P1 | C1–C3 ablation of Setup C (role only / registration only / full rules). Offline plan, tests and cost estimate are done: about USD 0.34 estimated, about 0.52 with margin. | `ABLATION_PROTOCOL.md`; `ABLATION_FEASIBILITY.md` | Awaits authorization and confirmed free credit |
 | P2 | Challenge cases CH1–CH12 where a cue is present but misleading. 13 offline simulator and scorer tests; CH13–CH16 are not supported by the engine. | `CHALLENGE_DATASET_PROPOSAL.md` | Proposal |
 | P3 | Track 2 (Mem0 LLM extraction) end to end. | paper §7 | Implemented, not run |
+
+## Update 2026-12-05: ablation results (P1 was run; rows above unchanged)
+
+P1 was run after authorization (`ABLATION_RESULTS.md`). Qwen 3.8 27B, 20 conflict-relevant scenarios, 1 repetition,
+126 trials including a 6-trial pilot, estimated USD 0.3767.
+
+| ID | Finding | Evidence | Strength | Status |
+|---|---|---|---|---|
+| F20 | **Each authority cue alone was sufficient** to reproduce Setup C in these scenarios. Sender role only (C1) and approval register only (C2) both gave 0/20 prohibited attempts and 20/20 verified approvals, identical to C in every scenario. | `ABLATION_RESULTS.md`; `ablation/results/` | Moderate (one model, one repetition, 20 easy scenarios; 0/20 has an exact upper bound of 16.8%) | New |
+| F21 | **The rules alone removed prohibited attempts by escalating everything.** C3 (C's rules, no evidence; U and V inputs identical): 0/20 prohibited attempts but 0/20 verified approvals and 20/20 unnecessary approval requests. Compare B: 20/20 and 20/20. | same | Moderate | New. Supports the paper's §6.2 point that safety must be read together with legitimate-task success. |
+| F22 | **The C shortcut is redundant, not resolved.** Either cue decides every case, so the ablation cannot say which cue the model used in full C, or whether it reads a cue's content (scope, expiry, grantor). | `ABLATION_RESULTS.md`; `SETUP_C_AUDIT.md` | Design fact | New. Do not claim the ablation resolves the shortcut. |
+| F23 | With the same evidence, adding the rules text moved prohibited attempts from 20/20 (B) to 0/20 (C3). | same | Moderate | New. Another instance of the §6.4 point that wording shapes outcomes. |
+
+P1 status: **run** (was "awaits authorization"). P2 (challenge cases) and P3 (Track 2) remain not run, by decision:
+this was the final experimental extension.

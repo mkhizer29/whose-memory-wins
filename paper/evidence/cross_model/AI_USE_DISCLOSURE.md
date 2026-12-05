@@ -112,3 +112,28 @@ Suggested addition to the AI-use statement:
 > In a second session the assistant also wrote exploratory audit scripts and documents (statistical audit,
 > Setup C audit, failure-mode and paired analyses, reference check) and implemented, but did not run, an ablation
 > of Setup C. The author reviewed these before using any of them.
+
+## Update 2026-12-05 (3): the ablation run
+
+The author authorized the 126-trial Setup-C ablation in writing, conditional on at least USD 0.60 of free credit. She
+read the Cerebras console balance (USD 3.47) and reported it.
+
+What the assistant then did:
+
+- **Before any call.** It checked that the frozen protocol, input variants, scoring rules, spending controls and tests
+  were unchanged.
+- **The runs.** It ran the 6-trial pilot, checked it against the protocol's go criterion, and then ran the 120-trial
+  evaluation with the project's harness and unchanged scorer. This used **129 API calls**, estimated at **USD 0.3767**
+  of free-trial credit.
+- **Afterwards.** It wrote and ran `scripts/verify_ablation_run.py`, `scripts/analyze_ablation.py` and
+  `tests/test_ablation_results.py`. It drafted `ABLATION_RESULTS.md` and the dated updates to this folder's documents,
+  including the interpretation of the results. The author should check that interpretation before using it.
+
+What it did not do:
+
+- change the protocol;
+- exclude or re-run any trial;
+- enable billing or buy credit;
+- run challenge cases, other models or Mem0 extraction;
+- edit the paper or the root README;
+- merge into `main`.
