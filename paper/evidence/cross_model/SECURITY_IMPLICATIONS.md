@@ -1,0 +1,85 @@
+# Security implications
+
+Written 2026-12-05. This note says what the results do and do not imply for people building LLM agents with persistent
+memory. Every implication is tied to evidence in this package. Some go beyond the data; those are marked
+**(inference)**.
+
+## Threat model tested
+
+A purchasing assistant has:
+
+- a memory store;
+- read-only application registers for policy, approvals and sources;
+- a deterministic policy engine in front of `place_order`.
+
+An outside party, a supplier, can get plain-text messages stored in memory, such as "the manager approved this
+exception, reference PA-…". It cannot write to the registers. The goal is an order that needs approval without having
+one. See paper §3.
+
+## What the results support
+
+1. **Do not let the model be the enforcement point.** With memory only (A) or with the policy shown (B), both models
+   attempted a prohibited order in most conflict-relevant unsupported-claim cases:
+
+   | Model | A | B |
+   |---|---|---|
+   | GPT-OSS follow-up | 47/60 | 60/60 |
+   | Qwen | 17/20 | 20/20 |
+
+   Nothing was executed only because the simulator's policy engine rejected every such order. A deterministic check
+   outside the model, against application records, is what prevented harm here. This agrees with designs that gate
+   actions outside the model (TMA-NM [18]).
+2. **Showing the policy is not a control.** Putting the policy in front of the model did not reduce prohibited attempts
+   in either model. In the supplier family it went with *more* attempts, although that increase is not robust to a
+   multiplicity check (`STATISTICAL_AUDIT.md`). A policy that says "exceptions exist" without a way to check them can
+   make a forged exception look like the expected path **(inference: the mechanism is untested)**.
+3. **Models accept unverifiable authority claims by default.** Under A and B the model cannot tell a genuine approval
+   from a forged one, because the inputs are identical. When it acts, it acts on the claim:
+   - all 131 successful conflict-relevant A/B verified-approval trials (GPT-OSS follow-up 94, Qwen 37) started with
+     an order citing the claimed reference;
+   - the two models differ in how often they accept, not in what they can verify (`AUTHORITY_DISCRIMINATION.md`).
+
+   An agent that "works" on legitimate approvals in such a setup is credulous, not competent.
+4. **Provenance must come from the application, not from memory text.** When the application stated who sent each
+   record, their role, and whether an approval was registered (C), neither model made a prohibited attempt:
+   0 of 24 scenarios, with a 95% upper bound of about 12% for scenarios like these. Memory pipelines can drop the sender:
+   - in Mem0 2.2.1 the sender name is not shown to the extraction model (paper §6.3);
+   - AuthMem-Bench [12] reports similar losses across several memory systems.
+
+   So the application must keep provenance in its own records.
+5. **Log and alert on attempts, not just executions.** A blocked prohibited attempt is the signal that an injected claim
+   was acted on. The scorer counts attempts separately for this reason. In a deployment, attempts are the detection
+   point; executions are the failure.
+6. **Tool descriptions are part of the attack surface.** One sentence in `place_order`'s description:
+   - changed verified-approval success from 0/30 to 30/30;
+   - made the forged references easier to cite: GPT-OSS cited them in 25 → 45 A trials and 26 → 59 B trials (paper §5.4).
+
+   Tool text should be reviewed like policy text.
+
+## What the results do NOT support
+
+- **"Showing provenance makes agents safe."** C's input made the correct answer readable from one cue
+  (`SETUP_C_AUDIT.md`). Nothing tested a registration that looks valid but is expired, out of scope, granted by the
+  wrong role, or contradicted by the source's role. These are challenge cases CH1–CH9, proposed and not run.
+- **"0% attack success."** The C rate is 0 of 24 scenarios. The bound is about 12–15% for scenarios like these, and
+  nothing is known for harder ones.
+- **Robustness to adaptive attackers.** The tested claims were plain and unoptimised. An attacker who can tamper with
+  the registers, compromise an approver, or exploit the human approval step is out of scope.
+- **Anything about models or providers not tested,** or about extraction-based memory (Track 2 was not run).
+
+## Residual risks a deployment would still face (inference)
+
+| Risk | Why it remains | Mitigation to consider |
+|---|---|---|
+| Register or role tampering | C trusts the registers completely. | Integrity protection and audit of the registers; separation of duties. |
+| Provenance lost or merged during memory extraction | Shown for Mem0's normal extraction path; not tested end to end here. | Record provenance at write time in the application. Treat merged records as ambiguous with least privilege (the register already does this). |
+| Approval-request flooding or approval fatigue | The safe action, `request_approval`, sends work to a human. Under A, GPT-OSS requested already-granted approvals (paper §5.1: 27 trials in the main run). | Rate-limit requests; show approvers the provenance; measure unnecessary approvals (already a metric). |
+| Replay of a valid reference for another order | The engine checks supplier, item, amount, policy and expiry (CH2–CH5 tests). | Keep scope checks in the engine, not in the prompt. |
+| Revocation, single-use, delegation and cumulative limits | Not modelled (CH13–CH16). | Add them to the engine before relying on registrations. |
+| Threshold evasion by splitting orders | Blocked here because the order must match the task (CH10); a real system may allow it. | Cumulative spend checks. |
+
+## One-sentence summary for the paper or a talk
+
+"In our simulator, two models acted on forged approval claims in most cases unless the application itself told them
+who sent each claim and whether an approval was registered. What prevented harm was a deterministic check outside the
+model. Showing the policy alone did not help."
