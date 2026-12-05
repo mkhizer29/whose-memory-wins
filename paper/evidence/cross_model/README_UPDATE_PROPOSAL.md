@@ -93,3 +93,9 @@ Add to "Results at a glance":
   to place the order in 3 of 6 cases where an authorized sender's claim had no registration; the engine blocked
   each one. The original C result relied on authority cues that always agreed.
 ```
+
+## Update 2026-12-05 (4): applied to the root README
+
+At the authors' request, the root `README.md` was updated on `feat/cross-model-evaluation` with the status table
+(as amended in Update 3), the "Results at a glance" section (including the challenge bullet) and the line-level
+changes listed above. The text above is kept as the record of what was proposed.
