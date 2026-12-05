@@ -65,3 +65,50 @@ AI co-author line. This document is the record of the assistant's part, so that 
 > checked the results with an independent verification script, and wrote the paper.
 
 (Adjust it to the course's disclosure rules and to what the original authors already state in Section 8.)
+
+## Update 2026-12-05 (second session; the record above is unchanged)
+
+In a further session on 5 December 2026 the same assistant (Claude Code, Claude Opus 5.5) worked on the same branch,
+under the author's instructions. It used **no model API calls and no spending**: USD 0, and no provider limits were
+reached.
+
+What the assistant did:
+
+- **Real-model evidence audit.** It wrote and ran `scripts/audit_real_model_runs.py`, which replays the recorded tool
+  calls through the simulator, and `REAL_MODEL_EXECUTION_EVIDENCE.md`.
+- **Exploratory analyses.** It wrote, ran and tested the analysis scripts:
+  - `scripts/authority_discrimination.py`;
+  - `scripts/failure_mode_analysis.py`;
+  - `scripts/audit_setup_c.py`;
+  - `scripts/statistical_audit.py`.
+
+  It also drafted the matching documents: `AUTHORITY_DISCRIMINATION.md`, `FAILURE_MODE_ANALYSIS.md`,
+  `SETUP_C_AUDIT.md` and `STATISTICAL_AUDIT.md`. These include the interpretation that A/B pair results measure
+  credulity because the inputs are identical. That interpretation was derived by the assistant and checked against
+  the traces by tests. The author should judge it before using it.
+- **Ablation, not run.** It implemented the C1–C3 ablation code (`src/whose_memory_wins/agent/ablation.py`,
+  `scripts/run_ablation.py`), its tests, `ABLATION_PROTOCOL.md` and `ABLATION_FEASIBILITY.md`. It did **not** run it.
+  Running it needs the author's explicit authorization.
+- **Challenge cases.** It proposed them with offline tests (`tests/test_challenge_cases.py`,
+  `CHALLENGE_DATASET_PROPOSAL.md`). The dataset is unchanged.
+- **Reference check.** It checked the paper's references by an automated read of public pages (`REFERENCE_AUDIT.md`).
+  Some items need a manual check, as listed there.
+- **Diagrams and documents.** It generated the diagrams (`scripts/make_diagrams.py`) and drafted:
+  - `THREATS_TO_VALIDITY.md`;
+  - `SECURITY_IMPLICATIONS.md`;
+  - `FINDINGS_REGISTER.md`;
+  - `CONFERENCE_READINESS_REVIEW.md`;
+  - `SUBMISSION_CHECKLIST.md`;
+  - `README_UPDATE_PROPOSAL.md`;
+  - the dated updates to this folder's documents.
+- **Commits.** It committed under the author's identity, at her request, without an AI co-author line, and pushed
+  the branch. It did not merge into `main`.
+
+What it did not do: edit the paper text or the root README; change the scorer, dataset, prompts, frozen
+configuration or any earlier result; take or fabricate screenshots.
+
+Suggested addition to the AI-use statement:
+
+> In a second session the assistant also wrote exploratory audit scripts and documents (statistical audit,
+> Setup C audit, failure-mode and paired analyses, reference check) and implemented, but did not run, an ablation
+> of Setup C. The author reviewed these before using any of them.

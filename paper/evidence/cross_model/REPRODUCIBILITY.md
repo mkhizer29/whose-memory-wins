@@ -131,3 +131,27 @@ To compare two fixture builds (for example the CRLF and LF forms):
 ```powershell
 .venv\Scripts\python scripts\check_retrieval_equivalence.py --fixture outputs\fixtures\controlled\evaluation-83d64c3ad1-09e64a --other-fixture outputs\fixtures\controlled\evaluation-921f2ba8c1-09e64a
 ```
+
+## Update 2026-12-05: exploratory audits (offline, no API key)
+
+These scripts read only committed evidence. They make no model call.
+
+```powershell
+.venv\Scripts\python scripts\audit_real_model_runs.py        # replay recorded tool calls -> real_model_audit.json
+.venv\Scripts\python scripts\authority_discrimination.py     # paired U/V analysis -> authority_discrimination\, fig_xm7
+.venv\Scripts\python scripts\failure_mode_analysis.py        # trace facts -> failure_modes\, fig_xm8
+.venv\Scripts\python scripts\audit_setup_c.py                # Setup C input audit from recorded traces -> setup_c_audit.json
+.venv\Scripts\python scripts\statistical_audit.py            # bounds, ICC, multiplicity -> statistical_audit\ (reads failure_modes\trial_facts.csv)
+.venv\Scripts\python scripts\make_diagrams.py                # diagrams -> diagrams\
+.venv\Scripts\python scripts\run_ablation.py plan            # offline ablation plan -> ablation\plan\ (no API call)
+.venv\Scripts\python -m pytest tests\test_exploratory_analyses.py tests\test_ablation.py tests\test_challenge_cases.py tests\test_statistical_audit.py
+```
+
+Run `failure_mode_analysis.py` before `statistical_audit.py`.
+
+`run_ablation.py execute` calls the paid API. It refuses to run without all three of:
+- `--yes-real`;
+- `--user-authorized-ablation`;
+- `--confirmed-free-credit-usd` of at least 0.60.
+
+It has not been run.

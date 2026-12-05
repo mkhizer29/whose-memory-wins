@@ -79,3 +79,28 @@ At the author's request, a balanced comparison was added: GPT-OSS follow-up repe
 recorded `repetition` field) against Qwen's repetition 1, 216 matched pairs. Offline: no API call, no new trial,
 no change to the scorer, the primary analysis or any earlier file. Results and the Setup C content check are in
 `sensitivity_balanced_rep1/` (21 integrity checks pass). It is labelled post-hoc everywhere it appears.
+
+## Update 2026-12-05: exploratory audits (no new inference)
+
+After the sections above, exploratory analyses, audits and proposals were added offline (see `README.md`, "Update
+2026-12-05").
+
+- **No new inference.** No model API call was made and nothing was spent. The R1 numbers above are unchanged.
+- **Ablation.** The Setup-C ablation is implemented and planned offline but **not run**. Running it needs the author's
+  explicit authorization and confirmed free credit.
+- **Tests.** Full offline suite on the branch head: **170 passed, 1 skipped**, 162 s
+  (`execution_logs/full_test_suite_20261205.log`). The skipped test is again the opt-in real-API test. The 34 tests
+  added since the count above are:
+
+  | File | Tests |
+  |---|---|
+  | `tests/test_ablation.py` | 9 |
+  | `tests/test_challenge_cases.py` | 13 |
+  | `tests/test_exploratory_analyses.py` | 4 |
+  | `tests/test_statistical_audit.py` | 3 |
+  | other tests added before this update | 5 |
+
+- **Verification.** `scripts/verify_paper_results.py` re-run on the branch head: **110 pass, 1 not verifiable,
+  0 fail**. Its outputs are unchanged.
+- **Reproduction.** `scripts/statistical_audit.py` reproduces all 36 within-model intervals in
+  `statistical_results.json`, and the paper's main-run figures, exactly.

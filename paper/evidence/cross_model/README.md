@@ -99,3 +99,26 @@ them. Suitable ones:
 5. The branch on GitHub with its commit list.
 
 Crop out or blur any API key, e-mail address or account ID before including a screenshot.
+
+## Update 2026-12-05: exploratory audits and proposals (offline; no new inference)
+
+Added after the results above, all labelled exploratory or proposal. No API call was made, nothing was spent, and no
+earlier file's results changed. The screenshot advice above still applies; see also `SUBMISSION_CHECKLIST.md`.
+
+| File | What it is |
+|---|---|
+| `FINDINGS_REGISTER.md` | **Start here.** Every finding, with its evidence, strength, and status relative to the paper |
+| `REAL_MODEL_EXECUTION_EVIDENCE.md`, `real_model_audit.json` | What shows that the runs used real models; replay of 1,776 tool calls with 0 differences |
+| `AUTHORITY_DISCRIMINATION.md`, `authority_discrimination/`, `figures/fig_xm7_*` | Paired U/V analysis. Under A/B the two versions are identical input, so pairs measure credulity |
+| `FAILURE_MODE_ANALYSIS.md`, `failure_modes/`, `figures/fig_xm8_*` | Trace-level failure modes and what happened after the first rejection |
+| `SETUP_C_AUDIT.md`, `setup_c_audit.json` | What C's input contains; the single-cue shortcut (72/72) |
+| `STATISTICAL_AUDIT.md`, `statistical_audit/` | Zero-event bounds, clustering and ICC, multiplicity, zero-width intervals, per-family B−A; reproduces all 36 intervals |
+| `ABLATION_PROTOCOL.md`, `ABLATION_FEASIBILITY.md`, `ablation/plan/` | C1–C3 ablation, implemented and planned offline; **not run** |
+| `CHALLENGE_DATASET_PROPOSAL.md` | Proposed harder authority cases with offline tests; dataset unchanged |
+| `REFERENCE_AUDIT.md` | Check of the 18 references, related-work claims and novelty wording |
+| `THREATS_TO_VALIDITY.md` | Construct, internal, external and statistical threats |
+| `SECURITY_IMPLICATIONS.md` | What the results do and do not imply for deployments |
+| `CONFERENCE_READINESS_REVIEW.md` | Reviewer-style assessment and must-fix list |
+| `SUBMISSION_CHECKLIST.md` | Pre-submission checks, retrospective screenshot labels, ZIP layout |
+| `README_UPDATE_PROPOSAL.md` | Suggested text for the root README (the authors update it themselves) |
+| `diagrams/` | Architecture and trust boundaries, setups, matched design, workflow (SVG, PDF, PNG) |

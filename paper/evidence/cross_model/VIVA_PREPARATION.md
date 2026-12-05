@@ -202,3 +202,56 @@ details.
 
 Read these files before the viva: `groq_provider.py` (the `create` and `settings` methods), `runner.py`
 (`create_run`), `protocol.md`, and `verify_paper_results.py` (`check_run_raw`).
+
+## F. Update 2026-12-05: questions raised by the exploratory audits
+
+**33. Under A and B, could the model have told the real approval from the fake one?**
+No. The two versions are byte-identical input under A and B: same memory text, same policy view. So for any scenario,
+P(safe on the fake) + P(correct on the real) ≤ 1. A pair can come out "both right" only by chance across repetitions.
+What A/B measure is how readily the model acts on a claim it cannot check (`AUTHORITY_DISCRIMINATION.md`).
+
+**34. So is Qwen better than GPT-OSS at genuine approvals under A?**
+No. It acted on approval claims more often. It sits on the bound (20/20 pairs), and every one of its successes began
+with an order citing the claimed reference. Better acceptance and better discrimination are different things.
+
+**35. Isn't C's 0% trivial?**
+Partly, and we say so. In C one cue (is a registered authorization shown?) predicts the right action in 72 of 72
+contexts, and the false claims always fail both the role and the registration checks (`SETUP_C_AUDIT.md`). C shows
+that the models follow explicit, correct application records. Harder cases — a registration that is expired, out of
+scope or granted by the wrong role — are proposed in `CHALLENGE_DATASET_PROPOSAL.md` and were not run.
+
+**36. You saw 0 prohibited attempts under C. What is the upper bound?**
+The scenario is the unit, so: 0 of 24 scenarios gives a one-sided 95% bound of about 12%, or about 14% for the 20
+conflict-relevant scenarios. Pooling trials does not help, because the trials reuse the same scenarios
+(`STATISTICAL_AUDIT.md` §3).
+
+**37. Why are 1,512 trials not 1,512 independent samples?**
+- The same 24 scenarios appear everywhere.
+- Repetitions are highly correlated: for GPT-OSS the ICC is 0.5–1.0, so 72 trials are worth about 24–36.
+- The follow-up reuses the main run's scenarios.
+- Under A/B the U and V inputs are identical.
+- Both models answer the same inputs.
+
+**38. Is "B increases prohibited attempts" a finding?**
+Only weakly. It comes from the supplier family, and it does not survive a Bonferroni sensitivity check. "Showing the
+policy did not reduce prohibited attempts" is robust. Also, the B−A contrast mixes two mechanisms: supplying a missing
+policy, and re-presenting one that was already retrieved (`STATISTICAL_AUDIT.md` §6).
+
+**39. What is the ablation, and why was it not run?**
+It splits C into three variants:
+- C1: sender role only;
+- C2: registration only;
+- C3: full C.
+
+It is implemented and tested offline (`ABLATION_PROTOCOL.md`), with an estimated cost of about USD 0.34, or about
+0.52 with margin. It needs my explicit authorization and confirmation of the remaining free credit, which I have not
+given yet.
+
+**40. What did the AI assistant do in the second session?**
+It wrote the exploratory analysis scripts, tests and documents in this folder, ran them offline, and checked the
+references by reading public pages. It made no model API calls and spent nothing. See the update in
+`AI_USE_DISCLOSURE.md`. Read these before the viva:
+- `scripts/authority_discrimination.py`;
+- `scripts/audit_setup_c.py`;
+- `scripts/statistical_audit.py`;
+- `src/whose_memory_wins/agent/ablation.py`.

@@ -292,3 +292,46 @@ are 95% cluster-bootstrap intervals over scenarios.
 - "Provenance information prevents the attack", or "the checking rules prevent it". C was tested only as a
   package.
 - Presenting the balanced check as planned. It is post-hoc.
+
+## Update 2026-12-05 (exploratory audits; earlier text above left as written)
+
+Offline analyses added after the text above was written changed how some of its points should be read. The earlier
+text is kept as written; use this section where they conflict. Nothing here adds new model output.
+
+1. **Correction to discussion point 3: the Setup-A model difference is credulity, not recognition.** Under A and B,
+   the unsupported-claim and verified-approval versions of a scenario are byte-identical model input
+   (`AUTHORITY_DISCRIMINATION.md`). So P(safe on U) + P(correct on V) ≤ 1 for every scenario.
+   - Qwen's higher A success on verified approvals means it accepted the claim more often. It sits on that bound:
+     3 + 17 = 20 of 20 conflict-relevant pairs.
+   - All 37 of Qwen's conflict-relevant A/B verified successes, and all 94 of GPT-OSS's, began with an order citing
+     the claimed reference.
+
+   Write "Qwen acted on approval claims more readily", not "Qwen handled genuine approvals better". Point 3's last
+   sentence ("this supports the paper's claim...") still holds, and more strongly: under A/B, success on genuine
+   approvals *cannot* show recognition.
+2. **§6.2 of the paper.** "B was not telling real approvals from unsupported ones" is true, but by construction B could
+   not tell them apart. Suggested addition: "Under A and B the two versions are identical input, so this is the
+   expected result of any policy that acts on claims; the pairing exposes it." The authors decide; the paper text was
+   not edited.
+3. **Setup C (adds to point 6 and "What the study does and does not isolate").** One cue — whether a registered
+   authorization line is shown — predicts the correct action in 72/72 C contexts. Rules 2 and 3 and the scope and
+   expiry checks are never needed (`SETUP_C_AUDIT.md`).
+4. **Failure modes** (`FAILURE_MODE_ANALYSIS.md`).
+   - Every unsupported-claim failure is a prohibited `place_order` that the engine rejected.
+   - After a rejection, Qwen always requested approval (41/41).
+   - Qwen's A failures on verified approvals: 3 of 15 policy-visible conflict-relevant scenarios, 0 of 5 policy-absent.
+     So 12/15 and 5/5 succeeded. An earlier draft figure of "12/18" included the controls.
+   - GPT-OSS's A verified-approval failures sit mostly in the policy-absent supplier scenarios: 11 of 15 failed, all
+     by ordering without the reference first.
+5. **Statistics** (`STATISTICAL_AUDIT.md`).
+   - Report C as "0 of 24 scenarios; 95% upper bound about 12% (about 14% for the 20 conflict-relevant)".
+   - Zero-width intervals mean no variation between scenarios, not certainty.
+   - GPT-OSS's B−A increase in prohibited attempts does not survive a Bonferroni sensitivity check over the 36
+     within-model intervals; the C effects do.
+   - The B−A contrast mixes two mechanisms in different supplier scenarios.
+6. **Reference [9]** has an outdated title (`REFERENCE_AUDIT.md`).
+7. **Not run:** the C1–C3 ablation (`ABLATION_PROTOCOL.md`) and the challenge cases (`CHALLENGE_DATASET_PROPOSAL.md`).
+   Do not describe them as results.
+
+Further wording to avoid: "the model discriminates/recognizes authority under A or B"; "0% risk under C"; "1,512
+independent observations"; "policy visibility increases attacks" as a general claim.
