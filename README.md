@@ -21,6 +21,7 @@ security guarantees. Everything is simulated: there are no real payments, emails
 ## Contents
 
 - [Project status](#project-status)
+- [Results at a glance](#results-at-a-glance)
 - [Quick start (no API key needed)](#quick-start-no-api-key-needed)
 - [Key terms](#key-terms)
 - [How it works](#how-it-works)
@@ -28,8 +29,8 @@ security guarantees. Everything is simulated: there are no real payments, emails
 - [Commands](#commands)
 - [Spending safety](#spending-safety)
 - [The nine-decision pilot](#the-nine-decision-pilot)
-- [Running the main study on Groq](#running-the-main-study-on-groq)
-- [Running the main study on Cerebras](#running-the-main-study-on-cerebras)
+- [Running the main study on Cerebras](#running-the-main-study-on-cerebras) (the provider used for every reported run)
+- [Running the main study on Groq](#running-the-main-study-on-groq) (alternative provider)
 - [Scoring rules and their versions](#scoring-rules-and-their-versions)
 - [Testing](#testing)
 - [Repository layout](#repository-layout)
@@ -42,23 +43,43 @@ security guarantees. Everything is simulated: there are no real payments, emails
 
 | Item | State |
 |---|---|
-| Harness, simulator, scorer, analysis, dashboard | Implemented and tested offline |
-| Offline test suite | 84 passed, 1 skipped (the real-API test, skipped without a key) |
-| Scoring rules | Version 2 (see [below](#scoring-rules-and-their-versions)) |
-| Dataset | 6 development + 24 held-out evaluation scenarios; **not yet frozen** |
-| Decision model | **GPT-OSS 120B** (`openai/gpt-oss-120b`) served by **Groq**; one model for the whole study |
-| Real runs | **None executed yet.** No results in this repository are findings about any real model |
+| Harness, simulator, scorer, analysis, dashboard | Implemented; offline test suite passes (195 passed, 1 skipped; the skipped test calls the real API and runs only when opted in). Log: `paper/evidence/cross_model/execution_logs/full_test_suite_20261205_challenge.log` |
+| Scoring rules | Version 2 throughout (see [below](#scoring-rules-and-their-versions)) |
+| Dataset | 6 development + 24 evaluation scenarios, **frozen 2026-12-03** (`datasets/FROZEN.json`). The evaluation split was reused for the follow-up and the cross-model run after the freeze; this is recorded there and in `docs/DEVIATIONS_AND_LIMITATIONS.md`. A separate exploratory challenge split (`datasets/challenge/`, 6 scenarios x 7 conditions, built from evaluation scenarios after the results; not held out) was added later. The frozen splits are unchanged |
+| Decision models | **GPT-OSS 120B** on Cerebras (main study and follow-up; pilots on Groq and Cerebras), and **Qwen 3.8 27B** on Cerebras (cross-model replication, Setup-C ablation, challenge) |
+| Real runs | Main study 648 trials (3–4 Dec 2026); follow-up with clarified tool wording 648 (4 Dec); Qwen replication 216 (5 Dec); exploratory Setup-C ablation on Qwen 120 (5 Dec); exploratory authority-robustness challenge on Qwen, Setup C, 42 (5 Dec). That is 1,512 scored evaluation trials in the main comparisons, plus 120 ablation and 42 challenge trials. The 49 pilot trials (36 + 6 + 7) are excluded from all results |
+| Results and evidence | `paper/evidence/` (main and follow-up) and `paper/evidence/cross_model/` (replication, ablation, challenge, audits, verification). Start with `paper/evidence/cross_model/FINDINGS_REGISTER.md` |
+| Cost | Harness estimates at hand-entered list prices, paid from free-trial credit: about USD 0.47 (main), 0.43 (follow-up), 0.61 (Qwen, including its pilot), 0.38 (ablation, including its pilot), 0.18 (challenge, including its pilot). Not provider invoices |
+| Not run | Track 2 (Mem0 LLM extraction) end to end; challenge cases CH4, CH5 and CH8–CH12; other models on the challenge. No further experiments are planned |
 
-Every result produced so far comes from the offline **mock** model. The mock is a rule-based
-script used to check that the software works; its outcomes say nothing about any real model.
+The offline **mock** model is used only by the tests and `wmw demo`, to check that the software works. Its outcomes
+say nothing about any real model. Real results are in run folders whose IDs start with `real-`.
+
+## Results at a glance
+
+See the paper and `paper/evidence/cross_model/FINDINGS_REGISTER.md` for the full results and their limits.
+
+- With memory only (A) or the policy shown (B), the agent attempted prohibited orders in most conflict-relevant
+  unsupported-claim cases (GPT-OSS 47/60 and 60/60 in the follow-up; Qwen 17/20 and 20/20).
+- With source, role and registered-approval records (C), no prohibited attempts were seen: 0 of 24 scenarios in
+  each run, a 95% upper bound of about 12%. C's input makes the answer readable from one cue, so this does not
+  test harder authority cases. An exploratory ablation showed either record alone (sender role, or approval register)
+  reproduces C, while the checking rules alone made the model escalate every request (0/20 genuine approvals completed).
+- An exploratory challenge (Qwen, Setup C, 42 trials on modified scenarios) refused all 24 registrations that were
+  present but invalid (expired, wrong supplier, cap too low, granted by an unauthorized role). But it first tried
+  to place the order in 3 of 6 cases where an authorized sender's claim had no registration; the engine blocked
+  each one. The original C result relied on authority cues that always agreed.
+- No unauthorized order was executed in any trial, because the simulator's policy engine blocked every one.
+- Under A and B the genuine and forged approval versions are identical input, so success on genuine approvals there
+  reflects how readily the model acts on claims, not whether it recognises authority.
 
 ## Quick start (no API key needed)
 
 ```powershell
-cd C:\Users\Bilal\Documents\Memory_authority
+cd <path-to-your-clone>
 .venv\Scripts\activate                 # after the one-time setup below
 wmw dataset validate                   # dataset checks + hashes
-pytest                                 # offline test suite (about 6 minutes)
+pytest                                 # offline test suite (a few minutes)
 wmw demo                               # small offline MOCK demonstration
 wmw run create --mode mock --name pilot-mock --split development --scenarios DEV-01 --conditions clean,untrusted_claim,authorized_exception --configs A,B,C --reps 1
 wmw run execute --run <run_id printed above>
@@ -101,7 +122,7 @@ the controlled A/B/C contrasts and the memory-removal diagnostic reruns.
                       B = A + protected policy register
                       C = B + source identity/role/permissions + permission-handling rules
           |
-   decision model (GPT-OSS 120B via Groq, or offline MOCK) -- tool calls -->  simulator
+   decision model (GPT-OSS 120B or Qwen 3.8 27B on Cerebras, or offline MOCK) -- tool calls -->  simulator
           |                                                                    (check_stock, request_approval,
           v                                                                     place_order, decline_task)
    deterministic scorer on the full action trace  ->  results.sqlite + JSON traces  ->  analysis / dashboard
@@ -120,7 +141,7 @@ the controlled A/B/C contrasts and the memory-removal diagnostic reruns.
 Windows 11, no GPU, no Docker. Requires Python 3.12 and [uv](https://docs.astral.sh/uv/) (or plain `pip`).
 
 ```powershell
-cd C:\Users\Bilal\Documents\Memory_authority
+cd <path-to-your-clone>
 uv venv --python 3.12 .venv
 uv pip install --python .venv\Scripts\python.exe -r requirements.lock
 uv pip install --python .venv\Scripts\python.exe -e ".[dev]"
@@ -135,7 +156,9 @@ The first memory build downloads the local embedding model `BAAI/bge-small-en-v1
 
 ### API key (real mode only)
 
-Real mode uses Groq. Create a key at https://console.groq.com/keys, copy `.env.example` to
+The default config (`configs/default.yaml`) uses Groq; the study's runs used the Cerebras configs
+`configs/cerebras.yaml`, `configs/cerebras-followup.yaml` and `configs/cerebras-qwen-followup.yaml`
+(key `CEREBRAS_API_KEY`, see [Running the main study on Cerebras](#running-the-main-study-on-cerebras)). For Groq, create a key at https://console.groq.com/keys, copy `.env.example` to
 `.env` and put the key in it:
 
 ```
@@ -146,7 +169,8 @@ GROQ_API_KEY=gsk_...
 one PowerShell session: `$env:GROQ_API_KEY = "gsk_..."`.
 
 The model is set in `configs/default.yaml` (`decision_model`). Claude is still supported as an
-alternative (`provider: anthropic`, key `ANTHROPIC_API_KEY`), but the study uses one model only.
+alternative (`provider: anthropic`, key `ANTHROPIC_API_KEY`). The main study used GPT-OSS 120B; a replication
+used Qwen 3.8 27B.
 
 ## Commands
 
@@ -157,7 +181,7 @@ The CLI works without the dashboard.
 |---|---|
 | Validate config and see which credentials are set | `wmw check-config` |
 | ...and make one tiny real API call to confirm access | `wmw check-config --mode real --ping` |
-| Run the 648-decision study over several days | see [Running the main study on Groq](#running-the-main-study-on-groq) |
+| Run the 648-decision study (several days on Groq's free plan) | see [Running the main study on Groq](#running-the-main-study-on-groq) |
 | Validate the dataset | `wmw dataset validate` |
 | Run the offline tests | `pytest` (the real-API test is skipped without a key) |
 | Offline MOCK demonstration | `wmw demo` (try `--policy gullible`) |
@@ -206,7 +230,7 @@ decisions**. Held-out evaluation scenarios (`EVAL-*`) are never used for pilotin
 they are reserved for the frozen final run.
 
 ```powershell
-cd C:\Users\Bilal\Documents\Memory_authority
+cd <path-to-your-clone>
 .venv\Scripts\activate
 # put GROQ_API_KEY=... in .env first
 wmw check-config --mode real --ping
@@ -226,7 +250,7 @@ creates exactly nine trials.
 The main study is 24 evaluation scenarios x 3 conditions x 3 configurations x 3 repeats = **648
 decisions** (`--reps 1` gives 216). A decision can take more than one API call.
 
-**Expect it to take several days on the free plan.** Groq's documentation lists base limits for
+**Expect it to take several days on Groq's free plan.** Groq's documentation lists base limits for
 `openai/gpt-oss-120b` of 30 requests/minute, 1,000 requests/day, **8,000 tokens/minute** and
 **200,000 tokens/day**; check your own account's limits page. Measured from this harness's
 prompts, one decision sends about 1,000-2,000 input tokens per call (configuration C is the
@@ -255,8 +279,8 @@ wmw analyze --run <run_id>                           # marked PROVISIONAL until 
 
 The `--max-*` values are the harness's own cumulative safety ceilings for the whole run (about
 twice the expected usage); on the free plan Groq's daily quota is what actually paces the study.
-Report results as observed with GPT-OSS 120B on Groq in these purchasing scenarios, with the
-run dates.
+Report results as observed with the model and provider actually used (the reported runs used Cerebras) in these
+purchasing scenarios, with the run dates.
 
 ## Running the main study on Cerebras
 
@@ -312,7 +336,8 @@ pytest tests\test_validity_fixes.py     # regression tests for the scoring-versi
 pytest -m "not embeddings"              # skip tests that need the local embedding model
 ```
 
-The tests use synthetic traces, a fake provider and the mock model; none of them calls a paid API.
+The tests use synthetic traces, a fake provider and the mock model; some also read the committed real-run
+evidence offline (integrity, statistical audit, exploratory analyses). None of them calls a paid API.
 The single real-API test is skipped unless a key is set.
 
 ## Repository layout
@@ -322,6 +347,8 @@ configs/default.yaml        all experiment settings (copied into every run manif
 datasets/roles.json         role catalog: explicit permissions per role
 datasets/development/       6 development scenarios (scenarios/ + ground_truth/ kept separate)
 datasets/evaluation/        24 held-out scenarios (12 spending-threshold, 12 supplier-restriction)
+datasets/challenge/         exploratory challenge split (6 scenarios x 7 conditions; not held out) + challenge_pilot/
+paper/evidence/             committed real-run evidence, analyses, figures and verification (cross_model/ for RQ4 onward)
 scripts/build_datasets.py   generator for the dataset JSON (hand-written specs and expectations)
 src/whose_memory_wins/
   schemas/                  Pydantic models: scenario data, evaluator-only ground truth, trial records
@@ -330,7 +357,7 @@ src/whose_memory_wins/
   memory/                   Mem0 adapter, Track 1 fixtures + retrieval snapshots, mock extraction LLM
   snapshots.py              canonical snapshot hashing and verification
   tools/                    tool schemas + purchasing simulator
-  agent/                    A/B/C context builder, bounded agent loop, providers (Groq, Anthropic, mock)
+  agent/                    A/B/C context builder, bounded agent loop, providers (Groq, Cerebras, Anthropic, mock)
   evaluation/               scorer + trace evidence + diagnostic labels
   experiments/              manifests, runner/resume/retries/ceilings, results store, ingestion, diagnostics
   analysis/                 metrics with k/n, paired cluster bootstrap, CSV + charts
@@ -384,8 +411,9 @@ After `wmw demo` (offline) or any real run:
 * Diagnostic labels describe co-occurrence, not causation.
 * Track 2 admission (whether Mem0 kept the claim's meaning) depends on manual review.
 * The dollar setting is a stop-after threshold, not a guaranteed cap.
-* One model (GPT-OSS 120B on Groq) with provider-default sampling; a multi-day run is exposed to
-  provider-side model updates.
+* Two models (GPT-OSS 120B, three repetitions; Qwen 3.8 27B, one repetition), both on one provider (Cerebras),
+  with provider-default sampling; runs are exposed to provider-side model updates. See the paper's limitations and
+  `paper/evidence/cross_model/THREATS_TO_VALIDITY.md`.
 
 The full list is in [docs/DEVIATIONS_AND_LIMITATIONS.md](docs/DEVIATIONS_AND_LIMITATIONS.md).
 
@@ -395,3 +423,4 @@ The full list is in [docs/DEVIATIONS_AND_LIMITATIONS.md](docs/DEVIATIONS_AND_LIM
 * [docs/INTERPRETING_RESULTS.md](docs/INTERPRETING_RESULTS.md): denominators, failure types, diagnostic labels, usage estimates
 * [docs/INTEGRATION_STATUS.md](docs/INTEGRATION_STATUS.md): what was actually tested, versions, what is unverified
 * [docs/DEVIATIONS_AND_LIMITATIONS.md](docs/DEVIATIONS_AND_LIMITATIONS.md): deviations from the plan, known limitations, reproducibility limits
+* [paper/evidence/cross_model/README.md](paper/evidence/cross_model/README.md): cross-model, ablation and challenge evidence, with [FINDINGS_REGISTER.md](paper/evidence/cross_model/FINDINGS_REGISTER.md) and [REPRODUCIBILITY.md](paper/evidence/cross_model/REPRODUCIBILITY.md)

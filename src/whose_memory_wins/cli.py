@@ -130,7 +130,8 @@ def cmd_run_create(args) -> None:
     run_dir = create_run(cfg, name=args.name, split=args.split, experiment_kind="core",
                          snapshot_dir=fdir / "retrieval", register_path=fdir / "source_register.sqlite",
                          scenario_ids=_csv(args.scenarios), conditions=_csv(args.conditions),
-                         configs=_csv(args.configs), reps=args.reps, seed=args.seed)
+                         configs=_csv(args.configs), reps=args.reps, seed=args.seed,
+                         rep_start=args.rep_start)
     m = json.loads((run_dir / "manifest.json").read_text())
     print(f"Created run {m['run_id']} ({m['mode'].upper()}) with {m['n_trials']} planned trials at {run_dir}")
     print(f"Frozen-dataset check: {m['frozen_check']}")
@@ -291,6 +292,8 @@ def main(argv: list[str] | None = None) -> None:
     q.add_argument("--split", default="evaluation", choices=["development", "evaluation"])
     q.add_argument("--scenarios"); q.add_argument("--conditions"); q.add_argument("--configs")
     q.add_argument("--reps", type=int, default=3); q.add_argument("--seed", type=int, default=20260101)
+    q.add_argument("--rep-start", type=int, default=1,
+                   help="number of the first repetition (to add repetitions to an earlier run's design)")
     q.set_defaults(func=cmd_run_create)
     q = rsub.add_parser("execute", help="execute or resume a run (saves after every trial)")
     q.add_argument("--run", required=True)

@@ -1,0 +1,28 @@
+{
+  "fixture": "evaluation-83d64c3ad1-09e64a",
+  "note": "Why not compare snapshot hashes? Each snapshot's ``snapshot_hash`` covers Mem0's randomly generated record UUIDs and floating-point scores, so two builds of the same fixture never share a hash, even when they retrieve the same records in the same order. What matters for the experiment is what the model sees: the system prompt and the user message built from the snapshot (record texts, their order, the policy register and the source register). This script compares exactly that.",
+  "fixture_vs_fixture": {
+    "other": "evaluation-921f2ba8c1-09e64a",
+    "identical": 216,
+    "of": 216
+  },
+  "traces_real-main-20261203-183737": {
+    "traces": 666,
+    "identical_model_input": 666,
+    "examples_of_differences": []
+  },
+  "traces_real-followup1-20261204-112357": {
+    "traces": 649,
+    "identical_model_input": 649,
+    "examples_of_differences": []
+  },
+  "policy_visibility_vs_real-main-20261203-183737": {
+    "setup_A_trials": 216,
+    "mismatches": 0
+  },
+  "policy_visibility_vs_real-followup1-20261204-112357": {
+    "setup_A_trials": 216,
+    "mismatches": 0
+  },
+  "all_available_comparisons_equal": true
+}

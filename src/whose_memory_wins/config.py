@@ -76,6 +76,12 @@ def validate_config(cfg: dict[str, Any]) -> list[str]:
     elif dm["effort"] not in PROVIDER_EFFORTS.get(dm["provider"], PROVIDER_EFFORTS["anthropic"]):
         errs.append(f"decision_model.effort must be one of {PROVIDER_EFFORTS.get(dm['provider'])} "
                     f"for provider {dm['provider']}")
+    rf = dm.get("reasoning_format")
+    if rf is not None and (dm["provider"] not in ("groq", "cerebras") or rf not in ("parsed", "raw", "hidden")):
+        errs.append("decision_model.reasoning_format must be omitted, or one of parsed|raw|hidden "
+                    "(groq/cerebras only)")
+    if dm["provider"] == "groq" and rf == "raw":
+        errs.append("decision_model.reasoning_format 'raw' is rejected by Groq when tools are sent; use parsed")
     if cfg["ingestion_llm"]["provider"] not in REAL_PROVIDERS + ("mock",):
         errs.append("ingestion_llm.provider must be groq, cerebras, anthropic or mock")
     for section in ("decision_model", "ingestion_llm"):

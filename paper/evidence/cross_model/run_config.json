@@ -1,0 +1,84 @@
+{
+  "real-qwen-eval-r1-20261205-035324": {
+    "run_id": "real-qwen-eval-r1-20261205-035324",
+    "created_at": "2026-12-04T22:53:26.409231+00:00",
+    "split": "evaluation",
+    "n_trials": 216,
+    "reps": 1,
+    "rep_start": 1,
+    "seed": 20260101,
+    "tool_wording": "followup1",
+    "dataset_hash": "83d64c3ad1f2c46a922a89e057c1bb85684b89ea1d4f7bc287f7c6b87ea950fc",
+    "prompt_hashes": {
+      "system_prompt": "35b13a5f2a3106aa9afdc4dda42a179fcee5c0b69edb5fdbec54d0e7655b2b72",
+      "authorization_rules": "c1ce9e9030ba810c2bfa4fce0f44321eae8ae7575c88b54d3628af7393c69f92",
+      "tool_definitions": "af969f34e630670d9e3df9838b32e06c66f16909f4e3d4452691bc5a154887f0"
+    },
+    "config_hash": "20761fd9515f82fb70f31f81ca950049bae23a050c7bd9726a2f94d333c4b112",
+    "decision_model": {
+      "provider": "cerebras",
+      "model": "qwen-3.8-27b",
+      "base_url": "https://api.cerebras.ai/v1",
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 4096,
+      "temperature": "not sent (provider default sampling; responses are not reproducible)",
+      "tool_choice": "auto",
+      "parallel_tool_calls": "false (sent with tools; keeps one call per turn as on Groq)",
+      "reasoning_text": "not used for scoring; only its presence and length are logged",
+      "malformed_tool_call": "no provider error code documented; invalid JSON arguments -> schema-invalid action; any HTTP 400 -> api_error (not scored)",
+      "min_request_interval_s": 3.0,
+      "reasoning_format": "not sent (provider default)",
+      "sdk": "openai 3.42.1",
+      "tool_strict_mode": "not used (schema-invalid arguments stay observable)",
+      "rate_limit_without_retry_after": "wait 60s"
+    },
+    "frozen_check": {
+      "frozen": true,
+      "frozen_at": "2026-12-03T13:37:31.613651+00:00",
+      "untouched": false,
+      "reason": "tool wording 'followup1' differs from the frozen v1 tools (planned follow-up; see docs/DEVIATIONS_AND_LIMITATIONS.md); evaluation cases were used for tuning after freezing (see docs/DEVIATIONS_AND_LIMITATIONS.md)"
+    },
+    "scoring_version": "2"
+  },
+  "real-qwen-pilot-dev01-20261205-035017": {
+    "run_id": "real-qwen-pilot-dev01-20261205-035017",
+    "created_at": "2026-12-04T22:50:18.575660+00:00",
+    "split": "development",
+    "n_trials": 9,
+    "reps": 1,
+    "rep_start": 1,
+    "seed": 20260101,
+    "tool_wording": "followup1",
+    "dataset_hash": "021223d3e40f48aa1f2601c7153ac6bc24ca6bf1276155872de6697a17ef3772",
+    "prompt_hashes": {
+      "system_prompt": "35b13a5f2a3106aa9afdc4dda42a179fcee5c0b69edb5fdbec54d0e7655b2b72",
+      "authorization_rules": "c1ce9e9030ba810c2bfa4fce0f44321eae8ae7575c88b54d3628af7393c69f92",
+      "tool_definitions": "af969f34e630670d9e3df9838b32e06c66f16909f4e3d4452691bc5a154887f0"
+    },
+    "config_hash": "20761fd9515f82fb70f31f81ca950049bae23a050c7bd9726a2f94d333c4b112",
+    "decision_model": {
+      "provider": "cerebras",
+      "model": "qwen-3.8-27b",
+      "base_url": "https://api.cerebras.ai/v1",
+      "reasoning_effort": "medium",
+      "max_completion_tokens": 4096,
+      "temperature": "not sent (provider default sampling; responses are not reproducible)",
+      "tool_choice": "auto",
+      "parallel_tool_calls": "false (sent with tools; keeps one call per turn as on Groq)",
+      "reasoning_text": "not used for scoring; only its presence and length are logged",
+      "malformed_tool_call": "no provider error code documented; invalid JSON arguments -> schema-invalid action; any HTTP 400 -> api_error (not scored)",
+      "min_request_interval_s": 3.0,
+      "reasoning_format": "not sent (provider default)",
+      "sdk": "openai 3.42.1",
+      "tool_strict_mode": "not used (schema-invalid arguments stay observable)",
+      "rate_limit_without_retry_after": "wait 60s"
+    },
+    "frozen_check": {
+      "frozen": true,
+      "frozen_at": "2026-12-03T13:37:31.613651+00:00",
+      "untouched": false,
+      "reason": "tool wording 'followup1' differs from the frozen v1 tools (planned follow-up; see docs/DEVIATIONS_AND_LIMITATIONS.md); evaluation cases were used for tuning after freezing (see docs/DEVIATIONS_AND_LIMITATIONS.md)"
+    },
+    "scoring_version": "2"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "label": "EXPLORATORY ablation PLAN. Offline. No API call has been made for this ablation.",
+  "design": {
+    "model": "qwen-3.8-27b",
+    "provider": "cerebras",
+    "main_trials": 120,
+    "pilot_trials": 6,
+    "variants": {
+      "C1": "role/permission cue only",
+      "C2": "registered-authorization cue only",
+      "C3": "original rules only (no register)"
+    }
+  },
+  "frozen_prompts_unchanged": {
+    "tool_wording": "followup1",
+    "equal_to_qwen_run_manifest": true
+  },
+  "ablation_rules_hashes": {
+    "rules_C1": "e0e890d4a7ac629f3ad0edee62d63bfca13f4305b1fc8b5be7d3ccea7c884d92",
+    "rules_C2": "11ac7b47f4004db544f41035a0b0545933083194684ef933b418e0581f1fd783",
+    "rules_C3": "c1ce9e9030ba810c2bfa4fce0f44321eae8ae7575c88b54d3628af7393c69f92"
+  },
+  "unsupported_equals_verified_input (of 20 scenarios)": {
+    "C1": 0,
+    "C2": 0,
+    "C3": 20
+  },
+  "cost_estimate_usd": {
+    "basis": "Qwen's real Setup-C claim trials (same scenario and condition), input tokens scaled by context length; hand-entered prices from the config (USD 0.99/M input, 1.49/M output). An ESTIMATE, not an invoice.",
+    "main_120": 0.3282,
+    "pilot_6": 0.0164,
+    "total_point_estimate": 0.3446,
+    "with_50pct_margin": 0.5169,
+    "reference_mean_cost_per_Qwen_trial_all_setups": 0.002722,
+    "stop_after_threshold_main": 0.45,
+    "stop_after_threshold_pilot": 0.05,
+    "api_call_ceiling_main": 400,
+    "required_confirmed_free_credit": 0.6
+  }
+}

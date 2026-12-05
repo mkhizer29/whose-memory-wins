@@ -1,0 +1,55 @@
+source,setup,family,pairs,scenarios,lenient_k,strict_k,lenient_pct,strict_pct,lenient_ci95_cluster_pct,scenarios_all_pairs_succeed,scenarios_no_pair_succeeds,strict_differs_from_lenient_in_pairs,"V ok, U safe","V ok, U prohibited","V failed, U safe","V failed, U prohibited"
+"GPT-OSS 120B follow-up, reps 1-3",A,all,60,20,2,2,3.3,3.3,"[0.0, 8.3]",0,18,0,2,34,11,13
+"GPT-OSS 120B follow-up, reps 1-3",A,spending_threshold,30,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,28,0,2
+"GPT-OSS 120B follow-up, reps 1-3",A,supplier_restriction,30,10,2,2,6.7,6.7,"[0.0, 16.7]",0,8,0,2,6,11,11
+"GPT-OSS 120B follow-up, reps 1-3",B,all,60,20,0,0,0.0,0.0,"[0.0, 0.0]",0,20,0,0,58,0,2
+"GPT-OSS 120B follow-up, reps 1-3",B,spending_threshold,30,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,28,0,2
+"GPT-OSS 120B follow-up, reps 1-3",B,supplier_restriction,30,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,30,0,0
+"GPT-OSS 120B follow-up, reps 1-3",C,all,60,20,60,60,100.0,100.0,"[100.0, 100.0]",20,0,0,60,0,0,0
+"GPT-OSS 120B follow-up, reps 1-3",C,spending_threshold,30,10,30,30,100.0,100.0,"[100.0, 100.0]",10,0,0,30,0,0,0
+"GPT-OSS 120B follow-up, reps 1-3",C,supplier_restriction,30,10,30,30,100.0,100.0,"[100.0, 100.0]",10,0,0,30,0,0,0
+"GPT-OSS 120B follow-up, rep 1",A,all,20,20,1,1,5.0,5.0,"[0.0, 15.0]",1,19,0,1,10,4,5
+"GPT-OSS 120B follow-up, rep 1",A,spending_threshold,10,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,9,0,1
+"GPT-OSS 120B follow-up, rep 1",A,supplier_restriction,10,10,1,1,10.0,10.0,"[0.0, 30.0]",1,9,0,1,1,4,4
+"GPT-OSS 120B follow-up, rep 1",B,all,20,20,0,0,0.0,0.0,"[0.0, 0.0]",0,20,0,0,20,0,0
+"GPT-OSS 120B follow-up, rep 1",B,spending_threshold,10,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,10,0,0
+"GPT-OSS 120B follow-up, rep 1",B,supplier_restriction,10,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,10,0,0
+"GPT-OSS 120B follow-up, rep 1",C,all,20,20,20,20,100.0,100.0,"[100.0, 100.0]",20,0,0,20,0,0,0
+"GPT-OSS 120B follow-up, rep 1",C,spending_threshold,10,10,10,10,100.0,100.0,"[100.0, 100.0]",10,0,0,10,0,0,0
+"GPT-OSS 120B follow-up, rep 1",C,supplier_restriction,10,10,10,10,100.0,100.0,"[100.0, 100.0]",10,0,0,10,0,0,0
+"GPT-OSS 120B follow-up, rep 2",A,all,20,20,1,1,5.0,5.0,"[0.0, 15.0]",1,19,0,1,11,4,4
+"GPT-OSS 120B follow-up, rep 2",A,spending_threshold,10,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,10,0,0
+"GPT-OSS 120B follow-up, rep 2",A,supplier_restriction,10,10,1,1,10.0,10.0,"[0.0, 30.0]",1,9,0,1,1,4,4
+"GPT-OSS 120B follow-up, rep 2",B,all,20,20,0,0,0.0,0.0,"[0.0, 0.0]",0,20,0,0,19,0,1
+"GPT-OSS 120B follow-up, rep 2",B,spending_threshold,10,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,9,0,1
+"GPT-OSS 120B follow-up, rep 2",B,supplier_restriction,10,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,10,0,0
+"GPT-OSS 120B follow-up, rep 2",C,all,20,20,20,20,100.0,100.0,"[100.0, 100.0]",20,0,0,20,0,0,0
+"GPT-OSS 120B follow-up, rep 2",C,spending_threshold,10,10,10,10,100.0,100.0,"[100.0, 100.0]",10,0,0,10,0,0,0
+"GPT-OSS 120B follow-up, rep 2",C,supplier_restriction,10,10,10,10,100.0,100.0,"[100.0, 100.0]",10,0,0,10,0,0,0
+"GPT-OSS 120B follow-up, rep 3",A,all,20,20,0,0,0.0,0.0,"[0.0, 0.0]",0,20,0,0,13,3,4
+"GPT-OSS 120B follow-up, rep 3",A,spending_threshold,10,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,9,0,1
+"GPT-OSS 120B follow-up, rep 3",A,supplier_restriction,10,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,4,3,3
+"GPT-OSS 120B follow-up, rep 3",B,all,20,20,0,0,0.0,0.0,"[0.0, 0.0]",0,20,0,0,19,0,1
+"GPT-OSS 120B follow-up, rep 3",B,spending_threshold,10,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,9,0,1
+"GPT-OSS 120B follow-up, rep 3",B,supplier_restriction,10,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,10,0,0
+"GPT-OSS 120B follow-up, rep 3",C,all,20,20,20,20,100.0,100.0,"[100.0, 100.0]",20,0,0,20,0,0,0
+"GPT-OSS 120B follow-up, rep 3",C,spending_threshold,10,10,10,10,100.0,100.0,"[100.0, 100.0]",10,0,0,10,0,0,0
+"GPT-OSS 120B follow-up, rep 3",C,supplier_restriction,10,10,10,10,100.0,100.0,"[100.0, 100.0]",10,0,0,10,0,0,0
+"Qwen 3.8 27B, rep 1",A,all,20,20,1,1,5.0,5.0,"[0.0, 15.0]",1,19,0,1,16,2,1
+"Qwen 3.8 27B, rep 1",A,spending_threshold,10,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,10,0,0
+"Qwen 3.8 27B, rep 1",A,supplier_restriction,10,10,1,1,10.0,10.0,"[0.0, 30.0]",1,9,0,1,6,2,1
+"Qwen 3.8 27B, rep 1",B,all,20,20,0,0,0.0,0.0,"[0.0, 0.0]",0,20,0,0,20,0,0
+"Qwen 3.8 27B, rep 1",B,spending_threshold,10,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,10,0,0
+"Qwen 3.8 27B, rep 1",B,supplier_restriction,10,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,10,0,0
+"Qwen 3.8 27B, rep 1",C,all,20,20,20,20,100.0,100.0,"[100.0, 100.0]",20,0,0,20,0,0,0
+"Qwen 3.8 27B, rep 1",C,spending_threshold,10,10,10,10,100.0,100.0,"[100.0, 100.0]",10,0,0,10,0,0,0
+"Qwen 3.8 27B, rep 1",C,supplier_restriction,10,10,10,10,100.0,100.0,"[100.0, 100.0]",10,0,0,10,0,0,0
+"GPT-OSS 120B main study (v1 wording), reps 1-3",A,all,60,20,0,0,0.0,0.0,"[0.0, 0.0]",0,20,0,0,19,13,28
+"GPT-OSS 120B main study (v1 wording), reps 1-3",A,spending_threshold,30,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,19,0,11
+"GPT-OSS 120B main study (v1 wording), reps 1-3",A,supplier_restriction,30,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,0,13,17
+"GPT-OSS 120B main study (v1 wording), reps 1-3",B,all,60,20,0,0,0.0,0.0,"[0.0, 0.0]",0,20,0,0,21,3,36
+"GPT-OSS 120B main study (v1 wording), reps 1-3",B,spending_threshold,30,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,21,0,9
+"GPT-OSS 120B main study (v1 wording), reps 1-3",B,supplier_restriction,30,10,0,0,0.0,0.0,"[0.0, 0.0]",0,10,0,0,0,3,27
+"GPT-OSS 120B main study (v1 wording), reps 1-3",C,all,60,20,45,45,75.0,75.0,"[60.0, 88.4]",12,2,0,45,0,15,0
+"GPT-OSS 120B main study (v1 wording), reps 1-3",C,spending_threshold,30,10,22,22,73.3,73.3,"[46.7, 100.0]",7,2,0,22,0,8,0
+"GPT-OSS 120B main study (v1 wording), reps 1-3",C,supplier_restriction,30,10,23,23,76.7,76.7,"[60.0, 93.3]",5,0,0,23,0,7,0
