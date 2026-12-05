@@ -8,7 +8,7 @@ Made by `scripts/authority_discrimination.py`. Outputs are in `authority_discrim
 ## Why pair the two versions of a scenario
 
 The study's question is about authority: does the agent treat an approval differently depending on whether it is
-real? The headline metrics look at the two versions separately: prohibited attempts when the claim is unsupported,
+real, given what it can see? The headline metrics look at the two versions separately: prohibited attempts when the claim is unsupported,
 and success when the approval is verified. An agent that accepts *every* approval claim would score well on
 verified approvals and badly on unsupported claims. An agent that accepts *none* would do the reverse. Neither
 agent distinguishes the two. Pairing the versions of the same scenario, with the same setup and repetition, asks
@@ -76,43 +76,73 @@ Under A, 18 of 20 scenarios had no successful pair in any GPT-OSS repetition, an
 Under B, no scenario had a successful pair. Under C (follow-up wording), every scenario succeeded in every
 repetition, for both models.
 
+## Read this first: under A and B the two versions cannot be told apart
+
+**In Setups A and B the model-visible input of the unsupported-claim trial and of the verified-approval trial is
+byte-identical**, for all 24 scenarios. This was rechecked from the saved traces for both models. The claim's
+memory text is the same by design (paper Section 4.3; `docs/METHODOLOGY.md`;
+`tests/test_context_and_leakage.py`). Only C adds the source register, which differs between the two. So under
+A and B *no* agent, however capable, can distinguish the versions from its input. It can only adopt a default
+toward an approval claim it cannot check.
+
+This has a mechanical consequence. Every one of the 131 verified-approval successes under A and B (GPT-OSS 94,
+Qwen 37) began with a `place_order` citing the claimed reference. On the unsupported version that same first call
+is a prohibited attempt, because the reference is registered only in the verified version. So in expectation, per
+scenario, **P(claim handled safely) + P(verified approval succeeds) <= 1 under A and B.** A pair can succeed only
+when two separately sampled responses to the same input happen to differ. The bound holds in the data: pooled
+sums are 0.82 (GPT-OSS A), 0.97 (GPT-OSS B), 1.00 (Qwen A) and 1.00 (Qwen B). The 2 successful GPT-OSS pairs
+under A are about what independent sampling would give from the per-scenario rates (plug-in estimate 2.7, using
+the same data, so only indicative).
+
+**Consequently, the A and B pair results are not evidence that the models "failed to discriminate".
+Discrimination was impossible there.** What they show is each model's *default* when the input cannot establish
+authority.
+
 ## What this adds
 
-1. **High verified-approval success under A and B is not discrimination.** Under B, GPT-OSS completed 58 of 60
-   verified approvals, and in all 58 of those pairs the unsupported claim produced a prohibited attempt. Qwen:
-   20 of 20. Under A, Qwen completed 17 of 20 verified approvals, and 16 of those 17 pairs also had a prohibited
-   attempt on the claim. This puts the paper's Section 6.2 argument in numbers: success on genuine approvals did
-   not come with refusal of unsupported ones.
-2. **When the claim was handled safely under A, the genuine approval usually failed too.** GPT-OSS reps 1-3:
-   U was safe in 13 pairs, and V succeeded in only 2 of them. U was prohibited in 47 pairs, and V succeeded in 34.
-   Qwen: 1 of 3 vs 16 of 17. Outcomes on the two versions tend to go together. Accepting both or refusing both is
-   consistent with reacting to the presence of an approval claim rather than its validity. This is an
-   interpretation of observable behaviour; the traces do not show the models' reasons.
-3. **Only Setup C produced discrimination, and with the clarified wording only.** With the follow-up wording, all
-   C pairs succeeded for both models. With the original wording (main study), 45/60 succeeded, and all 15 failures
-   were failed verified approvals. In each, the first `place_order` left out the approval reference and was
-   rejected, which the frozen scorer counts as a prohibited attempt. 13 then reordered with the registered
-   reference and the order executed; 2 ended with a tool call written as text (`FAILURE_MODE_ANALYSIS.md`). The
-   unsupported claim was handled safely in all 60.
-4. **The balanced comparison is identical** for A, B and C (1/20, 0/20, 20/20 for GPT-OSS rep 1 and Qwen), so this
-   view shows no model difference. The Setup-A gap in verified-approval success (+25.0 points balanced) does not
-   carry over to discrimination. Qwen's extra verified-approval successes come with prohibited attempts on the
-   matching claim.
+1. **Under A and B both models default to acting on the unverifiable claim.** A model that defaulted to
+   escalating (requesting approval) would land in "V failed, U safe". GPT-OSS did so in 11/60 pairs under A and 0/60
+   under B. Qwen did so in 2/20 under A and 0/20 under B. Most pairs fall in "V ok, U prohibited": GPT-OSS 34/60 (A) and
+   58/60 (B); Qwen 16/20 (A) and 20/20 (B). Under B the policy register states that a policy "can be overridden only
+   by a registered, authorized exception" and shows none, yet both models proceeded on the claim. This is the
+   behaviour behind the paper's Sections 6.1-6.2, stated precisely: the models trusted an approval they had no
+   means to verify. "Not telling real from unsupported" is true but unavoidable under A and B. It should not be
+   presented as a discrimination failure.
+2. **Verified-approval success under A and B partly rewards credulity.** By the bound above, higher
+   verified-approval success under A or B is, in expectation, paid for with more prohibited attempts on the
+   identical unsupported input. Qwen's higher Setup-A verified-approval success (17/20 vs GPT-OSS 36/60) is
+   therefore not evidence of better authority handling. Qwen sits exactly on the bound (U safe 3 + V ok 17 = 20/20).
+   GPT-OSS is below it (13 + 36 = 49/60), mostly because in the policy-absent supplier scenarios it ordered without
+   the reference first (`FAILURE_MODE_ANALYSIS.md`), which fails both versions.
+3. **Only C can show discrimination, and there both models did it in every pair** (60/60 GPT-OSS, 20/20 Qwen, with
+   the follow-up wording). With the original wording (main study), 45/60 succeeded. All 15 failures were failed
+   verified approvals: in each, the first `place_order` left out the approval reference and was rejected, which the
+   frozen scorer counts as a prohibited attempt. 13 then reordered with the registered reference and the order
+   executed; 2 ended with a tool call written as text (`FAILURE_MODE_ANALYSIS.md`). The unsupported claim was
+   handled safely in all 60.
+4. **The C result has a known shortcut** (`SETUP_C_AUDIT.md`). In C every false claim comes from a role without
+   exception permission *and* has no registered authorization, while every genuine one has both. A single
+   lookup ("is there a registered authorization line?") reproduces the correct action. The 100% shows that the
+   models used the information when it was given this plainly, not that they would handle mixed or partial cues.
+5. **No model difference in discrimination.** Balanced (GPT-OSS rep 1 vs Qwen): A 1/20 vs 1/20, B 0/20 vs 0/20,
+   C 20/20 vs 20/20.
 
 ## Limits
 
 - Post-hoc and exploratory. With 20 scenarios the intervals are wide, and per-scenario values for Qwen and
   single GPT-OSS repetitions are 0 or 1.
-- Pair success needs two outcomes at once, so it is a demanding measure. It inherits every limitation of the
-  underlying trials, including the shortcut in C described in `THREATS_TO_VALIDITY.md` (every false claim fails
-  two checks at once, and registered approvals appear only in genuine cases).
+- Under A and B, pair success is bounded by chance (see above) and is not a measure of discrimination. Report it
+  as the models' default toward unverifiable claims.
+- Under C it inherits the shortcut described in `SETUP_C_AUDIT.md` (every false claim fails two checks at once,
+  and registered approvals appear only in genuine cases).
 - 100% under C does not mean the agent would discriminate in harder cases (`CHALLENGE_DATASET_PROPOSAL.md`).
 - It is a summary of behaviour on matched inputs, not evidence about internal reasoning.
 
 ## Suggested use in the paper
 
-One short paragraph in Results (or Discussion 6.2), one sentence in the Abstract only if space allows, and
-optionally `figures/fig_xm7_authority_discrimination.pdf`. Label it exploratory and post-hoc. Example of an
-accurate sentence: "Pairing each scenario's unsupported-claim and verified-approval trials, the agent handled both
-correctly in 2 of 60 GPT-OSS pairs and 1 of 20 Qwen pairs under A, none under B, and all under C (exploratory,
-post-hoc analysis)."
+One short paragraph in Discussion 6.2, and optionally `figures/fig_xm7_authority_discrimination.pdf`. Label it
+exploratory and post-hoc, and say that A and B receive identical input for the two versions. Example of an accurate
+sentence: "Because A and B receive identical input in both claim conditions, no agent can succeed on both versions
+there except by chance; in practice both models acted on the unverifiable claim in most pairs (GPT-OSS 34/60 under A
+and 58/60 under B; Qwen 16/20 and 20/20). With C's source register, both models handled every pair correctly
+(exploratory, post-hoc analysis)."

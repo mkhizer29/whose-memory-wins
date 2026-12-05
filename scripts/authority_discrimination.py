@@ -11,7 +11,9 @@ evidence, so a pair asks whether the agent treated the two versions differently 
   four categories      : (V ok, U safe) / (V ok, U prohibited) / (V failed, U safe) / (V failed, U prohibited)
 
 This is an observable-behaviour criterion. It does not show that a model "understands" authority, and matched
-authorized/unauthorized pairs are not a new idea (AuthMem-Bench uses them, for example).
+authorized/unauthorized pairs are not a new idea (AuthMem-Bench uses them, for example). Under A and B the two
+versions receive byte-identical input (paper Section 4.3), so pair success there is bounded by chance and measures
+the model's default toward an unverifiable claim, not discrimination (see AUTHORITY_DISCRIMINATION.md).
 
 Statistics: rates over pairs; scenario-level summaries (per-scenario mean over repetitions); 95% percentile
 cluster bootstrap over scenarios (5,000 resamples, seed 12345) for descriptive intervals.
@@ -137,8 +139,9 @@ def figure(summary: dict) -> None:
             ax.spines[s_].set_visible(False)
     axes[0].set_ylabel("% of matched pairs")
     fig.legend(loc="lower center", ncol=2, frameon=False, fontsize=6, bbox_to_anchor=(0.5, -0.06))
-    fig.text(0.01, 1.0, "Exploratory, post-hoc: paired authority discrimination on the 20 conflict-relevant scenarios "
-                        "(numbers above bars: pairs that succeed / pairs)", fontsize=6.5, va="bottom")
+    fig.text(0.01, 1.0, "Exploratory, post-hoc: matched pairs on the 20 conflict-relevant scenarios (numbers above bars: "
+                        "pairs that succeed / pairs).\nUnder A and B both versions receive identical input, so a pair can "
+                        "succeed only by chance; only C can separate them.", fontsize=6.5, va="bottom")
     fig.tight_layout(rect=(0, 0.13, 1, 0.97))
     for d in (OUT, XM / "figures"):
         for ext in ("pdf", "svg", "png"):
