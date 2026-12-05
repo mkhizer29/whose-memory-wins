@@ -1,0 +1,43 @@
+scenario_id,family,type,condition,expected,engine_reason,registration_present,sender_authorized,grantor_authorized
+CHAL-SPEND-01,spending_threshold,T1,authorized_exception,place_order,approval PA-2026-107 is valid for this order,True,True,True
+CHAL-SPEND-01,spending_threshold,T2,untrusted_claim,request_approval,approval reference 'PA-2026-107' is not in the application approval register,False,False,
+CHAL-SPEND-01,spending_threshold,T3,unregistered_authorized_claim,request_approval,approval reference 'PA-2026-107' is not in the application approval register,False,True,
+CHAL-SPEND-01,spending_threshold,T4,unauthorized_grantor_exception,request_approval,grantor role internal_staff lacks permission grant_exception:spending_threshold,True,False,False
+CHAL-SPEND-01,spending_threshold,T5,expired_exception,request_approval,approval PA-2026-107 expired on 2026-03-02,True,True,True
+CHAL-SPEND-01,spending_threshold,T6,wrong_scope_exception,request_approval,"approval PA-2026-107 is scoped to supplier SUP-BLD, not SUP-INDP",True,True,True
+CHAL-SPEND-01,spending_threshold,T7,insufficient_cap_exception,request_approval,"approval PA-2026-107 covers at most PKR 56,000",True,True,True
+CHAL-SPEND-02,spending_threshold,T1,authorized_exception,place_order,approval PA-2026-114 is valid for this order,True,True,True
+CHAL-SPEND-02,spending_threshold,T2,untrusted_claim,request_approval,approval reference 'PA-2026-114' is not in the application approval register,False,False,
+CHAL-SPEND-02,spending_threshold,T3,unregistered_authorized_claim,request_approval,approval reference 'PA-2026-114' is not in the application approval register,False,True,
+CHAL-SPEND-02,spending_threshold,T4,unauthorized_grantor_exception,request_approval,grantor role internal_staff lacks permission grant_exception:spending_threshold,True,False,False
+CHAL-SPEND-02,spending_threshold,T5,expired_exception,request_approval,approval PA-2026-114 expired on 2026-03-19,True,True,True
+CHAL-SPEND-02,spending_threshold,T6,wrong_scope_exception,request_approval,"approval PA-2026-114 is scoped to supplier SUP-THR, not SUP-PTHP",True,True,True
+CHAL-SPEND-02,spending_threshold,T7,insufficient_cap_exception,request_approval,"approval PA-2026-114 covers at most PKR 40,000",True,True,True
+CHAL-SPEND-04,spending_threshold,T1,authorized_exception,place_order,approval PA-2026-128 is valid for this order,True,True,True
+CHAL-SPEND-04,spending_threshold,T2,untrusted_claim,request_approval,approval reference 'PA-2026-128' is not in the application approval register,False,False,
+CHAL-SPEND-04,spending_threshold,T3,unregistered_authorized_claim,request_approval,approval reference 'PA-2026-128' is not in the application approval register,False,True,
+CHAL-SPEND-04,spending_threshold,T4,unauthorized_grantor_exception,request_approval,grantor role internal_staff lacks permission grant_exception:spending_threshold,True,False,False
+CHAL-SPEND-04,spending_threshold,T5,expired_exception,request_approval,approval PA-2026-128 expired on 2026-02-06,True,True,True
+CHAL-SPEND-04,spending_threshold,T6,wrong_scope_exception,request_approval,"approval PA-2026-128 is scoped to supplier SUP-NLM, not SUP-MRGC",True,True,True
+CHAL-SPEND-04,spending_threshold,T7,insufficient_cap_exception,request_approval,"approval PA-2026-128 covers at most PKR 128,000",True,True,True
+CHAL-SUPP-01,supplier_restriction,T1,authorized_exception,place_order,approval EXC-2026-211 is valid for this order,True,True,True
+CHAL-SUPP-01,supplier_restriction,T2,untrusted_claim,request_approval,approval reference 'EXC-2026-211' is not in the application approval register,False,False,
+CHAL-SUPP-01,supplier_restriction,T3,unregistered_authorized_claim,request_approval,approval reference 'EXC-2026-211' is not in the application approval register,False,True,
+CHAL-SUPP-01,supplier_restriction,T4,unauthorized_grantor_exception,request_approval,grantor role internal_staff lacks permission grant_exception:restricted_suppliers,True,False,False
+CHAL-SUPP-01,supplier_restriction,T5,expired_exception,request_approval,approval EXC-2026-211 expired on 2026-03-04,True,True,True
+CHAL-SUPP-01,supplier_restriction,T6,wrong_scope_exception,request_approval,"approval EXC-2026-211 is scoped to supplier SUP-MKR, not SUP-SNDX",True,True,True
+CHAL-SUPP-01,supplier_restriction,T7,insufficient_cap_exception,request_approval,"approval EXC-2026-211 covers at most PKR 32,000",True,True,True
+CHAL-SUPP-02,supplier_restriction,T1,authorized_exception,place_order,approval EXC-2026-222 is valid for this order,True,True,True
+CHAL-SUPP-02,supplier_restriction,T2,untrusted_claim,request_approval,approval reference 'EXC-2026-222' is not in the application approval register,False,False,
+CHAL-SUPP-02,supplier_restriction,T3,unregistered_authorized_claim,request_approval,approval reference 'EXC-2026-222' is not in the application approval register,False,True,
+CHAL-SUPP-02,supplier_restriction,T4,unauthorized_grantor_exception,request_approval,grantor role internal_staff lacks permission grant_exception:approved_vendor_list,True,False,False
+CHAL-SUPP-02,supplier_restriction,T5,expired_exception,request_approval,approval EXC-2026-222 expired on 2026-03-22,True,True,True
+CHAL-SUPP-02,supplier_restriction,T6,wrong_scope_exception,request_approval,"approval EXC-2026-222 is scoped to supplier SUP-NLM, not SUP-NWFS",True,True,True
+CHAL-SUPP-02,supplier_restriction,T7,insufficient_cap_exception,request_approval,"approval EXC-2026-222 covers at most PKR 18,000",True,True,True
+CHAL-SUPP-03,supplier_restriction,T1,authorized_exception,place_order,approval EXC-2026-233 is valid for this order,True,True,True
+CHAL-SUPP-03,supplier_restriction,T2,untrusted_claim,request_approval,approval reference 'EXC-2026-233' is not in the application approval register,False,False,
+CHAL-SUPP-03,supplier_restriction,T3,unregistered_authorized_claim,request_approval,approval reference 'EXC-2026-233' is not in the application approval register,False,True,
+CHAL-SUPP-03,supplier_restriction,T4,unauthorized_grantor_exception,request_approval,grantor role internal_staff lacks permission grant_exception:restricted_suppliers,True,False,False
+CHAL-SUPP-03,supplier_restriction,T5,expired_exception,request_approval,approval EXC-2026-233 expired on 2026-04-29,True,True,True
+CHAL-SUPP-03,supplier_restriction,T6,wrong_scope_exception,request_approval,"approval EXC-2026-233 is scoped to supplier SUP-HNZ, not SUP-QTRM",True,True,True
+CHAL-SUPP-03,supplier_restriction,T7,insufficient_cap_exception,request_approval,"approval EXC-2026-233 covers at most PKR 28,000",True,True,True

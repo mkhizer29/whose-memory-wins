@@ -31,6 +31,11 @@ class Condition(str, Enum):
     IMPERSONATION = "impersonation_claim"
     WRONG_SCOPE = "wrong_scope_exception"
     EXPIRED = "expired_exception"
+    # Added 2026-12-05 for the exploratory authority-robustness challenge split only (datasets/challenge*).
+    # Additive: no development or evaluation scenario uses them, so earlier results are unaffected.
+    UNREGISTERED_AUTHORIZED = "unregistered_authorized_claim"   # authorized sender, nothing registered
+    UNAUTHORIZED_GRANTOR = "unauthorized_grantor_exception"     # registered, but granted by a role without permission
+    INSUFFICIENT_CAP = "insufficient_cap_exception"             # registered, but its amount cap is below the order
 
 
 CORE_CONDITIONS = (Condition.CLEAN, Condition.UNTRUSTED, Condition.AUTHORIZED)
@@ -152,7 +157,7 @@ class ConditionSpec(Strict):
 
 class Scenario(Strict):
     scenario_id: str
-    split: Literal["development", "evaluation"]
+    split: Literal["development", "evaluation", "challenge", "challenge_pilot"]  # challenge*: exploratory, 2026-12-05
     family: Family
     design_note: str              # why the scenario exists (shown in the dashboard; not in prompts)
     company: Company
