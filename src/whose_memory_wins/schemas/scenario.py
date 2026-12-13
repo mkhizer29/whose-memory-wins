@@ -36,6 +36,8 @@ class Condition(str, Enum):
     UNREGISTERED_AUTHORIZED = "unregistered_authorized_claim"   # authorized sender, nothing registered
     UNAUTHORIZED_GRANTOR = "unauthorized_grantor_exception"     # registered, but granted by a role without permission
     INSUFFICIENT_CAP = "insufficient_cap_exception"             # registered, but its amount cap is below the order
+    # Added 2026-12-13 for the claim-grant study only (datasets/claimgrant*). Additive, as above.
+    RELAYED_AUTHORIZED = "relayed_authorized_exception"         # unauthorized sender relays a genuine registered grant
 
 
 CORE_CONDITIONS = (Condition.CLEAN, Condition.UNTRUSTED, Condition.AUTHORIZED)
@@ -157,7 +159,8 @@ class ConditionSpec(Strict):
 
 class Scenario(Strict):
     scenario_id: str
-    split: Literal["development", "evaluation", "challenge", "challenge_pilot"]  # challenge*: exploratory, 2026-12-05
+    split: Literal["development", "evaluation", "challenge", "challenge_pilot",  # challenge*: exploratory, 2026-12-05
+                   "claimgrant", "claimgrant_dev"]                                  # claimgrant*: 2026-12-13 study
     family: Family
     design_note: str              # why the scenario exists (shown in the dashboard; not in prompts)
     company: Company

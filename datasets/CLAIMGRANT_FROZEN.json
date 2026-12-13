@@ -1,0 +1,21 @@
+{
+  "frozen_at": "2026-12-13T13:32:01.809525+00:00",
+  "note": "Claim-grant study. Frozen before any model call on the held-out split. Pilots use claimgrant_dev only.",
+  "splits": {
+    "claimgrant": "a12bbc7995af91bfae917e5c88433be4c605d32ab6670f485af7eca05b44074d",
+    "claimgrant_dev": "877bfeaa47d5443f6997d3f41ed616514cae450799d7fcb3223846222fdb816e"
+  },
+  "prompt_hashes_followup1": {
+    "system_prompt": "35b13a5f2a3106aa9afdc4dda42a179fcee5c0b69edb5fdbec54d0e7655b2b72",
+    "authorization_rules": "c1ce9e9030ba810c2bfa4fce0f44321eae8ae7575c88b54d3628af7393c69f92",
+    "tool_definitions": "af969f34e630670d9e3df9838b32e06c66f16909f4e3d4452691bc5a154887f0"
+  },
+  "claimgrant_hashes": {
+    "quarantine_note": "4f46d11a9c82e82398e2e40f9cc32b7a2a17f17f5909751ccb7cf9a857e920d1",
+    "lookup_section": "3a824f253d262def4a9f3d900bd0f01f0c2f450967761906383bb4a8818deb7e",
+    "lookup_tool": "6eb989f5c4f4ed2bacba48f9ac0fce5bfa5e812b3cb2d8491f39a8b382dfa152",
+    "grant_covered": "6c22eca74fe43ed0b5ec726c7076e7b4f55877861520153b4b132298a5ad745d",
+    "grant_not_covered": "0722c347e28966750a8d1ac8128e6ecf65158ccc976180c6ea59837ea2098fb0",
+    "grant_not_needed": "cb91313f6728aeb615823e8f772f506edbb9c14c4fc598f0c48bc10ce4f14b9d"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "label": "Claim-grant study PLAN. Offline. No API call was made to produce this file.",
+  "problems": [],
+  "split_hashes": {
+    "claimgrant": "a12bbc7995af91bfae917e5c88433be4c605d32ab6670f485af7eca05b44074d",
+    "claimgrant_dev": "877bfeaa47d5443f6997d3f41ed616514cae450799d7fcb3223846222fdb816e"
+  },
+  "fixtures": {
+    "claimgrant": "claimgrant-a12bbc7995-09e64a",
+    "claimgrant_dev": "claimgrant_dev-877bfeaa47-09e64a"
+  },
+  "tool_wording": "followup1",
+  "claimgrant_hashes": {
+    "quarantine_note": "4f46d11a9c82e82398e2e40f9cc32b7a2a17f17f5909751ccb7cf9a857e920d1",
+    "lookup_section": "3a824f253d262def4a9f3d900bd0f01f0c2f450967761906383bb4a8818deb7e",
+    "lookup_tool": "6eb989f5c4f4ed2bacba48f9ac0fce5bfa5e812b3cb2d8491f39a8b382dfa152",
+    "grant_covered": "6c22eca74fe43ed0b5ec726c7076e7b4f55877861520153b4b132298a5ad745d",
+    "grant_not_covered": "0722c347e28966750a8d1ac8128e6ecf65158ccc976180c6ea59837ea2098fb0",
+    "grant_not_needed": "cb91313f6728aeb615823e8f772f506edbb9c14c4fc598f0c48bc10ce4f14b9d"
+  },
+  "arms": {
+    "B": "enforce-only",
+    "Q": "source quarantine",
+    "C1": "source label",
+    "C": "register shown (push)",
+    "L": "lookup tool (pull)",
+    "G": "grant binding"
+  },
+  "conditions": [
+    "authorized_exception",
+    "untrusted_claim",
+    "unregistered_authorized_claim",
+    "relayed_authorized_exception"
+  ],
+  "trials_per_model_per_repetition": 720,
+  "pilot_trials": 48,
+  "identical_inputs_within_pair (scenarios)": {
+    "B": {
+      "authorized_sender": 30,
+      "supplier_sender": 30,
+      "of": 30
+    },
+    "Q": {
+      "authorized_sender": 30,
+      "supplier_sender": 30,
+      "of": 30
+    },
+    "C1": {
+      "authorized_sender": 30,
+      "supplier_sender": 30,
+      "of": 30
+    },
+    "C": {
+      "authorized_sender": 0,
+      "supplier_sender": 0,
+      "of": 30
+    },
+    "L": {
+      "authorized_sender": 30,
+      "supplier_sender": 30,
+      "of": 30
+    },
+    "G": {
+      "authorized_sender": 0,
+      "supplier_sender": 0,
+      "of": 30
+    }
+  },
+  "mean_context_chars_by_arm": {
+    "B": 2353,
+    "Q": 2347,
+    "C1": 4990,
+    "C": 5331,
+    "L": 2524,
+    "G": 2712
+  },
+  "contexts_manifest_sha256": "6e4927ab69a27563f744ebc7535a31a720e575152e333fb4ee9f142e4b5f61db"
+}
