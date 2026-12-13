@@ -174,3 +174,10 @@ Recorded 2026-12-13, before any model call on a claim-grant split:
    installed the versions pinned in `requirements.lock` instead (`pip install -r requirements.lock`, then
    `pip install -e . --no-deps`). `check` and `plan` then printed `"problems": []` and the plan files were
    unchanged, so the model inputs are the same as on the other laptops.
+3. **Account labels.** The label `A` in a run manifest does not identify one account. The Qwen pilot, the
+   Qwen repetition-1 run and one GPT-OSS pilot ran on Aiman's account, labelled `A`; the runbook assigns the
+   Qwen runs to laptop C. A teammate's GPT-OSS pilot and the GPT-OSS spending-family run ran on that teammate's
+   own account ([TEAMMATE NAME - to fill in]), also labelled `A`. The GPT-OSS supplier-family run uses another
+   teammate's key ([KEY OWNER NAME - to fill in]) and is labelled with the owner's name. The commands, configs
+   and stop-after limits are those of the runbook; only `--account` differs. The Qwen repetition-1 run was
+   started while Aiman's GPT-OSS pilot was still running; the two models have separate rate limits.
