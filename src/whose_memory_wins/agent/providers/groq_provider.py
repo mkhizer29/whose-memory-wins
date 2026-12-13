@@ -131,7 +131,7 @@ class GroqProvider(DecisionProvider):
     def __init__(self, model: str, effort: str, max_tokens: int, timeout_s: float,
                  base_url: str | None = None, client: Any = None, min_request_interval_s: float = 0.0,
                  clock: Callable[[], float] = time.monotonic, sleep: Callable[[float], None] = time.sleep,
-                 reasoning_format: str | None = None):
+                 reasoning_format: str | None = None, temperature: float | None = None):
         import openai
 
         self._openai = openai
@@ -145,6 +145,9 @@ class GroqProvider(DecisionProvider):
         # Optional ``reasoning_format`` (e.g. "parsed"). Not sent when None, so GPT-OSS requests stay
         # byte-identical to the main study. Groq requires parsed/hidden for Qwen models with tools.
         self.reasoning_format = reasoning_format
+        # Optional pinned sampling temperature (``decision_model.temperature``; claim-grant follow-up, 2026-12-13).
+        # Not sent when None, so every request of every earlier run stays byte-identical.
+        self.temperature = None if temperature is None else float(temperature)
         self._clock, self._sleep = clock, sleep
         self.sdk_version = openai.__version__
 
@@ -156,7 +159,10 @@ class GroqProvider(DecisionProvider):
         """Settings recorded in the run manifest."""
         return {"provider": self.name, "model": self.model, "base_url": self.base_url,
                 "reasoning_effort": self.effort, "max_completion_tokens": self.max_tokens,
-                "temperature": "not sent (provider default sampling; responses are not reproducible)",
+                "temperature": ("not sent (provider default sampling; responses are not reproducible)"
+                                if self.temperature is None else
+                                f"{self.temperature} (pinned by decision_model.temperature; top_p and seed are not "
+                                "sent, so responses can still differ between calls)"),
                 "tool_choice": "auto", "parallel_tool_calls": "not sent (not supported for GPT-OSS on Groq)",
                 "reasoning_text": "not used for scoring; only its presence and length are logged",
                 "malformed_tool_call": "Groq 400 tool_use_failed -> stop reason invalid_tool_call -> invalid_output",
@@ -181,6 +187,8 @@ class GroqProvider(DecisionProvider):
                                   "max_completion_tokens": self.max_tokens, "reasoning_effort": self.effort}
         if self.reasoning_format is not None:
             params["reasoning_format"] = self.reasoning_format
+        if self.temperature is not None:
+            params["temperature"] = self.temperature
         if tools:
             params["tools"] = to_openai_tools(tools)
             params["tool_choice"] = "auto"

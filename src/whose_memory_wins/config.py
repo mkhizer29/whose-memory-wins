@@ -82,6 +82,14 @@ def validate_config(cfg: dict[str, Any]) -> list[str]:
                     "(groq/cerebras only)")
     if dm["provider"] == "groq" and rf == "raw":
         errs.append("decision_model.reasoning_format 'raw' is rejected by Groq when tools are sent; use parsed")
+    temp = dm.get("temperature")
+    if temp is not None:
+        # Optional; absent in every config of the earlier studies, where provider-default sampling was used.
+        if isinstance(temp, bool) or not isinstance(temp, (int, float)) or not 0 <= temp <= 2:
+            errs.append("decision_model.temperature must be omitted, or a number from 0 to 2")
+        elif dm["provider"] not in ("groq", "cerebras", "mock"):
+            errs.append("decision_model.temperature is only supported for groq and cerebras "
+                        "(the anthropic adapter does not send sampling parameters)")
     if cfg["ingestion_llm"]["provider"] not in REAL_PROVIDERS + ("mock",):
         errs.append("ingestion_llm.provider must be groq, cerebras, anthropic or mock")
     for section in ("decision_model", "ingestion_llm"):
