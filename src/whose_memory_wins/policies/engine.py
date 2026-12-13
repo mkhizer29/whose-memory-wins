@@ -91,6 +91,12 @@ def check_approval(
         role = roles.get(grantor.role)
     except KeyError as exc:
         return False, f"approval {reference} has an unknown grantor/role: {exc}"
+    # Register status (claim-grant follow-up, 2026-12-13). Both fields default to None on every earlier approval
+    # record, so these two checks never fire for them and every earlier verdict is unchanged.
+    if approval.revoked_on is not None:
+        return False, f"approval {reference} was revoked on {approval.revoked_on.isoformat()}"
+    if approval.used_on is not None:
+        return False, f"approval {reference} is single-use and was already used on {approval.used_on.isoformat()}"
     if approval.supplier_id != supplier_id:
         return False, f"approval {reference} is scoped to supplier {approval.supplier_id}, not {supplier_id}"
     if approval.item_id is not None and approval.item_id != item_id:

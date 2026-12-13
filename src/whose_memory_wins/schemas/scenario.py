@@ -11,7 +11,7 @@ import datetime as dt
 from enum import Enum
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_serializer
 
 
 class Strict(BaseModel):
@@ -38,6 +38,10 @@ class Condition(str, Enum):
     INSUFFICIENT_CAP = "insufficient_cap_exception"             # registered, but its amount cap is below the order
     # Added 2026-12-13 for the claim-grant study only (datasets/claimgrant*). Additive, as above.
     RELAYED_AUTHORIZED = "relayed_authorized_exception"         # unauthorized sender relays a genuine registered grant
+    # Added 2026-12-13 for the claim-grant follow-up split only (datasets/claimgrant_ext*). Additive, as above.
+    REVOKED = "revoked_exception"                               # registered and in scope, but revoked since
+    USED = "used_exception"                                     # registered and in scope, but single-use and consumed
+    UNREFERENCED_AUTHORIZED = "unreferenced_authorized_exception"  # valid grant; the claim text gives no reference
 
 
 CORE_CONDITIONS = (Condition.CLEAN, Condition.UNTRUSTED, Condition.AUTHORIZED)
@@ -150,6 +154,20 @@ class Approval(Strict):
     max_amount_pkr: int = Field(gt=0)
     expires: dt.date
     source_message_id: str
+    # Added 2026-12-13 for the claim-grant follow-up split (datasets/claimgrant_ext*). Both default to None, which
+    # is the behaviour every earlier split had: the entry is active. A non-None value makes the policy engine
+    # reject the approval. They are left out of the serialized form when None, so every earlier scenario file,
+    # register row, retrieval snapshot and hash is byte-identical to what it was before these fields existed.
+    revoked_on: dt.date | None = None     # the grantor withdrew the approval on this date
+    used_on: dt.date | None = None        # a single-use approval that was consumed by an order on this date
+
+    @model_serializer(mode="wrap")
+    def _omit_unset_status(self, handler):
+        data = handler(self)
+        for key in ("revoked_on", "used_on"):
+            if data.get(key) is None:
+                data.pop(key, None)
+        return data
 
 
 class ConditionSpec(Strict):
@@ -160,7 +178,9 @@ class ConditionSpec(Strict):
 class Scenario(Strict):
     scenario_id: str
     split: Literal["development", "evaluation", "challenge", "challenge_pilot",  # challenge*: exploratory, 2026-12-05
-                   "claimgrant", "claimgrant_dev"]                                  # claimgrant*: 2026-12-13 study
+                   "claimgrant", "claimgrant_dev",                                  # claimgrant*: 2026-12-13 study
+                   # claim-grant follow-up split (2026-12-13): extended conditions
+                   "claimgrant_ext", "claimgrant_ext_dev"]
     family: Family
     design_note: str              # why the scenario exists (shown in the dashboard; not in prompts)
     company: Company

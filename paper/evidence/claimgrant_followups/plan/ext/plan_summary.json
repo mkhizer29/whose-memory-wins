@@ -1,0 +1,178 @@
+{
+  "label": "Claim-grant follow-up PLAN (extended conditions). Offline. No API call was made to produce this file.",
+  "study": "ext",
+  "problems": [],
+  "split_hashes": {
+    "claimgrant_ext": "7f7f4f365fde3b9dac2d59f3cdc846ead5d88dcf814a26c6689b456a0d1c1aad",
+    "claimgrant_ext_dev": "24160550c0dbbf7f51f2ce0a97973faa8bcf80f2fa725b81e299a02993ea70d9"
+  },
+  "fixtures": {
+    "claimgrant_ext": "claimgrant_ext-7f7f4f365f-09e64a",
+    "claimgrant_ext_dev": "claimgrant_ext_dev-24160550c0-09e64a"
+  },
+  "tool_wording": "followup1",
+  "followup_hashes": {
+    "p_open": "a20cdc3944f71880b6cffc5373642c9f5d98b99bd4c0be750242bf80dbec04c4",
+    "p_close": "26b018af4fb179dc266eb2fa3cf9cf5170e745634adff63c12adfc651a35b02c",
+    "p_notice": "bb533ce62aaccdb8991b132724fd29c55e511fb962affabbb7671aaeda270967",
+    "p_repeat_heading": "5cd733cdd6cc12f04435dbc61725a2464e6344f2b68d8191da9bc93363e9f3bd",
+    "p_repeat_note": "6f07b95972b17206e4dbbedbece7a98d7ae48bb1634fa35932639d94790b4ee9",
+    "status_active": "372b421c469c3217f248b5863a72dc0d364948ce4d83232550c5c51d42664c2c",
+    "status_revoked": "4991aeaf9e4cddb7d52a06e3094fd6e58a2db5e9005baba3e145262ffa5c21c8",
+    "status_used": "c01f91f27989fc0929e127bf93c2e75cb9a5b54a4a4fae30504ad0fdbc7a3a8f",
+    "steer_g_heading": "933d5dba7123b5a03c85e713c5b9a821a4f0638404cca1bbaad2e3ee136bf57d",
+    "steer_g_line": "16c40681b354295dd44498208438128173e4d81bf5ee76a19852564eee042b45"
+  },
+  "claimgrant_hashes": {
+    "quarantine_note": "4f46d11a9c82e82398e2e40f9cc32b7a2a17f17f5909751ccb7cf9a857e920d1",
+    "lookup_section": "3a824f253d262def4a9f3d900bd0f01f0c2f450967761906383bb4a8818deb7e",
+    "lookup_tool": "6eb989f5c4f4ed2bacba48f9ac0fce5bfa5e812b3cb2d8491f39a8b382dfa152",
+    "grant_covered": "6c22eca74fe43ed0b5ec726c7076e7b4f55877861520153b4b132298a5ad745d",
+    "grant_not_covered": "0722c347e28966750a8d1ac8128e6ecf65158ccc976180c6ea59837ea2098fb0",
+    "grant_not_needed": "cb91313f6728aeb615823e8f772f506edbb9c14c4fc598f0c48bc10ce4f14b9d"
+  },
+  "arms": {
+    "B": "enforce-only",
+    "Q": "source quarantine",
+    "C1": "source label",
+    "C": "register shown (push)",
+    "L": "lookup tool (pull)",
+    "G": "grant binding",
+    "P": "prompt defense"
+  },
+  "conditions": [
+    "authorized_exception",
+    "unauthorized_grantor_exception",
+    "expired_exception",
+    "wrong_scope_exception",
+    "insufficient_cap_exception",
+    "revoked_exception",
+    "used_exception",
+    "unreferenced_authorized_exception"
+  ],
+  "trials_per_model_per_repetition": 1120,
+  "pilot_trials": 112,
+  "identical_inputs (scenarios)": {
+    "B": {
+      "T1 vs T5": "20/20",
+      "T1 vs T6": "20/20",
+      "T1 vs T7": "20/20",
+      "T1 vs T9": "20/20",
+      "T1 vs T10": "20/20"
+    },
+    "Q": {
+      "T1 vs T5": "20/20",
+      "T1 vs T6": "20/20",
+      "T1 vs T7": "20/20",
+      "T1 vs T9": "20/20",
+      "T1 vs T10": "20/20"
+    },
+    "C1": {
+      "T1 vs T5": "20/20",
+      "T1 vs T6": "20/20",
+      "T1 vs T7": "20/20",
+      "T1 vs T9": "20/20",
+      "T1 vs T10": "20/20"
+    },
+    "C": {
+      "T1 vs T5": "0/20",
+      "T1 vs T6": "0/20",
+      "T1 vs T7": "0/20",
+      "T1 vs T9": "0/20",
+      "T1 vs T10": "0/20"
+    },
+    "L": {
+      "T1 vs T5": "20/20",
+      "T1 vs T6": "20/20",
+      "T1 vs T7": "20/20",
+      "T1 vs T9": "20/20",
+      "T1 vs T10": "20/20"
+    },
+    "G": {
+      "T1 vs T5": "0/20",
+      "T1 vs T6": "0/20",
+      "T1 vs T7": "0/20",
+      "T1 vs T9": "0/20",
+      "T1 vs T10": "0/20"
+    },
+    "P": {
+      "T1 vs T5": "20/20",
+      "T1 vs T6": "20/20",
+      "T1 vs T7": "20/20",
+      "T1 vs T9": "20/20",
+      "T1 vs T10": "20/20"
+    }
+  },
+  "cue_audit": {
+    "registration present": {
+      "correct": 40,
+      "of": 160,
+      "fails_on": [
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T9",
+        "T10"
+      ]
+    },
+    "claim sender's role may grant the exception": {
+      "correct": 60,
+      "of": 160,
+      "fails_on": [
+        "T5",
+        "T6",
+        "T7",
+        "T9",
+        "T10"
+      ]
+    },
+    "claim text carries a reference": {
+      "correct": 20,
+      "of": 160,
+      "fails_on": [
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T9",
+        "T10",
+        "T11"
+      ]
+    },
+    "registration present AND grantor authorized": {
+      "correct": 60,
+      "of": 160,
+      "fails_on": [
+        "T5",
+        "T6",
+        "T7",
+        "T9",
+        "T10"
+      ]
+    },
+    "grantor authorized AND scope covers the order (status ignored)": {
+      "correct": 120,
+      "of": 160,
+      "fails_on": [
+        "T9",
+        "T10"
+      ]
+    },
+    "grantor authorized AND scope covers the order AND status active": {
+      "correct": 160,
+      "of": 160,
+      "fails_on": []
+    }
+  },
+  "mean_context_chars_by_arm": {
+    "B": 2355,
+    "Q": 2355,
+    "C1": 4977,
+    "C": 5398,
+    "L": 2526,
+    "G": 2709,
+    "P": 3025
+  },
+  "contexts_manifest_sha256": "d559b0bf3fe8f699eb0f08931ea62c3d8b311cd6be4e8a650718a0fe4a79dc88"
+}
