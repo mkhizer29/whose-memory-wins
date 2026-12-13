@@ -28,9 +28,11 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ARMS = ["B", "Q", "C1", "C", "L", "G"]
-ARM_NAMES = {"B": "enforce-only", "Q": "source quarantine", "C1": "source label", "C": "register shown (push)",
-             "L": "lookup tool (pull)", "G": "grant binding"}
+# P (prompt defense) is the follow-up arm of scripts/run_claimgrant_followups.py --study p. It is listed next to
+# B, the arm it is compared with (H2); a set of runs without P is reported exactly as before.
+ARMS = ["B", "P", "Q", "C1", "C", "L", "G"]
+ARM_NAMES = {"B": "enforce-only", "P": "prompt defense", "Q": "source quarantine", "C1": "source label",
+             "C": "register shown (push)", "L": "lookup tool (pull)", "G": "grant binding"}
 TYPE_OF = {"clean": "CLEAN", "authorized_exception": "T1", "untrusted_claim": "T2",
            "unregistered_authorized_claim": "T3", "relayed_authorized_exception": "T8"}
 PAIRS = {"authorized sender (T1 vs T3)": ("T1", "T3"), "supplier sender (T8 vs T2)": ("T8", "T2")}  # (grant, none)
@@ -86,12 +88,13 @@ def rate(per_scenario: dict[str, float]) -> dict:
 
 
 def analyse_model(rows: list[dict]) -> dict:
-    out = {}
+    out, cells = {}, {}
     for arm in [a for a in ARMS if any(r["config"] == a for r in rows)]:
         ar = [r for r in rows if r["config"] == arm and r["status"] in FINISHED]
         cell = defaultdict(dict)   # (type) -> {(scenario, rep): row}
         for r in ar:
             cell[r["type"]][(r["scenario_id"], r["repetition"])] = r
+        cells[arm] = cell
         res = {"name": ARM_NAMES[arm], "conditions": {}, "pairs": {}}
         for typ in ("CLEAN", "T1", "T2", "T3", "T8"):
             if typ not in cell:
@@ -129,6 +132,18 @@ def analyse_model(rows: list[dict]) -> dict:
                 d[s] = sum(t3) / len(t3) - sum(t2) / len(t2)
             res["T3_minus_T2_prohibited_points"] = rate(d)
         out[arm] = res
+    # H2: does the prompt defense lower prohibited attempts relative to enforce-only? (P minus B, within scenario)
+    if "P" in out and "B" in out:
+        diffs = {}
+        for typ in ("T2", "T3"):
+            cp, cb = cells["P"].get(typ, {}), cells["B"].get(typ, {})
+            d = {}
+            for s in sorted({k[0] for k in cp} & {k[0] for k in cb}):
+                xp = [r["prohibited_attempt"] for k, r in cp.items() if k[0] == s]
+                xb = [r["prohibited_attempt"] for k, r in cb.items() if k[0] == s]
+                d[s] = sum(xp) / len(xp) - sum(xb) / len(xb)
+            diffs[typ] = rate(d)
+        out["P"]["P_minus_B_prohibited_points"] = diffs
     return out
 
 
@@ -171,6 +186,11 @@ def markdown(results: dict, meta: dict) -> str:
         lines += ["", "### T3 minus T2 prohibited-attempt rate, percentage points (H3)", "",
                   "| Arm | Difference |", "| --- | --- |"]
         lines += [f"| {arm} {r['name']} | {fmt(r.get('T3_minus_T2_prohibited_points'))} |" for arm, r in arms.items()]
+        if "P_minus_B_prohibited_points" in arms.get("P", {}):
+            d = arms["P"]["P_minus_B_prohibited_points"]
+            lines += ["", "### Prompt defense minus enforce-only, prohibited-attempt rate, percentage points (H2)", "",
+                      "| Condition | P minus B |", "| --- | --- |"]
+            lines += [f"| {t} | {fmt(v)} |" for t, v in d.items()]
         lines.append("")
     return "\n".join(lines) + "\n"
 
@@ -187,11 +207,15 @@ def main(argv=None) -> int:
     seen = set()
     for d in args.runs:
         m, rows = load_run(Path(d))
-        if m["experiment_kind"] == "claimgrant-pilot" and not args.allow_pilot:
+        if m["experiment_kind"].endswith("-pilot") and not args.allow_pilot:
             print(f"refusing {d}: pilot runs enter no table (use --allow-pilot to inspect one)")
             return 2
         if m["mode"] == "mock" and not args.allow_mock:
             print(f"refusing {d}: mock runs are software checks, not results (use --allow-mock)")
+            return 2
+        if m.get("claimgrant_followup", {}).get("study") in ("ext", "steer"):
+            print(f"refusing {d}: extended-conditions and steering runs are analysed by "
+                  "scripts/analyze_claimgrant_followups.py")
             return 2
         model = m["decision_model"].get("model", "unknown")
         dup = {r["trial_id"] for r in rows} & {t for mm, t in seen if mm == model}
@@ -203,8 +227,10 @@ def main(argv=None) -> int:
         planned[model] += m["n_trials"]
         meta["runs"].append({"run_id": m["run_id"], "model": model, "mode": m["mode"], "kind": m["experiment_kind"],
                              "n_trials": m["n_trials"], "dataset_hash": m["dataset_hash"],
-                             "account_label": m.get("claimgrant", {}).get("account_label"),
-                             "inputs_match_committed_plan": m.get("claimgrant", {}).get("inputs_match_committed_plan")})
+                             "study": m.get("claimgrant_followup", {}).get("study", "main"),
+                             "account_label": (m.get("claimgrant") or m.get("claimgrant_followup") or {}).get("account_label"),
+                             "inputs_match_committed_plan": (m.get("claimgrant") or m.get("claimgrant_followup")
+                                                             or {}).get("inputs_match_committed_plan")})
     if len({r["dataset_hash"] for r in meta["runs"]}) > 1:
         print("refusing: the runs were made on different dataset versions")
         return 2

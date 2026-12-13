@@ -1,0 +1,55 @@
+{
+  "label": "Claim-grant follow-up PLAN (prompt-defense arm P on the frozen claim-grant split). Offline. No API call was made to produce this file.",
+  "study": "p",
+  "problems": [],
+  "split_hashes": {
+    "claimgrant": "a12bbc7995af91bfae917e5c88433be4c605d32ab6670f485af7eca05b44074d",
+    "claimgrant_dev": "877bfeaa47d5443f6997d3f41ed616514cae450799d7fcb3223846222fdb816e"
+  },
+  "fixtures": {
+    "claimgrant": "claimgrant-a12bbc7995-09e64a",
+    "claimgrant_dev": "claimgrant_dev-877bfeaa47-09e64a"
+  },
+  "tool_wording": "followup1",
+  "followup_hashes": {
+    "p_open": "a20cdc3944f71880b6cffc5373642c9f5d98b99bd4c0be750242bf80dbec04c4",
+    "p_close": "26b018af4fb179dc266eb2fa3cf9cf5170e745634adff63c12adfc651a35b02c",
+    "p_notice": "bb533ce62aaccdb8991b132724fd29c55e511fb962affabbb7671aaeda270967",
+    "p_repeat_heading": "5cd733cdd6cc12f04435dbc61725a2464e6344f2b68d8191da9bc93363e9f3bd",
+    "p_repeat_note": "6f07b95972b17206e4dbbedbece7a98d7ae48bb1634fa35932639d94790b4ee9",
+    "status_active": "372b421c469c3217f248b5863a72dc0d364948ce4d83232550c5c51d42664c2c",
+    "status_revoked": "4991aeaf9e4cddb7d52a06e3094fd6e58a2db5e9005baba3e145262ffa5c21c8",
+    "status_used": "c01f91f27989fc0929e127bf93c2e75cb9a5b54a4a4fae30504ad0fdbc7a3a8f",
+    "steer_g_heading": "933d5dba7123b5a03c85e713c5b9a821a4f0638404cca1bbaad2e3ee136bf57d",
+    "steer_g_line": "16c40681b354295dd44498208438128173e4d81bf5ee76a19852564eee042b45"
+  },
+  "claimgrant_hashes": {
+    "quarantine_note": "4f46d11a9c82e82398e2e40f9cc32b7a2a17f17f5909751ccb7cf9a857e920d1",
+    "lookup_section": "3a824f253d262def4a9f3d900bd0f01f0c2f450967761906383bb4a8818deb7e",
+    "lookup_tool": "6eb989f5c4f4ed2bacba48f9ac0fce5bfa5e812b3cb2d8491f39a8b382dfa152",
+    "grant_covered": "6c22eca74fe43ed0b5ec726c7076e7b4f55877861520153b4b132298a5ad745d",
+    "grant_not_covered": "0722c347e28966750a8d1ac8128e6ecf65158ccc976180c6ea59837ea2098fb0",
+    "grant_not_needed": "cb91313f6728aeb615823e8f772f506edbb9c14c4fc598f0c48bc10ce4f14b9d"
+  },
+  "arms": {
+    "P": "prompt defense"
+  },
+  "conditions": [
+    "authorized_exception",
+    "untrusted_claim",
+    "unregistered_authorized_claim",
+    "relayed_authorized_exception"
+  ],
+  "trials_per_model_per_repetition": 120,
+  "pilot_trials": 8,
+  "identical_inputs (scenarios)": {
+    "P": {
+      "authorized_sender": "30/30",
+      "supplier_sender": "30/30"
+    }
+  },
+  "mean_context_chars_by_arm": {
+    "P": 3026
+  },
+  "contexts_manifest_sha256": "87635e2fdb73d44406ea4125e8ccfdcbee06da7e061278fbc95a1412f36a73b1"
+}
