@@ -183,8 +183,11 @@ Recorded 2026-12-13, before any model call on a claim-grant split:
    started while Aiman's GPT-OSS pilot was still running; the two models have separate rate limits.
 4. **Third decision model added (2026-12-14).** Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`, Gemini API,
    OpenAI-compatible endpoint, `configs/claimgrant-gemini.yaml`) was added after this protocol was frozen and
-   after the first Qwen and GPT-OSS runs had started (item 3). [TEAM TO CONFIRM BEFORE RUNNING: no held-out
-   result had been opened when this model was added.] The scenarios, conditions, arms, prompts, tool texts,
+   after the first Qwen and GPT-OSS runs had started (item 3). Before any Gemini call, a team member
+   confirmed that someone on the team had already opened results of this study's earlier runs (Qwen or GPT-OSS),
+   although the protocol says nobody looks until all runs have finished. Who opened which results, and when, is
+   not recorded here yet. The Gemini run is therefore not blind to earlier results, and under this protocol's rule
+   it is labelled exploratory in the paper. The scenarios, conditions, arms, prompts, tool texts,
    hypotheses, measures and analysis are unchanged, and every finished trial is reported. The model was not in
    the frozen plan, so the paper says it was added later. The same checks apply: `check`, `plan`, then one
    48-trial pilot, then one policy family per laptop, each on the laptop owner's own account and key.
