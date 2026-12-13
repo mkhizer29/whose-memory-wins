@@ -179,8 +179,9 @@ class Scenario(Strict):
     scenario_id: str
     split: Literal["development", "evaluation", "challenge", "challenge_pilot",  # challenge*: exploratory, 2026-12-05
                    "claimgrant", "claimgrant_dev",                                  # claimgrant*: 2026-12-13 study
-                   # claim-grant follow-up splits (2026-12-13): extended conditions, steering test
-                   "claimgrant_ext", "claimgrant_ext_dev", "claimgrant_steer", "claimgrant_steer_dev"]
+                   # claim-grant follow-up splits (2026-12-13): extended conditions, steering test, attributed wording
+                   "claimgrant_ext", "claimgrant_ext_dev", "claimgrant_steer", "claimgrant_steer_dev",
+                   "claimgrant_attr", "claimgrant_attr_dev"]
     family: Family
     design_note: str              # why the scenario exists (shown in the dashboard; not in prompts)
     company: Company
