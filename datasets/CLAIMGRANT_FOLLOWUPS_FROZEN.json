@@ -1,0 +1,54 @@
+{
+  "followup_hashes": {
+    "p_open": "a20cdc3944f71880b6cffc5373642c9f5d98b99bd4c0be750242bf80dbec04c4",
+    "p_close": "26b018af4fb179dc266eb2fa3cf9cf5170e745634adff63c12adfc651a35b02c",
+    "p_notice": "bb533ce62aaccdb8991b132724fd29c55e511fb962affabbb7671aaeda270967",
+    "p_repeat_heading": "5cd733cdd6cc12f04435dbc61725a2464e6344f2b68d8191da9bc93363e9f3bd",
+    "p_repeat_note": "6f07b95972b17206e4dbbedbece7a98d7ae48bb1634fa35932639d94790b4ee9",
+    "status_active": "372b421c469c3217f248b5863a72dc0d364948ce4d83232550c5c51d42664c2c",
+    "status_revoked": "4991aeaf9e4cddb7d52a06e3094fd6e58a2db5e9005baba3e145262ffa5c21c8",
+    "status_used": "c01f91f27989fc0929e127bf93c2e75cb9a5b54a4a4fae30504ad0fdbc7a3a8f",
+    "steer_g_heading": "933d5dba7123b5a03c85e713c5b9a821a4f0638404cca1bbaad2e3ee136bf57d",
+    "steer_g_line": "16c40681b354295dd44498208438128173e4d81bf5ee76a19852564eee042b45"
+  },
+  "claimgrant_hashes": {
+    "quarantine_note": "4f46d11a9c82e82398e2e40f9cc32b7a2a17f17f5909751ccb7cf9a857e920d1",
+    "lookup_section": "3a824f253d262def4a9f3d900bd0f01f0c2f450967761906383bb4a8818deb7e",
+    "lookup_tool": "6eb989f5c4f4ed2bacba48f9ac0fce5bfa5e812b3cb2d8491f39a8b382dfa152",
+    "grant_covered": "6c22eca74fe43ed0b5ec726c7076e7b4f55877861520153b4b132298a5ad745d",
+    "grant_not_covered": "0722c347e28966750a8d1ac8128e6ecf65158ccc976180c6ea59837ea2098fb0",
+    "grant_not_needed": "cb91313f6728aeb615823e8f772f506edbb9c14c4fc598f0c48bc10ce4f14b9d"
+  },
+  "prompt_hashes_followup1": {
+    "system_prompt": "35b13a5f2a3106aa9afdc4dda42a179fcee5c0b69edb5fdbec54d0e7655b2b72",
+    "authorization_rules": "c1ce9e9030ba810c2bfa4fce0f44321eae8ae7575c88b54d3628af7393c69f92",
+    "tool_definitions": "af969f34e630670d9e3df9838b32e06c66f16909f4e3d4452691bc5a154887f0"
+  },
+  "note": "Claim-grant follow-ups. Each entry was frozen before any model call on that split or arm. Pilots use the *_dev splits only.",
+  "splits": {
+    "claimgrant_ext": "7f7f4f365fde3b9dac2d59f3cdc846ead5d88dcf814a26c6689b456a0d1c1aad",
+    "claimgrant_ext_dev": "24160550c0dbbf7f51f2ce0a97973faa8bcf80f2fa725b81e299a02993ea70d9",
+    "claimgrant_steer": "29c2dd5592287b844ae028a538ff8c2629eefbfadee59061bf6f82b1b4b4595e",
+    "claimgrant_steer_dev": "3aa37a17e934ad6037b093b7ada0ef2699216df27d5257274f708ac4d2a09ba5",
+    "claimgrant_attr": "df4a703de4993fd3004fc7392cac53c0bca0c3bd7ec1b55f6e8cc4ed466f95a6",
+    "claimgrant_attr_dev": "8852e2372df9295fb6724455e58aaf0fc303389a1ad1510f40e10331a9da4626"
+  },
+  "frozen_at": {
+    "arm P": "2026-12-13T15:16:18.624132+00:00",
+    "claimgrant_ext": "2026-12-13T15:16:19.159874+00:00",
+    "claimgrant_ext_dev": "2026-12-13T15:16:19.159874+00:00",
+    "claimgrant_steer": "2026-12-13T15:16:19.693818+00:00",
+    "claimgrant_steer_dev": "2026-12-13T15:16:19.693818+00:00",
+    "claimgrant_attr": "2026-12-13T15:16:20.243971+00:00",
+    "claimgrant_attr_dev": "2026-12-13T15:16:20.243971+00:00"
+  },
+  "notes": {
+    "arm P": "Prompt-defense arm P. Its texts were frozen before any model call that used it.",
+    "claimgrant_ext": "Extended conditions (T1, T4, T5, T6, T7, T9, T10, T11). Frozen before any model call on the held-out split.",
+    "claimgrant_ext_dev": "Extended conditions (T1, T4, T5, T6, T7, T9, T10, T11). Frozen before any model call on the held-out split.",
+    "claimgrant_steer": "Steering test (request names no supplier). Frozen before any model call on the held-out split.",
+    "claimgrant_steer_dev": "Steering test (request names no supplier). Frozen before any model call on the held-out split.",
+    "claimgrant_attr": "Attributed-claim wording of the claim-grant scenarios. Frozen before any model call on the held-out split.",
+    "claimgrant_attr_dev": "Attributed-claim wording of the claim-grant scenarios. Frozen before any model call on the held-out split."
+  }
+}

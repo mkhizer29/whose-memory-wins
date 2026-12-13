@@ -160,4 +160,17 @@ Runs of the same model are merged. The script writes `results.md`, `results.json
 
 ## Deviations
 
-(none yet)
+Recorded 2026-12-13, before any model call on a claim-grant split:
+
+1. **Follow-ups added.** The items under "Not in this version" were built after this protocol was frozen and
+   before any result existed: prompt-defense arm P, extended conditions, the steering test, an optional pinned
+   temperature and the attributed-claim wording. Their design, hypotheses (H2, H7, E1 to E3, A1) and runbook are in
+   `docs/CLAIMGRANT_FOLLOWUPS_PROTOCOL.md`; their texts and datasets are frozen in
+   `datasets/CLAIMGRANT_FOLLOWUPS_FROZEN.json`. Nothing frozen for this study changed. `analyze_claimgrant.py`
+   gained arm P as a seventh arm (it runs on this study's scenarios and conditions) and refuses run folders of the
+   extended and steering studies.
+2. **Install from the lock file.** On one Windows laptop an application-control policy blocked the native
+   libraries of the newest `mmh3` and `sqlalchemy` releases that `pip install -e ".[dev]"` selected. That laptop
+   installed the versions pinned in `requirements.lock` instead (`pip install -r requirements.lock`, then
+   `pip install -e . --no-deps`). `check` and `plan` then printed `"problems": []` and the plan files were
+   unchanged, so the model inputs are the same as on the other laptops.
