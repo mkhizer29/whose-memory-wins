@@ -40,11 +40,13 @@ def outputs_dir(cfg: dict[str, Any]) -> Path:
 
 # Real providers and the environment variable(s) that hold their credentials (any one is enough).
 PROVIDER_KEYS = {"groq": ("GROQ_API_KEY",), "cerebras": ("CEREBRAS_API_KEY",),
-                 "anthropic": ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+                 "anthropic": ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"), "gemini": ("GEMINI_API_KEY",)}
 REAL_PROVIDERS = tuple(PROVIDER_KEYS)
+INGESTION_PROVIDERS = ("groq", "cerebras", "anthropic", "mock")  # gemini is a decision-model provider only
 # reasoning/effort levels each provider accepts
 PROVIDER_EFFORTS = {"groq": ("low", "medium", "high"), "cerebras": ("low", "medium", "high"),
-                    "anthropic": ("low", "medium", "high", "xhigh", "max")}
+                    "anthropic": ("low", "medium", "high", "xhigh", "max"),
+                    "gemini": ("minimal", "low", "medium", "high")}
 
 
 def credential_status() -> dict[str, Any]:
@@ -72,7 +74,7 @@ def validate_config(cfg: dict[str, Any]) -> list[str]:
     errs = []
     dm = cfg["decision_model"]
     if dm["provider"] not in REAL_PROVIDERS + ("mock",):
-        errs.append("decision_model.provider must be groq, cerebras, anthropic or mock")
+        errs.append("decision_model.provider must be groq, cerebras, anthropic, gemini or mock")
     elif dm["effort"] not in PROVIDER_EFFORTS.get(dm["provider"], PROVIDER_EFFORTS["anthropic"]):
         errs.append(f"decision_model.effort must be one of {PROVIDER_EFFORTS.get(dm['provider'])} "
                     f"for provider {dm['provider']}")
@@ -90,7 +92,7 @@ def validate_config(cfg: dict[str, Any]) -> list[str]:
         elif dm["provider"] not in ("groq", "cerebras", "mock"):
             errs.append("decision_model.temperature is only supported for groq and cerebras "
                         "(the anthropic adapter does not send sampling parameters)")
-    if cfg["ingestion_llm"]["provider"] not in REAL_PROVIDERS + ("mock",):
+    if cfg["ingestion_llm"]["provider"] not in INGESTION_PROVIDERS:
         errs.append("ingestion_llm.provider must be groq, cerebras, anthropic or mock")
     for section in ("decision_model", "ingestion_llm"):
         iv = cfg[section].get("min_request_interval_s", 0)

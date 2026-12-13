@@ -181,3 +181,18 @@ Recorded 2026-12-13, before any model call on a claim-grant split:
    teammate's key ([KEY OWNER NAME - to fill in]) and is labelled with the owner's name. The commands, configs
    and stop-after limits are those of the runbook; only `--account` differs. The Qwen repetition-1 run was
    started while Aiman's GPT-OSS pilot was still running; the two models have separate rate limits.
+4. **Third decision model added (2026-12-14).** Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`, Gemini API,
+   OpenAI-compatible endpoint, `configs/claimgrant-gemini.yaml`) was added after this protocol was frozen and
+   after the first Qwen and GPT-OSS runs had started (item 3). [TEAM TO CONFIRM BEFORE RUNNING: no held-out
+   result had been opened when this model was added.] The scenarios, conditions, arms, prompts, tool texts,
+   hypotheses, measures and analysis are unchanged, and every finished trial is reported. The model was not in
+   the frozen plan, so the paper says it was added later. The same checks apply: `check`, `plan`, then one
+   48-trial pilot, then one policy family per laptop, each on the laptop owner's own account and key.
+   Differences from the other two models:
+   - 4.5 s between requests; a daily-quota 429 stops the run, and `resume` continues it after the reset.
+   - The adapter sends Gemini's thought signatures back with each tool call. The API requires this and rejects
+     the second call of a trial without it.
+   - `parallel_tool_calls` is not sent. The free tier allows Google to use and review inputs; all entities in
+     the dataset are fictional.
+   - Before the pilot, `scripts/smoke_gemini.py` sends two requests that use no study scenario. Its output enters
+     no table.

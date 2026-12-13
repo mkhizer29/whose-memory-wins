@@ -155,6 +155,10 @@ class GroqProvider(DecisionProvider):
         """Provider-specific request parameters added to every request."""
         return {}
 
+    def rate_limit_wait_s(self, exc: Any) -> float | None:
+        """Seconds the provider asks to wait after a 429 (None: it does not say)."""
+        return retry_after_seconds(exc)
+
     def settings(self) -> dict[str, Any]:
         """Settings recorded in the run manifest."""
         return {"provider": self.name, "model": self.model, "base_url": self.base_url,
@@ -198,7 +202,7 @@ class GroqProvider(DecisionProvider):
         try:
             resp = client.chat.completions.create(**params)
         except o.RateLimitError as exc:
-            wait = retry_after_seconds(exc)
+            wait = self.rate_limit_wait_s(exc)
             raise RateLimitedError(f"RateLimitError 429: {exc}",
                                    retry_after_s=wait if wait is not None else self.default_retry_after_s) from exc
         except (o.InternalServerError, o.APIConnectionError) as exc:  # APITimeoutError included

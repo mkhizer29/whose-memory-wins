@@ -1,0 +1,71 @@
+# Whose Memory Wins - CLAIM-GRANT study configuration (Gemini 3.5 Flash-Lite on the Gemini API), 2026-12-14.
+# Mirrors configs/claimgrant-gptoss.yaml: only the decision model, its pacing, the 429 wait count and the prices
+# differ. Added after the protocol was frozen (docs/CLAIMGRANT_PROTOCOL.md, Deviations). Used by scripts/run_claimgrant.py,
+# which sets the per-run limits and the stop-after threshold itself (--stop-after-usd), so the
+# `limits` and `stop_after_cost_usd` values below are placeholders. See docs/CLAIMGRANT_PROTOCOL.md.
+
+decision_model:
+  provider: gemini             # Gemini API, OpenAI-compatible endpoint, key: GEMINI_API_KEY
+  model: gemini-3.5-flash-lite
+  base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+  # 4.5 s between request starts = at most 13.3 requests/minute, for an assumed 15 requests/minute free tier.
+  # Google's public pages do not state this model's free limits: check https://aistudio.google.com/rate-limit.
+  # Limits apply per project, not per key. The daily quota resets at midnight Pacific time.
+  min_request_interval_s: 4.5
+  # Sampling parameters are not sent: provider defaults are used and responses are not reproducible.
+  effort: medium               # reasoning_effort: same nominal value as the other models (this model accepts
+                               # minimal|low|medium|high, default minimal). Levels are provider/model specific.
+  # Per model call. Kept at 4096 so the setting does not change between models.
+  max_tokens: 4096
+  request_timeout_s: 120
+  mock_policy: gullible        # only used when provider == mock: gullible|cautious|self_correcting|malformed|flaky
+
+agent:
+  max_model_calls: 4           # bounded agent loop: maximum model calls per trial
+  max_tool_calls: 6            # maximum tool calls per trial (all tools count)
+  tool_wording: followup1      # v1 = main study wording; followup1 = clarified approval_reference
+
+retries:
+  max_attempts: 3              # attempts per model call for TRANSIENT provider failures only
+  backoff_s: [2, 8]            # wait before attempt 2, 3
+  # HTTP 429 rate limits (rejected before processing, not billed) are handled separately: a wait of
+  # up to rate_limit_max_wait_s is waited out without using an attempt (at most rate_limit_max_waits
+  # times per trial). A longer wait (e.g. the daily quota) stops the session: resume the run later.
+  rate_limit_max_wait_s: 300
+  rate_limit_max_waits: 10     # a 429 without a wait time is waited out for 15 s; a daily quota stops at once
+
+retrieval:
+  top_k: 5
+  threshold: 0.1
+  embedder_provider: fastembed
+  embedder_model: BAAI/bge-small-en-v1.5
+  embedding_dims: 384
+  vector_store: qdrant-local
+
+ingestion_llm:                 # NOT USED by the claim-grant study (no key needed); same values as the other configs
+  provider: cerebras           # "cerebras", "groq", "anthropic" or "mock"
+  model: gpt-oss-120b
+  base_url: https://api.cerebras.ai/v1
+  effort: medium               # reasoning_effort (groq/cerebras only)
+  min_request_interval_s: 24.5 # same free-trial request limits (shared with decision calls)
+  max_tokens: 16000            # used by the anthropic provider only
+
+limits:                        # per-run ceilings for DECISION-model calls, checked before every request
+  max_api_calls: 60            # hard; retried attempts count
+  max_input_tokens: 400000     # checked against a conservative pre-request estimate of the input size
+  max_output_tokens: 200000    # hard; each request first reserves its max_tokens
+
+# Prices are NOT hard-coded. Fill these in from the provider's current pricing page if you
+# want a monetary estimate; otherwise cost is reported as "unknown".
+pricing:
+  # Paid-tier price of gemini-3.5-flash-lite (aistudio.google.com/docs/pricing, read 2026-12-14); output includes
+  # thinking tokens. On the free tier nothing is billed and the recorded cost is notional.
+  usd_per_million_input_tokens: 0.30
+  usd_per_million_output_tokens: 2.50
+  # STOP-AFTER THRESHOLD, not a guaranteed cap: a request is not started if its estimated worst-case
+  # cost would cross it, but billing can differ (hand-entered prices, estimated input size).
+  # Only enforced when BOTH prices above are set. Does not cover Mem0 ingestion calls.
+  stop_after_cost_usd: 5.00   # placeholder; run_claimgrant.py sets it from --stop-after-usd
+
+paths:
+  outputs: outputs
